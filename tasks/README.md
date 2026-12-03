@@ -129,6 +129,7 @@ Dejan el terreno preparado para que el resto pueda repartirse. T-001 y T-003 reg
 | [T-001](T-001-workspace-angular.md) | Workspace de Angular 21 | — |
 | [T-002](T-002-libreria-ui.md) | Librería `ui`: tema y componentes sobre PrimeNG 21 | T-001 |
 | [T-003](T-003-solucion-dotnet.md) | Solución de .NET 10 y plantilla de servicio | — |
+| [T-003.1](T-003.1-adaptador-bus.md) | Adaptador del bus de mensajes en `SolvIA.Shared` | T-003, T-004, T-005 |
 | [T-004](T-004-entorno-local.md) | Entorno local | T-003 |
 | [T-005](T-005-contratos.md) | Contratos de las API y de los eventos | — |
 | [T-006](T-006-herramientas-tareas.md) | Herramientas para el tablero de tareas | — |
