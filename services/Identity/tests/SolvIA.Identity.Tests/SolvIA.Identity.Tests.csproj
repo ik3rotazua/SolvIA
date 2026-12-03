@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SolvIA.Identity\SolvIA.Identity.csproj" />
+  </ItemGroup>
+
+</Project>
