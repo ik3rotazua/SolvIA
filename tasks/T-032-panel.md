@@ -3,7 +3,7 @@ id: T-032
 titulo: Panel
 estado: pendiente
 area: aplicacion
-depende_de: [T-002, T-005]
+depende_de: [T-002, T-005, T-009]
 rutas:
   - frontend/projects/panel/**
 rama: tarea/T-032-panel
@@ -41,7 +41,7 @@ Fuera de alcance:
 
 ## Necesita de otros
 
-Nada por ahora.
+- T-009 renombra antes las otras dos aplicaciones y repasa `frontend/`; `panel` conserva su nombre. Se espera a que esté fusionada para no cruzarse con ella.
 
 ## Notas
 

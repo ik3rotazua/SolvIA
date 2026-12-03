@@ -10,7 +10,7 @@
 
 - Sin comentarios en el código. Lo que necesite explicación se resuelve con un nombre mejor o va en el `README.md` de la pieza.
 - Sin código basura: nada sin usar, ni restos de plantillas, ni código comentado, ni configuración por defecto que no se usa.
-- Lo que ya existe en español se renombra en la tarea T-009; hasta entonces, el código nuevo ya sigue esta regla.
+- Lo que ya existe en español (las aplicaciones de `frontend/` que dejó T-001) se renombra en la tarea T-009; hasta entonces, el código nuevo ya sigue esta regla.
 
 ## Glosario de nombres
 
@@ -31,16 +31,21 @@ Todo lo que tiene nombre en el código va en inglés, también servicios, carpet
 | caso, equipo, nivel, escalado, devolución | case, team, level, escalation, return |
 | evidencia, artículo, regla, contrato | evidence, article, rule, contract |
 | cliente, técnico | customer, technician |
+| estado, prioridad, canal | status, priority, channel |
+| Carpeta `datos/` | `data/` |
+| Carpeta `tasks/herramientas/` y sus comandos `listar`, `tomar`, `comprobar` | `tasks/tools/`, `list`, `take`, `check` |
+
+El MVP no se renombra: sus archivos, rutas y funciones (`mvp/src/dominio.js`, `/api/canales`…) se citan como están. Tampoco cambian los nombres de los archivos de `docs/` y `tasks/`, los identificadores de las tareas ni sus ramas.
 
 ## Nombres
 
 | Qué | Cómo | Ejemplo |
 | --- | --- | --- |
-| Servicio (.NET) | PascalCase, en `services/` | `services/Casos` |
-| Servicio (otro lenguaje) | kebab-case | `services/asistente-ia` |
-| Proyecto de Angular | minúsculas | `frontend/projects/tecnico` |
-| Componente de la librería | prefijo `ig-` | `ig-chip-estado` |
-| Evento | sustantivo + participio | `CasoEscalado` |
+| Servicio (.NET) | PascalCase, en `services/` | `services/Cases` |
+| Servicio (otro lenguaje) | kebab-case | `services/ai-assistant` |
+| Proyecto de Angular | minúsculas | `frontend/projects/technician` |
+| Componente de la librería | prefijo `ig-` | `ig-status-chip` |
+| Evento | sustantivo + participio | `CaseEscalated` |
 | Rama de una tarea | `tarea/<id>-<nombre>` | `tarea/T-010-servicio-casos` |
 
 ## Commits

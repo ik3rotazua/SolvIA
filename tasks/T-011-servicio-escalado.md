@@ -1,15 +1,15 @@
 ---
 id: T-011
-titulo: Servicio Escalado
+titulo: Servicio Escalation
 estado: pendiente
 area: servicio
 depende_de: [T-003, T-005]
 rutas:
-  - services/Escalado/**
+  - services/Escalation/**
 rama: tarea/T-011-servicio-escalado
 ---
 
-# T-011 · Servicio `Escalado`
+# T-011 · Servicio `Escalation`
 
 ## Objetivo
 
@@ -26,7 +26,7 @@ Clasificar el texto de un caso y proponer a qué equipo debe ir, explicando siem
 
 Fuera de alcance:
 
-- Ejecutar el escalado: lo hace `Casos`.
+- Ejecutar el escalado: lo hace `Cases`.
 
 ## Referencia en el MVP
 
@@ -41,7 +41,7 @@ Fuera de alcance:
 - [ ] Cada propuesta incluye la regla y los motivos.
 - [ ] Es determinista: la misma entrada da la misma salida.
 - [ ] Las pruebas del servicio pasan.
-- [ ] El servicio arranca y responde a `/salud`.
+- [ ] El servicio arranca y responde a `/health`.
 - [ ] Su `README.md` explica qué hace, cómo se arranca, qué publica y qué consume.
 
 ## Necesita de otros

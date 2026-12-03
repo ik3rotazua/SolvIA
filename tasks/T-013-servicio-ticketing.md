@@ -17,7 +17,7 @@ Mantener cada caso al día en la herramienta de ticketing de su cliente, en los 
 
 ## Alcance
 
-- Escucha los eventos de `Casos` y los convierte en trabajos: crear, actualizar, comentar y adjuntar.
+- Escucha los eventos de `Cases` y los convierte en trabajos: crear, actualizar, comentar y adjuntar.
 - Cola persistente con reintentos de espera creciente; si la herramienta se cae, el resto sigue.
 - Un adaptador por herramienta con el vocabulario de cada una: Jira, ServiceNow y EKTNET. En esta tarea hablan con el simulador.
 - Webhook de entrada: una nota escrita en la herramienta llega al caso, sin eco de vuelta.
@@ -39,7 +39,7 @@ Fuera de alcance:
 - [ ] Con la herramienta caída, la cola crece; al volver, se vacía sola. Hay prueba.
 - [ ] Una nota escrita en la herramienta llega al caso una sola vez.
 - [ ] Las pruebas del servicio pasan.
-- [ ] El servicio arranca y responde a `/salud`.
+- [ ] El servicio arranca y responde a `/health`.
 - [ ] Su `README.md` explica qué hace, cómo se arranca, qué publica y qué consume.
 
 ## Necesita de otros

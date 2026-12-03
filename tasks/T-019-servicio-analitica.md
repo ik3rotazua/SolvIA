@@ -1,15 +1,15 @@
 ---
 id: T-019
-titulo: Servicio Analitica
+titulo: Servicio Analytics
 estado: pendiente
 area: servicio
 depende_de: [T-003, T-005]
 rutas:
-  - services/Analitica/**
+  - services/Analytics/**
 rama: tarea/T-019-servicio-analitica
 ---
 
-# T-019 · Servicio `Analitica`
+# T-019 · Servicio `Analytics`
 
 ## Objetivo
 
@@ -25,7 +25,7 @@ Los indicadores del panel, calculados a partir de los eventos y sin consultar la
 
 Fuera de alcance:
 
-- Las reglas y los patrones de corrección: son de `Escalado` (T-011).
+- Las reglas y los patrones de corrección: son de `Escalation` (T-011).
 
 ## Referencia en el MVP
 
@@ -37,7 +37,7 @@ Fuera de alcance:
 - [ ] Con los datos de ejemplo, las cifras coinciden con las del panel del MVP.
 - [ ] Las devoluciones al CAU se cuentan aparte de los escalados.
 - [ ] Las pruebas del servicio pasan.
-- [ ] El servicio arranca y responde a `/salud`.
+- [ ] El servicio arranca y responde a `/health`.
 - [ ] Su `README.md` explica qué hace, cómo se arranca, qué publica y qué consume.
 
 ## Necesita de otros

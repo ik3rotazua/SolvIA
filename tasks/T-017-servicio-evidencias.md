@@ -1,15 +1,15 @@
 ---
 id: T-017
-titulo: Servicio Evidencias
+titulo: Servicio Evidence
 estado: pendiente
 area: servicio
 depende_de: [T-003, T-005]
 rutas:
-  - services/Evidencias/**
+  - services/Evidence/**
 rama: tarea/T-017-servicio-evidencias
 ---
 
-# T-017 · Servicio `Evidencias`
+# T-017 · Servicio `Evidence`
 
 ## Objetivo
 
@@ -36,7 +36,7 @@ Fuera de alcance:
 - [ ] No se puede leer nada fuera de la carpeta de evidencias. Hay prueba.
 - [ ] Un cliente no puede descargar una evidencia interna. Hay prueba.
 - [ ] Las pruebas del servicio pasan.
-- [ ] El servicio arranca y responde a `/salud`.
+- [ ] El servicio arranca y responde a `/health`.
 - [ ] Su `README.md` explica qué hace, cómo se arranca, qué publica y qué consume.
 
 ## Necesita de otros

@@ -1,15 +1,15 @@
 ---
 id: T-015
-titulo: Servicio Canales
+titulo: Servicio Channels
 estado: pendiente
 area: servicio
 depende_de: [T-003, T-005]
 rutas:
-  - services/Canales/**
+  - services/Channels/**
 rama: tarea/T-015-servicio-canales
 ---
 
-# T-015 · Servicio `Canales`
+# T-015 · Servicio `Channels`
 
 ## Objetivo
 
@@ -36,7 +36,7 @@ Fuera de alcance:
 - [ ] Un segundo mensaje del mismo remitente se añade al mismo caso.
 - [ ] Un remitente desconocido se rechaza.
 - [ ] Las pruebas del servicio pasan.
-- [ ] El servicio arranca y responde a `/salud`.
+- [ ] El servicio arranca y responde a `/health`.
 - [ ] Su `README.md` explica qué hace, cómo se arranca, qué publica y qué consume.
 
 ## Necesita de otros

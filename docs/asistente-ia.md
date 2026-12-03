@@ -4,8 +4,8 @@
 
 ## Lo que ya se sabe
 
-- Será un servicio propio, en Python, en `services/asistente-ia`.
-- Cumple las mismas reglas que cualquier servicio que no sea .NET (ver [backend.md](backend.md)): contrato en `contracts/`, `/salud`, mismo bus, arranque desde `infra/`.
+- Será un servicio propio, en Python, en `services/ai-assistant`.
+- Cumple las mismas reglas que cualquier servicio que no sea .NET (ver [backend.md](backend.md)): contrato en `contracts/`, `/health`, mismo bus, arranque desde `infra/`.
 - Se entiende con el resto por contrato: no lee bases de datos de otros servicios.
 
 ## Lo que falta por saber

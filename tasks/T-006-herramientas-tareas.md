@@ -5,7 +5,7 @@ estado: pendiente
 area: bases
 depende_de: []
 rutas:
-  - tasks/herramientas/**
+  - tasks/tools/**
 rama: tarea/T-006-herramientas-tareas
 ---
 
@@ -17,9 +17,9 @@ Un guion que haga cómodo y difícil de equivocar el protocolo de `tasks/README.
 
 ## Alcance
 
-- `listar`: tabla con cada tarea, su estado real (cruzando el archivo en `main` con las ramas `tarea/*`) y si está libre.
-- `tomar <id>`: crea el worktree y la rama, marca `en-curso` y hace el primer commit; falla con un mensaje claro si ya está tomada o le faltan dependencias.
-- `comprobar`: avisa si la rama actual ha tocado archivos fuera de las `rutas` de su tarea.
+- `list`: tabla con cada tarea, su estado real (cruzando el archivo en `main` con las ramas `tarea/*`) y si está libre.
+- `take <id>`: crea el worktree y la rama, marca `en-curso` y hace el primer commit; falla con un mensaje claro si ya está tomada o le faltan dependencias.
+- `check`: avisa si la rama actual ha tocado archivos fuera de las `rutas` de su tarea.
 - Sin dependencias que instalar.
 
 Fuera de alcance:
@@ -33,8 +33,8 @@ Fuera de alcance:
 ## Hecho cuando
 
 - [ ] Los tres comandos funcionan en Windows (PowerShell) y en Git Bash.
-- [ ] `tomar` falla sin efectos secundarios si la rama ya existe.
-- [ ] `tasks/herramientas/README.md` explica el uso.
+- [ ] `take` falla sin efectos secundarios si la rama ya existe.
+- [ ] `tasks/tools/README.md` explica el uso.
 
 ## Necesita de otros
 

@@ -36,12 +36,12 @@ Fuera de alcance:
 - [ ] Cada ruta de los contratos llega a su servicio.
 - [ ] Una petición sin identidad se rechaza antes de llegar a ningún servicio.
 - [ ] Las pruebas del servicio pasan.
-- [ ] El servicio arranca y responde a `/salud`.
+- [ ] El servicio arranca y responde a `/health`.
 - [ ] Su `README.md` explica qué hace, cómo se arranca, qué publica y qué consume.
 
 ## Necesita de otros
 
-Hasta que `Identidad` (T-018) exista, la identidad se valida con el modo de demo acordado en los contratos.
+Hasta que `Identity` (T-018) exista, la identidad se valida con el modo de demo acordado en los contratos.
 
 ## Notas
 

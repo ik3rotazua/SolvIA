@@ -5,7 +5,7 @@ estado: pendiente
 area: bases
 depende_de: [T-005]
 rutas:
-  - datos/**
+  - data/**
 rama: tarea/T-008-datos-iniciales
 ---
 
@@ -20,7 +20,7 @@ Llevar la configuración de Integra y los datos de ejemplo del MVP a un formato 
 - Configuración: organización, catálogo, contratos, clientes, reglas y artículos, repartida por el servicio que es dueño de cada cosa.
 - Datos de ejemplo: los casos históricos y abiertos que genera la semilla del MVP.
 - Formato validado contra los contratos.
-- `datos/README.md`: qué hay, de quién es cada fichero y cómo se carga.
+- `data/README.md`: qué hay, de quién es cada fichero y cómo se carga.
 
 Fuera de alcance:
 

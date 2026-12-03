@@ -1,15 +1,15 @@
 ---
 id: T-012
-titulo: Servicio Conocimiento
+titulo: Servicio Knowledge
 estado: pendiente
 area: servicio
 depende_de: [T-003, T-005]
 rutas:
-  - services/Conocimiento/**
+  - services/Knowledge/**
 rama: tarea/T-012-servicio-conocimiento
 ---
 
-# T-012 · Servicio `Conocimiento`
+# T-012 · Servicio `Knowledge`
 
 ## Objetivo
 
@@ -24,7 +24,7 @@ Un único buscador para los artículos de la base de conocimiento, que hoy está
 
 Fuera de alcance:
 
-- Conectar con Confluence, SharePoint o la wiki reales: los artículos se cargan de `datos/`.
+- Conectar con Confluence, SharePoint o la wiki reales: los artículos se cargan de `data/`.
 
 ## Referencia en el MVP
 
@@ -37,7 +37,7 @@ Fuera de alcance:
 - [ ] Con los artículos del MVP, propone los mismos que el MVP en los cuatro flujos.
 - [ ] Un cliente no puede leer un artículo interno; hay prueba.
 - [ ] Las pruebas del servicio pasan.
-- [ ] El servicio arranca y responde a `/salud`.
+- [ ] El servicio arranca y responde a `/health`.
 - [ ] Su `README.md` explica qué hace, cómo se arranca, qué publica y qué consume.
 
 ## Necesita de otros

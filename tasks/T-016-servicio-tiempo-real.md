@@ -1,15 +1,15 @@
 ---
 id: T-016
-titulo: Servicio TiempoReal
+titulo: Servicio Realtime
 estado: pendiente
 area: servicio
 depende_de: [T-003, T-005]
 rutas:
-  - services/TiempoReal/**
+  - services/Realtime/**
 rama: tarea/T-016-servicio-tiempo-real
 ---
 
-# T-016 · Servicio `TiempoReal`
+# T-016 · Servicio `Realtime`
 
 ## Objetivo
 
@@ -37,7 +37,7 @@ Fuera de alcance:
 - [ ] Un cliente no recibe nada de los casos de otro, ni notas internas. Hay prueba.
 - [ ] La secuencia llamar, aceptar, señales y colgar funciona entre dos conexiones de prueba.
 - [ ] Las pruebas del servicio pasan.
-- [ ] El servicio arranca y responde a `/salud`.
+- [ ] El servicio arranca y responde a `/health`.
 - [ ] Su `README.md` explica qué hace, cómo se arranca, qué publica y qué consume.
 
 ## Necesita de otros
