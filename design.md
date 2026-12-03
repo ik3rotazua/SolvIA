@@ -1,8 +1,8 @@
-# Diseño · identidad visual de solvIA en el MVP
+# Diseño · identidad visual de solvIA
 
-Cómo se ve el producto y por qué. La fuente es la guía «solvIA · Storytelling y kit visual · El Vínculo» (dirección 03). Esa guía es material creativo de trabajo, no un manual corporativo definitivo: lo que aquí se marca como **derivado** no viene de ella, se ha deducido para poder aplicarla.
+Cómo se ve el producto y por qué, en todas sus pantallas: la app del cliente, la consola del técnico, el panel y cualquier otra que se añada. La fuente es la guía «solvIA · Storytelling y kit visual · El Vínculo» (dirección 03). Esa guía es material creativo de trabajo, no un manual corporativo definitivo: lo que aquí se marca como **derivado** no viene de ella, se ha deducido para poder aplicarla.
 
-Los valores viven en un único sitio: las variables de `:root` en [public/comun/base.css](public/comun/base.css). Una pantalla nunca escribe un color de marca a mano; usa la variable.
+Los nombres de la columna «Variable» son los del sistema de diseño. Cada implementación los define en un único sitio y las pantallas nunca escriben un color de marca a mano: usan la variable. El apartado [Dónde está aplicado](#dónde-está-aplicado) dice dónde vive en cada una.
 
 ## Idea de marca
 
@@ -10,8 +10,6 @@ Los valores viven en un único sitio: las variables de `:root` en [public/comun/
 - **Cierre:** «Los equipos cambian. El contexto permanece.»
 - **Personalidad:** cercana, ingeniosa y resolutiva; nunca infantil.
 - **Nombre:** se escribe `solvIA`, con IA en mayúsculas.
-
-> Pendiente: las pantallas del MVP todavía dicen «Integra Asiste» y usan el icono de los auriculares. Hasta ahora solo se ha aplicado el color.
 
 ## Color
 
@@ -79,7 +77,7 @@ La línea de 4 px que corona las pantallas (`.banda`): violeta hasta el 55 %, me
 
 ## Forma y tipografía
 
-Derivado: la guía no lo define y se conserva lo que ya tenía el MVP.
+Derivado: la guía no lo define. Se toma lo que ya usaba el MVP.
 
 - Radios: 12 px en tarjetas (`--radio`), 8 px en botones y campos (`--radio-s`), píldora completa en chips.
 - Sombras suaves, en dos alturas (`--sombra`, `--sombra-alta`).
@@ -125,4 +123,12 @@ Textos sugeridos por la guía:
 
 ## Lo que queda fuera
 
-- El simulador de ticketing (`public/ticketing/`) y las capturas de `public/demo-assets/` representan herramientas ajenas y conservan sus propios colores.
+Lo que representa herramientas ajenas (los simuladores de ticketing, las capturas de ejemplo de errores de otros sistemas) conserva sus propios colores: no es solvIA y no debe parecerlo.
+
+## Dónde está aplicado
+
+| Implementación | Dónde se definen las variables | Estado |
+| --- | --- | --- |
+| MVP (`mvp/`) | `:root` en [mvp/public/comun/base.css](mvp/public/comun/base.css) | Color aplicado. Nombre («Integra Asiste») e icono (auriculares) sin cambiar |
+| Maqueta (`mockup/`) | — | Sin aplicar |
+| Librería `ui` del producto | — | Por construir; debe partir de este documento |
