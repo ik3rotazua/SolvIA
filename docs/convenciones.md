@@ -2,9 +2,15 @@
 
 ## Idioma
 
-- Documentación, textos de la interfaz, comentarios y mensajes de commit, en español.
-- En el código, los términos del dominio van en español y son los del MVP: caso, equipo, nivel, escalado, devolución, evidencia, artículo, regla, contrato. Lo que es del lenguaje o del framework se queda como es (`Controller`, `Service`, `Component`).
+- Documentación, textos de la interfaz y mensajes de commit, en español.
+- El código va en inglés: nombres de archivos, clases, componentes, métodos, propiedades, variables y pruebas. Los términos del dominio se traducen siempre igual (case, team, level, escalation, return, evidence, article, rule, contract).
 - Un mismo concepto se llama igual en la aplicación, en el contrato y en el servicio.
+
+## Código limpio
+
+- Sin comentarios en el código. Lo que necesite explicación se resuelve con un nombre mejor o va en el `README.md` de la pieza.
+- Sin código basura: nada sin usar, ni restos de plantillas, ni código comentado, ni configuración por defecto que no se usa.
+- Lo que ya existe en español se renombra en la tarea T-009; hasta entonces, el código nuevo ya sigue esta regla.
 
 ## Nombres
 
