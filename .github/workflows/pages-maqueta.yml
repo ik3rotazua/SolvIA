@@ -1,0 +1,54 @@
+# Publica la maqueta (mockup/) en GitHub Pages.
+# Requiere, una sola vez: Settings › Pages › Source = «GitHub Actions».
+name: Publicar la maqueta en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mockup/**'
+      - '.github/workflows/pages-maqueta.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Una sola publicación a la vez; la que está en curso termina antes de empezar la siguiente.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    name: Generar la maqueta
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # La maqueta no tiene dependencias: build.js junta src/ en un único index.html.
+      - name: Generar index.html
+        run: node mockup/build.js
+
+      - name: Preparar el sitio
+        run: |
+          mkdir _site
+          cp mockup/index.html _site/index.html
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publicar:
+    name: Publicar en GitHub Pages
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v5

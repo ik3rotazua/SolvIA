@@ -13,7 +13,7 @@ Qué está decidido, qué se propone y qué sigue abierto. Una sesión no da por
 | Otros lenguajes | Permitidos cuando el servicio lo pide; el asistente de IA, en Python |
 | Asistente de IA | Se añade cuando las aplicaciones y los servicios funcionen. El prompt lo aporta la persona que dirige el proyecto |
 | Trabajo en paralelo | Por tareas, con el protocolo de `tasks/README.md` |
-| Nombre del producto | solvIA, con IA en mayúsculas. La identidad visual está en [design.md](../design.md). El espacio de nombres de .NET lo sigue: `SolvIA` |
+| Nombre del producto | solvIA, con IA en mayúsculas. La identidad visual está en [DESIGN.md](../DESIGN.md). El espacio de nombres de .NET lo sigue: `SolvIA` |
 
 ## Propuestas, pendientes de confirmar
 
