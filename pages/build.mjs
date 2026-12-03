@@ -1,75 +1,88 @@
-// Genera una versión del MVP que funciona sin servidor, para GitHub Pages.
-//
-//   node pages/build.mjs [--base /SolvIA] [--out _site]
-//
-// No modifica mvp/. Copia las pantallas (mvp/public), les antepone la ruta base del sitio y les
-// inyecta puente.js; copia el servidor (mvp/server.js, mvp/src, mvp/config) a _srv/ cambiando los
-// módulos de Node por los de pages/navegador/shims, para que corra dentro del navegador.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const AQUI = path.dirname(fileURLToPath(import.meta.url));
-const MVP = path.join(AQUI, '..', 'mvp');
-const NAVEGADOR = path.join(AQUI, 'navegador');
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const MVP = path.join(HERE, '..', 'mvp');
+const BROWSER = path.join(HERE, 'browser');
+const ASSETS = path.join(HERE, 'assets');
 
-function opcion(nombre, defecto) {
-  const i = process.argv.indexOf('--' + nombre);
-  return i > -1 && process.argv[i + 1] !== undefined ? process.argv[i + 1] : defecto;
+function option(name, fallback) {
+  const index = process.argv.indexOf('--' + name);
+  return index > -1 && process.argv[index + 1] !== undefined ? process.argv[index + 1] : fallback;
 }
-const BASE = opcion('base', '').replace(/\/+$/, '');
-const SALIDA = path.resolve(opcion('out', '_site'));
+const SITE_BASE = option('base', '').replace(/\/+$/, '');
+const OUTPUT = path.resolve(option('out', '_site'));
 
-const CARPETAS = 'cliente|tecnico|panel|demo|ticketing|comun|demo-assets';
-const CON_TEXTO = new Set(['.html', '.js', '.css', '.webmanifest']);
+const PUBLIC_FOLDERS = 'cliente|tecnico|panel|demo|ticketing|comun|demo-assets';
+const TEXT_EXTENSIONS = new Set(['.html', '.js', '.css', '.webmanifest']);
+const NODE_MODULES = { http: 'http', https: 'http', fs: 'fs', path: 'path', os: 'os', crypto: 'crypto', url: 'url', events: 'events' };
 
-/** Antepone la ruta base a las direcciones absolutas de las pantallas. */
-function conBase(texto) {
-  return texto
-    .replace(new RegExp(`(["'\`(=])/(${CARPETAS})/`, 'g'), `$1${BASE}/$2/`)
-    .replace(/href="\/"/g, `href="${BASE}/"`)
-    .replace(/href: '\/'/g, `href: '${BASE}/'`);
+function prefixAbsolutePaths(text) {
+  return text
+    .replace(new RegExp(`(["'\`(=])/(${PUBLIC_FOLDERS})/`, 'g'), `$1${SITE_BASE}/$2/`)
+    .replace(/href="\/"/g, `href="${SITE_BASE}/"`)
+    .replace(/href: '\/'/g, `href: '${SITE_BASE}/'`);
 }
 
-function copiarPantallas(origen, destino) {
-  fs.mkdirSync(destino, { recursive: true });
-  for (const e of fs.readdirSync(origen, { withFileTypes: true })) {
-    const de = path.join(origen, e.name), a = path.join(destino, e.name);
-    if (e.isDirectory()) { copiarPantallas(de, a); continue; }
-    const ext = path.extname(e.name).toLowerCase();
-    if (!CON_TEXTO.has(ext)) { fs.copyFileSync(de, a); continue; }
-    let texto = conBase(fs.readFileSync(de, 'utf8'));
-    if (ext === '.html') {
-      if (!texto.includes('<head>')) throw new Error(`${de}: no tiene <head> donde cargar el puente.`);
-      texto = texto.replace('<head>', `<head>\n<script src="${BASE}/_srv/puente.js"></script>`);
+const LOGO_MARKUP = `<image href="${SITE_BASE}/brand/logo.png" width="24" height="24"/>`;
+const LOGO_STYLES = '\n.logo-marca { background: transparent; }\n.logo-marca svg { width: 100%; height: 100%; }\n';
+const BRAND_REPLACEMENTS = [
+  { file: /\.html$/, from: () => `href="${SITE_BASE}/comun/icono.svg" type="image/svg+xml"`, to: () => `href="${SITE_BASE}/brand/app-icon.png" type="image/png"` },
+  { file: /cliente[\\/]index\.html$/, from: () => /(<span class="logo-marca"><svg[^>]*>)[\s\S]*?(<\/svg>)/, to: () => `$1${LOGO_MARKUP}$2` },
+  { file: /comun[\\/]nucleo\.js$/, from: () => /  logo: '[^']*',/, to: () => `  logo: '${LOGO_MARKUP}',` },
+  { file: /manifest\.webmanifest$/, from: () => `"src": "${SITE_BASE}/comun/icono.svg", "sizes": "any", "type": "image/svg+xml"`, to: () => `"src": "${SITE_BASE}/brand/app-icon.png", "sizes": "512x512", "type": "image/png"` },
+  { file: /comun[\\/]base\.css$/, from: () => /$/, to: () => LOGO_STYLES },
+];
+
+function applyBrand(file, text) {
+  let branded = text;
+  for (const replacement of BRAND_REPLACEMENTS) {
+    if (!replacement.file.test(file)) continue;
+    const from = replacement.from();
+    const found = typeof from === 'string' ? branded.includes(from) : from.test(branded);
+    if (!found) throw new Error(`${file}: the brand replacement no longer matches.`);
+    branded = typeof from === 'string' ? branded.split(from).join(replacement.to()) : branded.replace(from, replacement.to());
+  }
+  return branded;
+}
+
+function copyScreens(source, target) {
+  fs.mkdirSync(target, { recursive: true });
+  for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
+    const from = path.join(source, entry.name), to = path.join(target, entry.name);
+    if (entry.isDirectory()) { copyScreens(from, to); continue; }
+    const extension = path.extname(entry.name).toLowerCase();
+    if (!TEXT_EXTENSIONS.has(extension)) { fs.copyFileSync(from, to); continue; }
+    let text = applyBrand(from, prefixAbsolutePaths(fs.readFileSync(from, 'utf8')));
+    if (extension === '.html') {
+      if (!text.includes('<head>')) throw new Error(`${from}: no <head> to load the bridge from.`);
+      text = text.replace('<head>', `<head>\n<script src="${SITE_BASE}/_srv/bridge.js"></script>`);
     }
-    fs.writeFileSync(a, texto);
+    fs.writeFileSync(to, text);
   }
 }
 
-/** Copia un módulo del servidor cambiando `node:x` por el sustituto de shims/. */
-function copiarModulo(de, a, haciaShims) {
-  const texto = fs.readFileSync(de, 'utf8').replace(/from 'node:([a-z]+)'/g, (_, m) => `from '${haciaShims}/${m === 'https' ? 'http' : m}.js'`);
-  const sinSustituir = /['"]node:/.exec(texto);
-  if (sinSustituir) throw new Error(`${de}: queda una importación de Node sin sustituir.`);
-  fs.mkdirSync(path.dirname(a), { recursive: true });
-  fs.writeFileSync(a, texto);
+function copyServerModule(from, to, shimsPath) {
+  const text = fs.readFileSync(from, 'utf8').replace(/from 'node:([a-z]+)'/g, (match, name) => {
+    if (!NODE_MODULES[name]) throw new Error(`${from}: no browser replacement for node:${name}.`);
+    return `from '${shimsPath}/${NODE_MODULES[name]}.js'`;
+  });
+  if (/['"]node:/.test(text)) throw new Error(`${from}: a Node import was left unreplaced.`);
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.writeFileSync(to, text);
 }
 
-fs.rmSync(SALIDA, { recursive: true, force: true });
-copiarPantallas(path.join(MVP, 'public'), SALIDA);
+fs.rmSync(OUTPUT, { recursive: true, force: true });
+copyScreens(path.join(MVP, 'public'), OUTPUT);
 
-const SRV = path.join(SALIDA, '_srv');
-copiarModulo(path.join(MVP, 'server.js'), path.join(SRV, 'server.js'), './shims');
-for (const f of fs.readdirSync(path.join(MVP, 'src'))) {
-  if (f.endsWith('.js')) copiarModulo(path.join(MVP, 'src', f), path.join(SRV, 'src', f), '../shims');
+const SERVER_OUTPUT = path.join(OUTPUT, '_srv');
+copyServerModule(path.join(MVP, 'server.js'), path.join(SERVER_OUTPUT, 'server.js'), './shims');
+for (const file of fs.readdirSync(path.join(MVP, 'src'))) {
+  if (file.endsWith('.js')) copyServerModule(path.join(MVP, 'src', file), path.join(SERVER_OUTPUT, 'src', file), '../shims');
 }
-fs.cpSync(path.join(MVP, 'config'), path.join(SRV, 'config'), { recursive: true });
-fs.cpSync(NAVEGADOR, SRV, { recursive: true });
+fs.cpSync(path.join(MVP, 'config'), path.join(SERVER_OUTPUT, 'config'), { recursive: true });
+fs.cpSync(BROWSER, SERVER_OUTPUT, { recursive: true });
+fs.cpSync(ASSETS, path.join(OUTPUT, 'brand'), { recursive: true });
 
-// Cada sustituto que se importa tiene que existir.
-for (const m of ['http', 'fs', 'path', 'os', 'crypto', 'url', 'events']) {
-  if (!fs.existsSync(path.join(SRV, 'shims', m + '.js'))) throw new Error(`Falta el sustituto de node:${m}.`);
-}
-
-console.log(`Sitio generado en ${SALIDA} (ruta base: ${BASE || '/'})`);
+console.log(`Sitio generado en ${OUTPUT} (ruta base: ${SITE_BASE || '/'})`);
