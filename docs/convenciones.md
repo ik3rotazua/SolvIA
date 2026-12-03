@@ -12,6 +12,26 @@
 - Sin código basura: nada sin usar, ni restos de plantillas, ni código comentado, ni configuración por defecto que no se usa.
 - Lo que ya existe en español se renombra en la tarea T-009; hasta entonces, el código nuevo ya sigue esta regla.
 
+## Glosario de nombres
+
+Todo lo que tiene nombre en el código va en inglés, también servicios, carpetas, proyectos, eventos y rutas HTTP. Estos son los nombres canónicos; no se inventan otros.
+
+| En español (MVP y documentos antiguos) | En inglés |
+| --- | --- |
+| Servicios `Identidad`, `Casos`, `Escalado`, `Conocimiento`, `Evidencias` | `Identity`, `Cases`, `Escalation`, `Knowledge`, `Evidence` |
+| Servicios `Canales`, `TiempoReal`, `Analitica`, `SimuladorItsm` | `Channels`, `Realtime`, `Analytics`, `ItsmSimulator` |
+| Servicios `Gateway`, `Ticketing` | Igual |
+| `Compartido` | `Shared` |
+| `asistente-ia` | `ai-assistant` |
+| Proyectos de pruebas `.Pruebas` | `.Tests` |
+| Aplicaciones `cliente`, `tecnico`, `panel` | `customer`, `technician`, `panel` |
+| `/salud` | `/health` |
+| `/api/casos`, `/api/canales`… | `/api/cases`, `/api/channels`… |
+| Eventos `CasoCreado`, `CasoEscalado`, `EvidenciaAdjuntada` | `CaseCreated`, `CaseEscalated`, `EvidenceAttached` |
+| caso, equipo, nivel, escalado, devolución | case, team, level, escalation, return |
+| evidencia, artículo, regla, contrato | evidence, article, rule, contract |
+| cliente, técnico | customer, technician |
+
 ## Nombres
 
 | Qué | Cómo | Ejemplo |
