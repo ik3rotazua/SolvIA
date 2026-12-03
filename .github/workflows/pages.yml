@@ -1,13 +1,14 @@
-# Publica la maqueta (mockup/) en GitHub Pages.
+# Publica el MVP en GitHub Pages, en una versión que funciona sin servidor (ver pages/README.md).
 # Requiere, una sola vez: Settings › Pages › Source = «GitHub Actions».
-name: Publicar la maqueta en GitHub Pages
+name: Publicar el MVP en GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
-      - 'mockup/**'
-      - '.github/workflows/pages-maqueta.yml'
+      - 'mvp/**'
+      - 'pages/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -22,21 +23,22 @@ concurrency:
 
 jobs:
   construir:
-    name: Generar la maqueta
+    name: Generar el sitio
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      # La maqueta no tiene dependencias: build.js junta src/ en un único index.html.
-      - name: Generar index.html
-        run: node mockup/build.js
+      - id: pages
+        uses: actions/configure-pages@v6
 
-      - name: Preparar el sitio
-        run: |
-          mkdir _site
-          cp mockup/index.html _site/index.html
+      # Lo que se publica es lo mismo que se prueba: antes de generar, las pruebas del MVP.
+      - name: Pruebas del MVP
+        working-directory: mvp
+        run: npm test
 
-      - uses: actions/configure-pages@v6
+      # Sin dependencias: build.mjs copia las pantallas y prepara el servidor para el navegador.
+      - name: Generar el sitio
+        run: node pages/build.mjs --base "${{ steps.pages.outputs.base_path }}" --out _site
 
       - uses: actions/upload-pages-artifact@v5
         with:
