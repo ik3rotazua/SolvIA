@@ -1,0 +1,86 @@
+<Solution>
+  <Folder Name="/Analytics/" />
+  <Folder Name="/Analytics/src/">
+    <Project Path="Analytics/src/SolvIA.Analytics/SolvIA.Analytics.csproj" />
+  </Folder>
+  <Folder Name="/Analytics/tests/">
+    <Project Path="Analytics/tests/SolvIA.Analytics.Tests/SolvIA.Analytics.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Cases/" />
+  <Folder Name="/Cases/src/">
+    <Project Path="Cases/src/SolvIA.Cases/SolvIA.Cases.csproj" />
+  </Folder>
+  <Folder Name="/Cases/tests/">
+    <Project Path="Cases/tests/SolvIA.Cases.Tests/SolvIA.Cases.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Channels/" />
+  <Folder Name="/Channels/src/">
+    <Project Path="Channels/src/SolvIA.Channels/SolvIA.Channels.csproj" />
+  </Folder>
+  <Folder Name="/Channels/tests/">
+    <Project Path="Channels/tests/SolvIA.Channels.Tests/SolvIA.Channels.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Escalation/" />
+  <Folder Name="/Escalation/src/">
+    <Project Path="Escalation/src/SolvIA.Escalation/SolvIA.Escalation.csproj" />
+  </Folder>
+  <Folder Name="/Escalation/tests/">
+    <Project Path="Escalation/tests/SolvIA.Escalation.Tests/SolvIA.Escalation.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Evidence/" />
+  <Folder Name="/Evidence/src/">
+    <Project Path="Evidence/src/SolvIA.Evidence/SolvIA.Evidence.csproj" />
+  </Folder>
+  <Folder Name="/Evidence/tests/">
+    <Project Path="Evidence/tests/SolvIA.Evidence.Tests/SolvIA.Evidence.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Gateway/" />
+  <Folder Name="/Gateway/src/">
+    <Project Path="Gateway/src/SolvIA.Gateway/SolvIA.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/Gateway/tests/">
+    <Project Path="Gateway/tests/SolvIA.Gateway.Tests/SolvIA.Gateway.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Identity/" />
+  <Folder Name="/Identity/src/">
+    <Project Path="Identity/src/SolvIA.Identity/SolvIA.Identity.csproj" />
+  </Folder>
+  <Folder Name="/Identity/tests/">
+    <Project Path="Identity/tests/SolvIA.Identity.Tests/SolvIA.Identity.Tests.csproj" />
+  </Folder>
+  <Folder Name="/ItsmSimulator/" />
+  <Folder Name="/ItsmSimulator/src/">
+    <Project Path="ItsmSimulator/src/SolvIA.ItsmSimulator/SolvIA.ItsmSimulator.csproj" />
+  </Folder>
+  <Folder Name="/ItsmSimulator/tests/">
+    <Project Path="ItsmSimulator/tests/SolvIA.ItsmSimulator.Tests/SolvIA.ItsmSimulator.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Knowledge/" />
+  <Folder Name="/Knowledge/src/">
+    <Project Path="Knowledge/src/SolvIA.Knowledge/SolvIA.Knowledge.csproj" />
+  </Folder>
+  <Folder Name="/Knowledge/tests/">
+    <Project Path="Knowledge/tests/SolvIA.Knowledge.Tests/SolvIA.Knowledge.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Realtime/" />
+  <Folder Name="/Realtime/src/">
+    <Project Path="Realtime/src/SolvIA.Realtime/SolvIA.Realtime.csproj" />
+  </Folder>
+  <Folder Name="/Realtime/tests/">
+    <Project Path="Realtime/tests/SolvIA.Realtime.Tests/SolvIA.Realtime.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Shared/" />
+  <Folder Name="/Shared/src/">
+    <Project Path="Shared/src/SolvIA.Shared/SolvIA.Shared.csproj" />
+  </Folder>
+  <Folder Name="/Shared/tests/">
+    <Project Path="Shared/tests/SolvIA.Shared.Tests/SolvIA.Shared.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Ticketing/" />
+  <Folder Name="/Ticketing/src/">
+    <Project Path="Ticketing/src/SolvIA.Ticketing/SolvIA.Ticketing.csproj" />
+  </Folder>
+  <Folder Name="/Ticketing/tests/">
+    <Project Path="Ticketing/tests/SolvIA.Ticketing.Tests/SolvIA.Ticketing.Tests.csproj" />
+  </Folder>
+</Solution>

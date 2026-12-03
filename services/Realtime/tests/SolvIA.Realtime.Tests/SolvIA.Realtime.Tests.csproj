@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SolvIA.Realtime\SolvIA.Realtime.csproj" />
+  </ItemGroup>
+
+</Project>

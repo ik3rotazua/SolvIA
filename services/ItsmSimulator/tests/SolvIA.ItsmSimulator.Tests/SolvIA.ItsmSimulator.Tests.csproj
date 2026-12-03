@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SolvIA.ItsmSimulator\SolvIA.ItsmSimulator.csproj" />
+  </ItemGroup>
+
+</Project>
