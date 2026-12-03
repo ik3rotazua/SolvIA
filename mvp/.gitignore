@@ -1,0 +1,5 @@
+# Datos de la demo (se regeneran solos al arrancar)
+data/
+# Certificado local para la demo con móvil
+certs/
+node_modules/

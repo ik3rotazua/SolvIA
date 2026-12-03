@@ -1,0 +1,31 @@
+# Extracto de registros de acceso · App Service citas-aurora-prod · 3 dic 2026, 10:30-10:40 (hora local)
+# Peticiones totales en la franja: 51 214 (media de un jueves a esta hora: 1 900)
+# POST /login: 48 037 · respuestas 401: 47 980 · respuestas 503: 3 204
+
+## Peticiones POST /login por IP de origen
+203.0.113.41     9 812
+203.0.113.77     8 644
+198.51.100.23    8 205
+198.51.100.118   7 731
+192.0.2.56       7 102
+192.0.2.201      6 543
+(resto: 57 peticiones desde 49 IP distintas)
+
+## Muestra
+2026-12-03T10:31:02.114 203.0.113.41   POST /login 401 0.212s "python-requests/2.32" usuario=a.martin
+2026-12-03T10:31:02.131 203.0.113.41   POST /login 401 0.198s "python-requests/2.32" usuario=a.martinez
+2026-12-03T10:31:02.140 198.51.100.23  POST /login 401 0.224s "python-requests/2.32" usuario=admin
+2026-12-03T10:31:02.166 203.0.113.77   POST /login 401 0.203s "python-requests/2.32" usuario=b.garcia
+2026-12-03T10:31:02.171 192.0.2.56     POST /login 401 0.231s "python-requests/2.32" usuario=c.lopez
+2026-12-03T10:31:02.189 198.51.100.118 POST /login 401 0.217s "python-requests/2.32" usuario=recepcion
+2026-12-03T10:31:02.204 192.0.2.201    POST /login 401 0.209s "python-requests/2.32" usuario=d.ruiz
+2026-12-03T10:31:02.230 203.0.113.41   POST /login 401 0.221s "python-requests/2.32" usuario=a.martin1
+2026-12-03T10:31:02.247 10.20.4.18     GET  /reservar 503 30.004s "Mozilla/5.0 (iPhone)"
+2026-12-03T10:31:02.251 203.0.113.77   POST /login 401 0.199s "python-requests/2.32" usuario=b.garcia1
+2026-12-03T10:31:02.270 198.51.100.23  POST /login 401 0.226s "python-requests/2.32" usuario=administrador
+2026-12-03T10:31:02.288 10.20.7.93     GET  /reservar 503 30.001s "Mozilla/5.0 (Windows NT 10.0)"
+
+## Observaciones
+- Mismo agente de usuario en las seis IP y nombres de usuario generados por diccionario.
+- Ningún 200 en POST /login desde esas IP en la franja analizada.
+- La saturación de CPU coincide minuto a minuto con el volumen de POST /login.

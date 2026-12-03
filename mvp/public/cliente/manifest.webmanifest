@@ -1,0 +1,14 @@
+{
+  "name": "Integra Asiste",
+  "short_name": "Asiste",
+  "description": "Atención técnica de Integra: contacta con el CAU y sigue tus casos.",
+  "start_url": "/cliente/",
+  "scope": "/cliente/",
+  "display": "standalone",
+  "background_color": "#f4f3ef",
+  "theme_color": "#d6246e",
+  "lang": "es",
+  "icons": [
+    { "src": "/comun/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

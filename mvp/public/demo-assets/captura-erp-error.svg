@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="600" fill="#0f4c81"/>
+  <rect x="60" y="50" width="840" height="500" fill="#f5f6f8" stroke="#9aa5b1"/>
+  <rect x="60" y="50" width="840" height="34" fill="#1f3a5f"/>
+  <text x="76" y="72" font-size="14" fill="#ffffff">Gestión ERP · Bodegas Valdeolmo</text>
+  <text x="852" y="73" font-size="16" fill="#ffffff">—  ☐  ✕</text>
+  <rect x="60" y="84" width="840" height="30" fill="#e3e7ec"/>
+  <text x="76" y="104" font-size="13" fill="#374151">Archivo    Ventas    Compras    Almacén    Facturación    Ayuda</text>
+  <rect x="84" y="134" width="180" height="392" fill="#ffffff" stroke="#d5dae0"/>
+  <text x="98" y="162" font-size="13" fill="#9ca3af">Clientes</text>
+  <text x="98" y="190" font-size="13" fill="#9ca3af">Pedidos</text>
+  <text x="98" y="218" font-size="13" fill="#9ca3af">Albaranes</text>
+  <text x="98" y="246" font-size="13" fill="#9ca3af">Facturas</text>
+  <rect x="284" y="134" width="592" height="392" fill="#ffffff" stroke="#d5dae0"/>
+  <rect x="250" y="196" width="460" height="230" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="250" y="196" width="460" height="32" fill="#e5e7eb"/>
+  <text x="264" y="217" font-size="13" font-weight="600" fill="#111827">Error de conexión</text>
+  <circle cx="294" cy="286" r="22" fill="#dc2626"/>
+  <rect x="283" y="282" width="22" height="8" fill="#ffffff" transform="rotate(45 294 286)"/>
+  <rect x="283" y="282" width="22" height="8" fill="#ffffff" transform="rotate(-45 294 286)"/>
+  <text x="334" y="272" font-size="14" fill="#111827">No se puede conectar con el servidor</text>
+  <text x="334" y="294" font-size="14" fill="#111827">de base de datos (vm-erp-prod).</text>
+  <text x="334" y="326" font-size="12" fill="#6b7280">Tiempo de espera agotado. Código 10060.</text>
+  <text x="334" y="346" font-size="12" fill="#6b7280">Compruebe la conexión de red y vuelva a intentarlo.</text>
+  <rect x="512" y="378" width="86" height="30" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="530" y="398" font-size="13" fill="#111827">Reintentar</text>
+  <rect x="608" y="378" width="86" height="30" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="634" y="398" font-size="13" fill="#111827">Cerrar</text>
+  <rect x="0" y="560" width="960" height="40" fill="#0b2f52"/>
+  <text x="860" y="585" font-size="13" fill="#ffffff">08:57</text>
+</svg>

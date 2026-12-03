@@ -1,0 +1,696 @@
+[
+  {
+    "id": "KB-101",
+    "audiencia": "cliente",
+    "usos": 64,
+    "titulo": "Restablecer tu contraseña de Microsoft 365",
+    "resumen": "Si has olvidado la contraseña o ha caducado, puedes cambiarla tú mismo en un par de minutos.",
+    "servicios": [
+      "cuentas",
+      "m365"
+    ],
+    "tipos": [
+      "acceso"
+    ],
+    "etiquetas": [
+      "contraseña",
+      "clave",
+      "olvidado",
+      "caducada",
+      "restablecer",
+      "cambiar",
+      "no puedo entrar"
+    ],
+    "pasos": [
+      "En la pantalla de inicio de sesión de Microsoft 365, pulsa «He olvidado mi contraseña».",
+      "Escribe tu correo de empresa y completa la comprobación de seguridad.",
+      "Elige cómo recibir el código (aplicación de verificación, SMS o correo alternativo) e introdúcelo.",
+      "Escribe la contraseña nueva: al menos 12 caracteres y distinta de las anteriores.",
+      "Vuelve a iniciar sesión en el ordenador y en el móvil con la contraseña nueva."
+    ],
+    "nota": "Si no te llega el código o no tienes método de verificación, abre un caso: el CAU verificará tu identidad.",
+    "fuente": "SharePoint"
+  },
+  {
+    "id": "KB-102",
+    "audiencia": "interno",
+    "usos": 118,
+    "titulo": "Desbloquear un usuario bloqueado por intentos fallidos",
+    "resumen": "Procedimiento del CAU para desbloquear una cuenta y evitar que vuelva a bloquearse.",
+    "servicios": [
+      "cuentas"
+    ],
+    "tipos": [
+      "acceso"
+    ],
+    "etiquetas": [
+      "bloqueada",
+      "bloqueado",
+      "bloqueo",
+      "usuario",
+      "cuenta",
+      "desbloquear",
+      "intentos",
+      "windows",
+      "entrar",
+      "active directory"
+    ],
+    "pasos": [
+      "Verifica la identidad del usuario con dos datos del contrato. No uses el correo: puede estar comprometido.",
+      "Localiza el origen de los bloqueos: un móvil con la contraseña antigua, una unidad de red o una sesión abierta en otro equipo.",
+      "Desbloquea la cuenta en el directorio (Active Directory o Entra ID).",
+      "Si no recuerda la contraseña, genera una temporal con cambio obligatorio en el primer inicio.",
+      "Pide al usuario que entre mientras sigues en la llamada y confirma que accede."
+    ],
+    "nota": "Más de tres bloqueos en una semana o intentos desde ubicaciones desconocidas: trátalo como posible incidente de seguridad.",
+    "fuente": "Herramienta de ticketing"
+  },
+  {
+    "id": "KB-103",
+    "audiencia": "cliente",
+    "usos": 41,
+    "titulo": "La VPN no conecta: comprobaciones rápidas",
+    "resumen": "Los cinco pasos que resuelven la mayoría de problemas de conexión por VPN desde casa.",
+    "servicios": [
+      "red"
+    ],
+    "tipos": [
+      "acceso",
+      "averia"
+    ],
+    "etiquetas": [
+      "vpn",
+      "conecta",
+      "conexión",
+      "teletrabajo",
+      "casa",
+      "remoto"
+    ],
+    "pasos": [
+      "Comprueba que tienes Internet abriendo cualquier página web.",
+      "Cierra del todo el programa de la VPN y vuelve a abrirlo.",
+      "Revisa que usas tu usuario y contraseña actuales. Si la cambiaste hace poco, usa la nueva.",
+      "Si te pide un código, apruébalo en la aplicación de verificación del móvil.",
+      "Si otras páginas también van lentas, reinicia el router de casa."
+    ],
+    "nota": "Si sigue sin conectar, abre un caso y adjunta una captura del mensaje de error.",
+    "fuente": "Confluence"
+  },
+  {
+    "id": "KB-104",
+    "audiencia": "cliente",
+    "usos": 37,
+    "titulo": "Outlook no sincroniza o pide la contraseña una y otra vez",
+    "resumen": "Qué hacer cuando no entra correo nuevo o Outlook no deja de pedir la contraseña.",
+    "servicios": [
+      "m365"
+    ],
+    "tipos": [
+      "averia",
+      "acceso"
+    ],
+    "etiquetas": [
+      "outlook",
+      "correo",
+      "sincroniza",
+      "contraseña",
+      "pide",
+      "buzón",
+      "no llegan"
+    ],
+    "pasos": [
+      "Entra en el correo desde el navegador (Outlook en la web). Si ahí funciona, el problema está en el programa del equipo.",
+      "Cierra Outlook, espera diez segundos y vuelve a abrirlo.",
+      "Si acabas de cambiar la contraseña, abre el «Administrador de credenciales» de Windows y elimina las entradas de Office y Outlook. Al abrir Outlook te pedirá la nueva.",
+      "Comprueba la fecha y la hora del equipo: un desfase impide iniciar sesión.",
+      "Reinicia el equipo."
+    ],
+    "nota": "",
+    "fuente": "SharePoint"
+  },
+  {
+    "id": "KB-105",
+    "audiencia": "cliente",
+    "usos": 52,
+    "titulo": "La impresora no imprime o aparece «sin conexión»",
+    "resumen": "Comprobaciones básicas antes de abrir un caso de impresión.",
+    "servicios": [
+      "impresion"
+    ],
+    "tipos": [
+      "averia"
+    ],
+    "etiquetas": [
+      "impresora",
+      "imprimir",
+      "imprime",
+      "sin conexión",
+      "cola",
+      "atasco",
+      "papel"
+    ],
+    "pasos": [
+      "Comprueba que está encendida, con papel y sin avisos en su pantalla.",
+      "Apágala, espera treinta segundos y vuelve a encenderla.",
+      "En tu equipo abre Configuración › Bluetooth y dispositivos › Impresoras, entra en la cola y cancela los documentos atascados.",
+      "Imprime una página de prueba desde esa misma pantalla.",
+      "Si es una impresora de red y no le funciona a nadie, indícalo al abrir el caso."
+    ],
+    "nota": "",
+    "fuente": "Wiki interna"
+  },
+  {
+    "id": "KB-106",
+    "audiencia": "cliente",
+    "usos": 29,
+    "titulo": "Configurar la verificación en dos pasos en un móvil nuevo",
+    "resumen": "Cómo pasar la aplicación de verificación a tu móvil nuevo sin quedarte fuera de la cuenta.",
+    "servicios": [
+      "cuentas"
+    ],
+    "tipos": [
+      "acceso",
+      "peticion"
+    ],
+    "etiquetas": [
+      "mfa",
+      "verificación",
+      "dos pasos",
+      "doble factor",
+      "autenticador",
+      "móvil nuevo",
+      "código"
+    ],
+    "pasos": [
+      "Si aún tienes el móvil antiguo, úsalo para entrar en «Información de seguridad» de tu cuenta.",
+      "Pulsa «Agregar método de inicio de sesión» y elige la aplicación de autenticación.",
+      "Instala la aplicación en el móvil nuevo y escanea el código QR que aparece en pantalla.",
+      "Aprueba la notificación de prueba y elimina el método del móvil antiguo.",
+      "Si ya no tienes el móvil antiguo, abre un caso: el CAU verificará tu identidad y restablecerá el método."
+    ],
+    "nota": "",
+    "fuente": "SharePoint"
+  },
+  {
+    "id": "KB-107",
+    "audiencia": "cliente",
+    "usos": 33,
+    "titulo": "El Wi-Fi de la oficina va lento o se corta",
+    "resumen": "Cómo distinguir un problema de tu equipo de una avería del punto de acceso.",
+    "servicios": [
+      "red"
+    ],
+    "tipos": [
+      "lentitud",
+      "averia"
+    ],
+    "etiquetas": [
+      "wifi",
+      "lento",
+      "corta",
+      "cortes",
+      "cae",
+      "señal",
+      "punto de acceso",
+      "desconecta",
+      "inalámbrica"
+    ],
+    "pasos": [
+      "Comprueba si le pasa a más personas o solo a tu equipo.",
+      "Acércate al punto de acceso y mira si mejora: así descartas falta de cobertura.",
+      "Desactiva y activa el Wi-Fi del equipo. Si sigue igual, «olvida» la red y vuelve a conectarte.",
+      "Mira las luces del punto de acceso. Si hay una luz roja o está apagado, hazle una foto y adjúntala al caso.",
+      "No lo desenchufes si hay más gente trabajando: avisa al CAU."
+    ],
+    "nota": "Si afecta a varias personas, abre el caso indicando en qué zona de la oficina ocurre.",
+    "fuente": "Confluence"
+  },
+  {
+    "id": "KB-108",
+    "audiencia": "cliente",
+    "usos": 45,
+    "titulo": "Mi ordenador va muy lento: primeros pasos",
+    "resumen": "Lo que conviene probar antes de pedir ayuda cuando el equipo tarda en todo.",
+    "servicios": [
+      "puesto"
+    ],
+    "tipos": [
+      "lentitud"
+    ],
+    "etiquetas": [
+      "lento",
+      "ordenador",
+      "portátil",
+      "tarda",
+      "cuelga",
+      "rendimiento"
+    ],
+    "pasos": [
+      "Reinicia el equipo desde Inicio › Reiniciar. Cerrar la tapa no cuenta como reinicio.",
+      "Cierra los programas y las pestañas del navegador que no estés usando.",
+      "Comprueba el espacio libre del disco: conviene tener al menos un 10 % libre.",
+      "Deja que termine las actualizaciones pendientes de Windows.",
+      "Si sigue lento, abre un caso indicando desde cuándo ocurre y con qué programas."
+    ],
+    "nota": "",
+    "fuente": "Wiki interna"
+  },
+  {
+    "id": "KB-109",
+    "audiencia": "cliente",
+    "usos": 22,
+    "titulo": "Recuperar un archivo borrado de OneDrive o SharePoint",
+    "resumen": "La papelera y el historial de versiones resuelven casi todos los borrados accidentales.",
+    "servicios": [
+      "m365",
+      "backup"
+    ],
+    "tipos": [
+      "peticion",
+      "consulta"
+    ],
+    "etiquetas": [
+      "recuperar",
+      "archivo",
+      "borrado",
+      "eliminado",
+      "papelera",
+      "onedrive",
+      "sharepoint",
+      "versión"
+    ],
+    "pasos": [
+      "Abre OneDrive o el sitio de SharePoint en el navegador.",
+      "Entra en «Papelera de reciclaje», en el menú de la izquierda.",
+      "Selecciona el archivo y pulsa «Restaurar».",
+      "Si lo que buscas es una versión anterior, haz clic derecho sobre el archivo y abre «Historial de versiones».",
+      "Si no aparece, abre un caso con el nombre, la carpeta y la fecha aproximada: lo buscaremos en la copia de seguridad."
+    ],
+    "nota": "",
+    "fuente": "SharePoint"
+  },
+  {
+    "id": "KB-110",
+    "audiencia": "cliente",
+    "usos": 31,
+    "titulo": "He recibido un correo sospechoso: qué hacer",
+    "resumen": "Cómo actuar ante un posible intento de fraude sin ponerte en riesgo.",
+    "servicios": [
+      "seguridad",
+      "m365"
+    ],
+    "tipos": [
+      "seguridad"
+    ],
+    "etiquetas": [
+      "phishing",
+      "sospechoso",
+      "correo",
+      "enlace",
+      "fraude",
+      "suplantación",
+      "adjunto",
+      "banco"
+    ],
+    "pasos": [
+      "No abras enlaces ni adjuntos y no respondas.",
+      "No lo reenvíes a tus compañeros.",
+      "Usa el botón «Informar» de Outlook o abre un caso adjuntando una captura.",
+      "Si ya pulsaste el enlace o escribiste tu contraseña, dínoslo en el caso y cámbiala de inmediato.",
+      "Si abriste un adjunto y el equipo se comporta de forma extraña, desconéctalo de la red y llama al CAU."
+    ],
+    "nota": "",
+    "fuente": "Confluence"
+  },
+  {
+    "id": "KB-111",
+    "audiencia": "cliente",
+    "usos": 12,
+    "fuente": "Confluence",
+    "titulo": "He recibido una alerta del SOC: qué significa y qué hacer",
+    "resumen": "El SOC vigila tus sistemas y te avisa cuando ve algo inusual. Casi siempre basta con confirmar si has sido tú.",
+    "servicios": [
+      "seguridad",
+      "cuentas"
+    ],
+    "tipos": [
+      "seguridad"
+    ],
+    "etiquetas": [
+      "alerta",
+      "soc",
+      "seguridad",
+      "inicio de sesión",
+      "ubicación",
+      "inusual",
+      "aviso",
+      "sospechoso"
+    ],
+    "pasos": [
+      "Lee qué ha detectado la alerta: un inicio de sesión desde un lugar nuevo, un archivo bloqueado, un cambio de configuración.",
+      "Piensa si has sido tú: un viaje, un móvil nuevo o una instalación reciente lo explican casi siempre.",
+      "Responde en el caso con lo que sepas. Si has sido tú, dilo; si no lo reconoces, dilo también.",
+      "No cambies contraseñas ni desinstales nada hasta que te lo indiquemos: puede borrar pistas.",
+      "Si la alerta habla de un archivo cifrado o de un equipo aislado, llama al CAU."
+    ],
+    "nota": "Aunque parezca una falsa alarma, no la ignores: abre un caso para que el SOC la cierre."
+  },
+  {
+    "id": "KB-201",
+    "audiencia": "interno",
+    "usos": 19,
+    "titulo": "Errores 5xx o lentitud en una web alojada en Azure App Service",
+    "resumen": "Primer diagnóstico del CAU cuando una web del cliente responde lenta o devuelve errores 500, 502 o 503.",
+    "servicios": [
+      "cloud"
+    ],
+    "tipos": [
+      "lentitud",
+      "averia"
+    ],
+    "etiquetas": [
+      "503",
+      "502",
+      "500",
+      "5xx",
+      "web",
+      "portal",
+      "lenta",
+      "lentísima",
+      "caída",
+      "app service",
+      "azure",
+      "error",
+      "cita online"
+    ],
+    "pasos": [
+      "Confirma el alcance: comprueba si falla para todos los usuarios o solo desde la red del cliente.",
+      "En el portal de Azure abre el App Service y entra en «Diagnosticar y solucionar problemas»: revisa disponibilidad y errores HTTP 5xx.",
+      "Revisa CPU, memoria y número de peticiones del plan durante la última hora.",
+      "Si un proceso está saturado, reinicia la aplicación avisando antes al cliente.",
+      "Si tras el reinicio la CPU o las peticiones siguen disparadas, escala a Cloud con capturas de las métricas."
+    ],
+    "nota": "Un volumen de peticiones anómalo no es un problema de capacidad: puede ser un ataque. Consulta KB-203.",
+    "fuente": "Confluence"
+  },
+  {
+    "id": "KB-202",
+    "audiencia": "interno",
+    "usos": 14,
+    "titulo": "Una máquina virtual de Azure no arranca o no responde",
+    "resumen": "Qué revisar y qué no tocar antes de escalar a Cloud.",
+    "servicios": [
+      "cloud",
+      "servidores"
+    ],
+    "tipos": [
+      "averia"
+    ],
+    "etiquetas": [
+      "máquina virtual",
+      "vm",
+      "azure",
+      "no arranca",
+      "detenida",
+      "no responde",
+      "parada",
+      "servidor"
+    ],
+    "pasos": [
+      "En el portal de Azure comprueba el estado de la máquina: en ejecución, detenida o desasignada.",
+      "Abre «Diagnósticos de arranque» y revisa la captura de pantalla y el registro serie.",
+      "Consulta «Estado de los recursos» por si hay una incidencia de plataforma en la región.",
+      "Si el disco del sistema está lleno o el arranque falla, no la reinicies en bucle: escala a Cloud.",
+      "Anota la hora de la última copia válida antes de cualquier cambio."
+    ],
+    "nota": "",
+    "fuente": "Confluence"
+  },
+  {
+    "id": "KB-203",
+    "audiencia": "interno",
+    "usos": 6,
+    "titulo": "Indicios de ataque en los registros de acceso a una web",
+    "resumen": "Cómo reconocer un ataque de fuerza bruta en los registros y cuándo pasar el caso a Respuesta a incidentes.",
+    "servicios": [
+      "cloud",
+      "seguridad"
+    ],
+    "tipos": [
+      "seguridad"
+    ],
+    "etiquetas": [
+      "ataque",
+      "fuerza bruta",
+      "login",
+      "ip",
+      "logs",
+      "registros",
+      "relleno de credenciales",
+      "peticiones",
+      "anómalo",
+      "waf",
+      "automatizados"
+    ],
+    "pasos": [
+      "Agrupa las peticiones por IP de origen y por ruta. Muchas peticiones a /login desde pocas IP son señal de fuerza bruta.",
+      "Compara el volumen con el de un día normal a la misma hora.",
+      "No borres ni rotes registros: exporta un extracto y adjúntalo al caso como evidencia.",
+      "Si no eres del equipo de seguridad, no apliques bloqueos por tu cuenta: puedes destruir evidencias o cortar a usuarios legítimos.",
+      "Reclasifica el caso como incidente de seguridad y escálalo a Respuesta a incidentes (nivel 3)."
+    ],
+    "nota": "El motivo del escalado debe incluir IP de origen, ruta atacada y franja horaria.",
+    "fuente": "Wiki interna"
+  },
+  {
+    "id": "KB-204",
+    "audiencia": "interno",
+    "usos": 17,
+    "titulo": "Restaurar desde copia de seguridad: comprobaciones previas",
+    "resumen": "Qué confirmar con el cliente antes de lanzar una restauración.",
+    "servicios": [
+      "backup"
+    ],
+    "tipos": [
+      "peticion",
+      "averia"
+    ],
+    "etiquetas": [
+      "restaurar",
+      "copia",
+      "copias",
+      "backup",
+      "recuperar",
+      "restauración",
+      "fallida",
+      "avisos"
+    ],
+    "pasos": [
+      "Confirma con el cliente qué hay que recuperar y de qué fecha.",
+      "Comprueba que el último trabajo de copia terminó correctamente y localiza el punto de restauración.",
+      "Restaura siempre en una ubicación alternativa, nunca sobre el original.",
+      "Valida el contenido con el cliente antes de sustituir nada.",
+      "Si la copia aparece con errores o avisos repetidos, escala a Backup y continuidad."
+    ],
+    "nota": "",
+    "fuente": "Herramienta de ticketing"
+  },
+  {
+    "id": "KB-205",
+    "audiencia": "interno",
+    "usos": 12,
+    "titulo": "Cortes de red en una sede: diagnóstico de switch y cortafuegos",
+    "resumen": "Guía de Redes para acotar un corte intermitente.",
+    "servicios": [
+      "red"
+    ],
+    "tipos": [
+      "lentitud",
+      "averia"
+    ],
+    "etiquetas": [
+      "cortes",
+      "red",
+      "switch",
+      "cortafuegos",
+      "sede",
+      "intermitente",
+      "poe",
+      "punto de acceso",
+      "almacén"
+    ],
+    "pasos": [
+      "Delimita el alcance: una sede, una planta o un único punto de acceso.",
+      "Revisa en la monitorización las caídas del enlace y el uso de CPU del cortafuegos.",
+      "Comprueba en el switch los errores de puerto, posibles bucles y el consumo PoE del puerto afectado.",
+      "Cambia el dispositivo a otro puerto PoE para descartar un puerto degradado.",
+      "Si afecta a toda la sede, abre incidencia con el operador y avisa al cliente."
+    ],
+    "nota": "",
+    "fuente": "Wiki interna"
+  },
+  {
+    "id": "KB-206",
+    "audiencia": "interno",
+    "usos": 21,
+    "titulo": "El ERP no abre o da error de conexión con el servidor",
+    "resumen": "Comprobaciones del CAU antes de decidir si el fallo es de la aplicación o de la plataforma.",
+    "servicios": [
+      "erp"
+    ],
+    "tipos": [
+      "averia"
+    ],
+    "etiquetas": [
+      "erp",
+      "no abre",
+      "abrir",
+      "error",
+      "conexión",
+      "servidor",
+      "base de datos",
+      "facturación",
+      "programa de gestión"
+    ],
+    "pasos": [
+      "Comprueba si le ocurre a un usuario o a todos.",
+      "Verifica que el servicio del ERP está iniciado en el servidor de aplicaciones.",
+      "Comprueba la conexión con el servidor de base de datos: ping y puerto.",
+      "Averigua dónde está alojado el servidor. Si es una máquina virtual en la nube, revisa su estado antes de tocar la aplicación.",
+      "Si el servidor responde y el fallo es de la aplicación, escala a ERP y aplicaciones."
+    ],
+    "nota": "Si la máquina virtual está detenida, el caso es de Cloud, no de Aplicaciones.",
+    "fuente": "Herramienta de ticketing"
+  },
+  {
+    "id": "KB-207",
+    "audiencia": "interno",
+    "usos": 48,
+    "titulo": "Alta de un nuevo usuario: cuenta, licencia y equipo",
+    "resumen": "Lista de comprobación para una incorporación.",
+    "servicios": [
+      "cuentas",
+      "m365",
+      "puesto"
+    ],
+    "tipos": [
+      "peticion"
+    ],
+    "etiquetas": [
+      "alta",
+      "nuevo usuario",
+      "incorporación",
+      "empleada",
+      "empleado",
+      "licencia",
+      "cuenta nueva"
+    ],
+    "pasos": [
+      "Confirma que la petición viene de un interlocutor autorizado del cliente.",
+      "Crea la cuenta siguiendo la nomenclatura del cliente y asígnala a los grupos de su puesto.",
+      "Asigna la licencia de Microsoft 365 y comprueba que hay licencias disponibles.",
+      "Prepara el equipo con la plantilla del cliente y registra el número de serie.",
+      "Entrega las credenciales temporales por un canal distinto al correo de empresa."
+    ],
+    "nota": "",
+    "fuente": "SharePoint"
+  },
+  {
+    "id": "KB-208",
+    "audiencia": "interno",
+    "usos": 15,
+    "titulo": "Un buzón compartido no aparece en Outlook",
+    "resumen": "Permisos y automapeo en buzones compartidos.",
+    "servicios": [
+      "m365"
+    ],
+    "tipos": [
+      "averia",
+      "peticion"
+    ],
+    "etiquetas": [
+      "buzón compartido",
+      "buzón",
+      "outlook",
+      "no aparece",
+      "permisos",
+      "compartido"
+    ],
+    "pasos": [
+      "Comprueba que el usuario tiene permiso de acceso total sobre el buzón.",
+      "Recuerda que el automapeo puede tardar hasta una hora en aplicarse.",
+      "Pide al usuario que cierre y abra Outlook.",
+      "Si no aparece, añade el buzón manualmente desde la configuración de la cuenta.",
+      "Si el permiso está concedido a través de un grupo, asígnalo directamente al usuario."
+    ],
+    "nota": "",
+    "fuente": "Herramienta de ticketing"
+  },
+  {
+    "id": "KB-209",
+    "audiencia": "interno",
+    "usos": 9,
+    "titulo": "Aislar un equipo con posible malware",
+    "resumen": "Primeros pasos de contención antes de que intervenga el SOC.",
+    "servicios": [
+      "seguridad",
+      "puesto"
+    ],
+    "tipos": [
+      "seguridad"
+    ],
+    "etiquetas": [
+      "malware",
+      "virus",
+      "ransomware",
+      "aislar",
+      "infectado",
+      "antivirus",
+      "cifrado"
+    ],
+    "pasos": [
+      "Pide al usuario que desconecte el equipo de la red (cable y Wi-Fi) sin apagarlo.",
+      "Aísla el equipo desde la consola de protección si está disponible.",
+      "No ejecutes limpiadores ni borres archivos: pueden destruir evidencias.",
+      "Recoge qué hizo el usuario justo antes: adjunto abierto, enlace, dispositivo USB.",
+      "Escala al SOC como incidente de seguridad con todo lo anterior."
+    ],
+    "nota": "",
+    "fuente": "Wiki interna"
+  },
+  {
+    "id": "KB-210",
+    "audiencia": "interno",
+    "usos": 26,
+    "fuente": "Confluence",
+    "titulo": "La VPN no conecta con los parámetros correctos (error 809)",
+    "resumen": "Qué comprobar en el CAU antes de escalar una VPN de usuario que no conecta.",
+    "servicios": [
+      "red"
+    ],
+    "tipos": [
+      "acceso",
+      "averia"
+    ],
+    "etiquetas": [
+      "vpn",
+      "809",
+      "error",
+      "conecta",
+      "conectar",
+      "parámetros",
+      "servidor no responde",
+      "router",
+      "puertos",
+      "configurada"
+    ],
+    "pasos": [
+      "Repasa con el usuario el servidor, el tipo de VPN y las credenciales: tienen que coincidir con la ficha del cliente.",
+      "Pídele que pruebe desde otra red, por ejemplo con los datos del móvil, para descartar la red de origen.",
+      "Comprueba que su cuenta tiene permiso de acceso remoto y no está bloqueada.",
+      "El error 809 indica que el servidor de VPN no responde: suele ser un router o un cortafuegos que no deja pasar el tráfico.",
+      "Si los parámetros son correctos y sigue sin conectar, escala a Soporte N2 con la captura del error."
+    ],
+    "nota": "Anota qué has comprobado: la regla de escalado usa las pruebas realizadas para proponer Soporte N2."
+  }
+]

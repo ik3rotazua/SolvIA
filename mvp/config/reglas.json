@@ -1,0 +1,149 @@
+[
+  {
+    "id": "R-01", "prioridad": 110, "activa": true,
+    "nombre": "Protocolo sanitario: seguridad en Clínicas Aurora",
+    "si": { "cliente": ["aurora"], "tipo": ["seguridad"] },
+    "entonces": { "equipo": "sec-ir" },
+    "porque": "Cliente de sector crítico con protocolo propio: cualquier incidente de seguridad salta directamente al nivel 3."
+  },
+  {
+    "id": "R-02", "prioridad": 100, "activa": true,
+    "nombre": "Incidente de seguridad desde el CAU",
+    "si": { "nivelOrigen": [1], "tipo": ["seguridad"] },
+    "entonces": { "equipo": "sec-soc" },
+    "porque": "Los incidentes de seguridad van siempre directos a Ciberseguridad, sea cual sea el servicio afectado."
+  },
+  {
+    "id": "R-03", "prioridad": 100, "activa": true,
+    "nombre": "Un nivel 2 descubre un incidente de seguridad",
+    "si": { "nivelOrigen": [2], "tipo": ["seguridad"] },
+    "entonces": { "equipo": "sec-ir" },
+    "porque": "Si un especialista confirma indicios de ataque, el caso pasa a Respuesta a incidentes."
+  },
+  {
+    "id": "R-04", "prioridad": 95, "activa": true,
+    "nombre": "El texto menciona una alerta del SOC o indicios de ataque",
+    "si": { "nivelOrigen": [1], "palabras": ["alerta del soc", "alerta soc", "alerta de seguridad", "phishing", "ransomware", "malware", "virus", "correo sospechoso", "hackeado", "suplantación"] },
+    "entonces": { "equipo": "sec-soc" },
+    "porque": "Aunque se haya abierto como otra cosa, estas palabras apuntan a un incidente de seguridad."
+  },
+  {
+    "id": "R-05", "prioridad": 90, "activa": true,
+    "nombre": "VPN bien configurada que sigue sin conectar",
+    "si": { "nivelOrigen": [1], "probado": ["KB-103", "KB-210"] },
+    "entonces": { "equipo": "sg-n2" },
+    "porque": "Regla por pruebas realizadas: si la guía de la VPN ya se aplicó y los parámetros son correctos, lo lleva Soporte N2."
+  },
+  {
+    "id": "R-06", "prioridad": 85, "activa": true,
+    "nombre": "Incidencia crítica de puesto, cuentas o Microsoft 365",
+    "si": { "nivelOrigen": [1], "prioridadCaso": ["P1"], "servicio": ["puesto", "m365", "cuentas", "impresion", "backup"] },
+    "entonces": { "equipo": "sg-n3" },
+    "porque": "Regla por prioridad: con una incidencia crítica no se pasa por el nivel 2."
+  },
+  {
+    "id": "R-07", "prioridad": 80, "activa": true,
+    "nombre": "Servicios cloud",
+    "si": { "servicio": ["cloud"] },
+    "entonces": { "equipo": "it-cloud" },
+    "porque": "Las plataformas Azure y AWS las opera el equipo de Cloud de Sistemas IT."
+  },
+  {
+    "id": "R-08", "prioridad": 80, "activa": true,
+    "nombre": "ERP y aplicaciones de negocio",
+    "si": { "servicio": ["erp"] },
+    "entonces": { "equipo": "apps-erp" },
+    "porque": "Los fallos del ERP los atiende el departamento de Aplicaciones de negocio."
+  },
+  {
+    "id": "R-09", "prioridad": 80, "activa": true,
+    "nombre": "Servidores y virtualización",
+    "si": { "servicio": ["servidores"] },
+    "entonces": { "equipo": "it-infra" },
+    "porque": "Los servidores los opera Sistemas IT."
+  },
+  {
+    "id": "R-10", "prioridad": 80, "activa": true,
+    "nombre": "Datos e informes",
+    "si": { "servicio": ["datos"] },
+    "entonces": { "equipo": "datos-n2" },
+    "porque": "Informes y cuadros de mando son del departamento de Datos, BI e IA."
+  },
+  {
+    "id": "R-11", "prioridad": 80, "activa": true,
+    "nombre": "Aplicaciones a medida",
+    "si": { "servicio": ["desarrollo"] },
+    "entonces": { "equipo": "dev-n2" },
+    "porque": "Las aplicaciones hechas por Integra las mantiene Desarrollo de software."
+  },
+  {
+    "id": "R-12", "prioridad": 70, "activa": true,
+    "nombre": "Red, Wi-Fi y cortafuegos de la sede",
+    "si": { "servicio": ["red"] },
+    "entonces": { "equipo": "red-n2" },
+    "porque": "La infraestructura de red de los clientes es del departamento de Redes y Comunicaciones."
+  },
+  {
+    "id": "R-13", "prioridad": 65, "activa": true,
+    "nombre": "Licencias, contratos y facturas",
+    "si": { "nivelOrigen": [1], "tipo": ["peticion", "consulta"], "palabras": ["licencia", "renovación", "contrato", "factura", "presupuesto"] },
+    "entonces": { "equipo": "com-n2" },
+    "porque": "Las peticiones de licencias y las dudas de contrato las resuelve Comercial y Administración."
+  },
+  {
+    "id": "R-14", "prioridad": 60, "activa": true,
+    "nombre": "Puesto, Microsoft 365, cuentas, impresión y copias",
+    "si": { "servicio": ["puesto", "m365", "cuentas", "impresion", "backup"] },
+    "entonces": { "equipo": "sg-n2" },
+    "porque": "El día a día del usuario lo resuelve Soporte N2 de Servicios Gestionados."
+  },
+  {
+    "id": "R-15", "prioridad": 50, "activa": true,
+    "nombre": "El texto menciona Azure o AWS",
+    "si": { "palabras": ["azure", "aws", "app service", "máquina virtual", "suscripción"] },
+    "entonces": { "equipo": "it-cloud" },
+    "porque": "Aunque esté clasificado en otro servicio, la descripción apunta a la plataforma cloud."
+  },
+  {
+    "id": "R-16", "prioridad": 40, "activa": true,
+    "nombre": "Cloud o Sistemas sin solución",
+    "si": { "equipoOrigen": ["it-cloud", "it-infra"] },
+    "entonces": { "equipo": "it-arq" },
+    "porque": "Cuando el nivel 2 de Sistemas IT no lo resuelve, sube a sus especialistas sénior."
+  },
+  {
+    "id": "R-17", "prioridad": 40, "activa": true,
+    "nombre": "Soporte N2 sin solución",
+    "si": { "equipoOrigen": ["sg-n2"] },
+    "entonces": { "equipo": "sg-n3" },
+    "porque": "Cuando Soporte N2 no lo resuelve, sube a Soporte N3."
+  },
+  {
+    "id": "R-18", "prioridad": 40, "activa": true,
+    "nombre": "SOC sin contención",
+    "si": { "equipoOrigen": ["sec-soc"] },
+    "entonces": { "equipo": "sec-ir" },
+    "porque": "Si el SOC no puede contenerlo, interviene Respuesta a incidentes."
+  },
+  {
+    "id": "R-19", "prioridad": 35, "activa": true,
+    "nombre": "Redes, ERP, Desarrollo o Datos sin solución",
+    "si": { "equipoOrigen": ["red-n2", "apps-erp", "dev-n2", "datos-n2"] },
+    "entonces": { "equipo": "ext-fab" },
+    "porque": "Agotado el nivel 2 del departamento, se abre caso con el fabricante o el proveedor."
+  },
+  {
+    "id": "R-20", "prioridad": 30, "activa": true,
+    "nombre": "Nivel 3 sin solución",
+    "si": { "equipoOrigen": ["sg-n3", "it-arq"] },
+    "entonces": { "equipo": "ext-fab" },
+    "porque": "Si los especialistas sénior no lo resuelven, se escala al fabricante."
+  },
+  {
+    "id": "R-90", "prioridad": 10, "activa": true,
+    "nombre": "Sin regla específica desde el CAU",
+    "si": { "nivelOrigen": [1] },
+    "entonces": { "equipo": "sg-n2" },
+    "porque": "Regla por defecto: Soporte N2 hace el primer análisis."
+  }
+]

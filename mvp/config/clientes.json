@@ -1,0 +1,51 @@
+[
+  {
+    "id": "aurora",
+    "nombre": "Clínicas Aurora",
+    "sector": "Sanidad",
+    "contrato": "premium",
+    "ticketing": "servicenow",
+    "servicios": ["puesto", "m365", "cuentas", "red", "impresion", "cloud", "backup", "seguridad"],
+    "contactos": [
+      { "id": "maria", "nombre": "María Soler", "cargo": "Responsable de administración", "email": "maria.soler@clinicasaurora.example", "telefono": "600 000 101" },
+      { "id": "tomas", "nombre": "Tomás Rey", "cargo": "Recepción", "email": "tomas.rey@clinicasaurora.example", "telefono": "600 000 102" }
+    ]
+  },
+  {
+    "id": "riera",
+    "nombre": "Transportes Riera",
+    "sector": "Logística",
+    "contrato": "estandar",
+    "ticketing": "jira",
+    "servicios": ["puesto", "m365", "cuentas", "red", "impresion", "erp", "desarrollo", "seguridad"],
+    "contactos": [
+      { "id": "jordi", "nombre": "Jordi Riera", "cargo": "Gerente", "email": "jordi@transportesriera.example", "telefono": "600 000 201" },
+      { "id": "ana", "nombre": "Ana Pons", "cargo": "Administración", "email": "ana.pons@transportesriera.example", "telefono": "600 000 202" }
+    ]
+  },
+  {
+    "id": "valdeolmo",
+    "nombre": "Bodegas Valdeolmo",
+    "sector": "Alimentación",
+    "contrato": "estandar",
+    "ticketing": "ektnet",
+    "servicios": ["servidores", "backup", "red", "erp", "cloud", "cuentas", "m365", "datos"],
+    "contactos": [
+      { "id": "lucia", "nombre": "Lucía Navarro", "cargo": "Responsable de IT", "email": "lucia.navarro@valdeolmo.example", "telefono": "600 000 301" },
+      { "id": "hugo", "nombre": "Hugo Marín", "cargo": "Jefe de bodega", "email": "hugo.marin@valdeolmo.example", "telefono": "600 000 302" }
+    ]
+  },
+  {
+    "id": "lumen",
+    "nombre": "Gestoría Lumen",
+    "sector": "Servicios profesionales",
+    "contrato": "estandar",
+    "ticketing": "jira",
+    "tecnicoDedicado": "samuel",
+    "servicios": ["puesto", "m365", "cuentas", "impresion", "red"],
+    "contactos": [
+      { "id": "carlos", "nombre": "Carlos Vega", "cargo": "Socio director", "email": "carlos.vega@gestorialumen.example", "telefono": "600 000 401" },
+      { "id": "sara", "nombre": "Sara Díez", "cargo": "Asesora laboral", "email": "sara.diez@gestorialumen.example", "telefono": "600 000 402" }
+    ]
+  }
+]

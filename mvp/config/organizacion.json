@@ -1,0 +1,68 @@
+{
+  "marca": {
+    "nombre": "Integra Asiste",
+    "empresa": "Integra",
+    "lema": "Atención técnica de Servicios Gestionados",
+    "cau": {
+      "telefono": "900 000 000",
+      "telefonoEnlace": "+34900000000",
+      "whatsapp": "600 000 000",
+      "whatsappEnlace": "34600000000",
+      "email": "cau@integra.example",
+      "horario": "Según tu contrato"
+    }
+  },
+  "video": {
+    "iceServers": []
+  },
+  "vistaCliente": {
+    "nombreTecnico": false
+  },
+  "departamentos": [
+    { "id": "sg", "nombre": "Servicios Gestionados" },
+    { "id": "it", "nombre": "Sistemas IT" },
+    { "id": "sec", "nombre": "Ciberseguridad" },
+    { "id": "red", "nombre": "Redes y Comunicaciones" },
+    { "id": "apps", "nombre": "Aplicaciones de negocio" },
+    { "id": "dev", "nombre": "Desarrollo de software" },
+    { "id": "datos", "nombre": "Datos, BI e IA" },
+    { "id": "com", "nombre": "Comercial y Administración" },
+    { "id": "ext", "nombre": "Fabricante o proveedor" }
+  ],
+  "equipos": [
+    { "id": "cau", "nombre": "CAU", "nivel": 1, "departamento": "sg", "descripcion": "Centro de Atención a Usuarios: primer nivel y puerta de entrada de todos los casos." },
+    { "id": "sg-n2", "nombre": "Soporte N2", "nivel": 2, "departamento": "sg", "descripcion": "Especialistas de Servicios Gestionados: puesto, cuentas, Microsoft 365, VPN de usuario y copias." },
+    { "id": "sg-n3", "nombre": "Soporte N3", "nivel": 3, "departamento": "sg", "descripcion": "Tercer nivel de Servicios Gestionados." },
+    { "id": "it-cloud", "nombre": "Cloud", "nivel": 2, "departamento": "it", "descripcion": "Plataformas Azure y AWS." },
+    { "id": "it-infra", "nombre": "Sistemas y servidores", "nivel": 2, "departamento": "it", "descripcion": "Servidores, almacenamiento y virtualización." },
+    { "id": "it-arq", "nombre": "Arquitectura de sistemas", "nivel": 3, "departamento": "it", "descripcion": "Especialistas sénior y arquitectos de Sistemas IT." },
+    { "id": "sec-soc", "nombre": "SOC", "nivel": 2, "departamento": "sec", "descripcion": "Alertas, monitorización y primera respuesta de seguridad." },
+    { "id": "sec-ir", "nombre": "Respuesta a incidentes", "nivel": 3, "departamento": "sec", "descripcion": "Tercer nivel de Ciberseguridad: contención y análisis forense." },
+    { "id": "red-n2", "nombre": "Redes y Comunicaciones", "nivel": 2, "departamento": "red", "descripcion": "Red de las sedes, Wi-Fi, cortafuegos y enlaces." },
+    { "id": "apps-erp", "nombre": "ERP y aplicaciones", "nivel": 2, "departamento": "apps", "descripcion": "ERP y aplicaciones de negocio." },
+    { "id": "dev-n2", "nombre": "Desarrollo de software", "nivel": 2, "departamento": "dev", "descripcion": "Aplicaciones hechas a medida." },
+    { "id": "datos-n2", "nombre": "Datos, BI e IA", "nivel": 2, "departamento": "datos", "descripcion": "Informes, cuadros de mando y modelos." },
+    { "id": "com-n2", "nombre": "Comercial y Administración", "nivel": 2, "departamento": "com", "descripcion": "Contratos, licencias y facturación.",
+      "mensajeCliente": "Hemos pasado tu petición a Comercial y Administración. Ya tienen todo lo que nos has contado: no tendrás que repetir nada." },
+    { "id": "ext-fab", "nombre": "Fabricante o proveedor", "nivel": 3, "departamento": "ext", "descripcion": "Escalado al fabricante o al proveedor externo, gestionado por Integra.",
+      "mensajeCliente": "Hemos trasladado tu caso al fabricante. Seguimos nosotros al frente y te iremos informando: no tendrás que repetir nada." }
+  ],
+  "agentes": [
+    { "id": "laura", "nombre": "Laura Gómez", "equipo": "cau" },
+    { "id": "pablo", "nombre": "Pablo Ruiz", "equipo": "cau" },
+    { "id": "nuria", "nombre": "Nuria Vidal", "equipo": "sg-n2" },
+    { "id": "samuel", "nombre": "Samuel Martín", "equipo": "sg-n2" },
+    { "id": "marta", "nombre": "Marta Iglesias", "equipo": "it-cloud" },
+    { "id": "javier", "nombre": "Javier Ortega", "equipo": "it-infra" },
+    { "id": "irene", "nombre": "Irene Campos", "equipo": "sec-soc" },
+    { "id": "andres", "nombre": "Andrés Molina", "equipo": "red-n2" },
+    { "id": "raul", "nombre": "Raúl Santos", "equipo": "apps-erp" },
+    { "id": "carmen", "nombre": "Carmen Ibáñez", "equipo": "dev-n2" },
+    { "id": "hector", "nombre": "Héctor Luna", "equipo": "datos-n2" },
+    { "id": "beatriz", "nombre": "Beatriz Nieto", "equipo": "com-n2" },
+    { "id": "victor", "nombre": "Víctor Lara", "equipo": "sg-n3" },
+    { "id": "elena", "nombre": "Elena Prieto", "equipo": "it-arq" },
+    { "id": "dani", "nombre": "Daniel Herrero", "equipo": "sec-ir" },
+    { "id": "oscar", "nombre": "Óscar Gil", "equipo": "ext-fab" }
+  ]
+}

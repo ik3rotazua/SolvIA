@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto 06 · Preguntas para el equipo</title>
+<style>
+  :root{
+    --bg:#f5f4f0; --card:#ffffff; --ink:#18181b; --muted:#6d6d76; --line:#e3e1da;
+    --accent:#d81f6a; --accent-soft:#fde7f0; --accent-ink:#a3134d;
+    --yellow:#f2c200; --orange:#ef6a3a; --ok:#178a55;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111113; --card:#1a1a1e; --ink:#f2f1ee; --muted:#a3a2aa; --line:#2d2d33;
+      --accent:#ff5c9a; --accent-soft:#3b1528; --accent-ink:#ffb3d0; --ok:#4cc38a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    -webkit-text-size-adjust:100%;padding-bottom:110px}
+  .band{height:6px;background:linear-gradient(90deg,var(--accent) 0 50%,var(--orange) 50% 80%,var(--yellow) 80% 100%)}
+  header{max-width:780px;margin:0 auto;padding:28px 16px 8px}
+  .eyebrow{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:30px;line-height:1.15;margin:10px 0 10px;letter-spacing:-.01em}
+  header p{margin:0 0 6px;color:var(--muted);max-width:64ch}
+  header p strong{color:var(--ink)}
+  main{max-width:780px;margin:0 auto;padding:8px 16px 24px}
+  .sec{margin-top:26px}
+  .sec h2{font-size:19px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+  .sec h2 .num{font:700 13px/1 ui-monospace,Consolas,monospace;color:var(--accent);letter-spacing:.06em}
+  .sec .intro{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+  fieldset.q{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px 16px 14px;margin:12px 0 0;min-width:0}
+  fieldset.q.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+  fieldset.q legend{float:left;width:100%;padding:0;font-weight:650;font-size:16px;line-height:1.35;margin-bottom:2px}
+  .hint{clear:both;font-size:13px;color:var(--muted);margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .hint .ok{color:var(--ok);font-weight:600;display:none}
+  fieldset.q.done .hint .ok{display:inline}
+  .hint button{margin-left:auto;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:0;display:none}
+  fieldset.q.done .hint button{display:inline}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border:1.5px solid var(--line);
+    border-radius:999px;cursor:pointer;background:var(--card);font-size:15px;line-height:1.3;user-select:none;-webkit-user-select:none;
+    transition:border-color .12s,background .12s}
+  .opt:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+  .opt input[type=radio],.opt input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .mark{flex:none;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1;color:transparent}
+  .opt.multi .mark{border-radius:5px}
+  .opt.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+  .opt.on .mark{background:var(--accent);border-color:var(--accent);color:#fff}
+  .opt:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+  .opt.otro{padding-right:8px;flex:1 1 260px;border-radius:14px}
+  .opt.otro .otro-txt{flex:1;min-width:120px;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);
+    font:inherit;font-weight:400;padding:2px 4px;outline:none;border-radius:0}
+  .opt.otro .otro-txt:focus{border-bottom-color:var(--accent)}
+  textarea,input.linea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:10px 12px;resize:vertical}
+  textarea:focus,input.linea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .bar-in{max-width:780px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .prog{flex:1 1 180px;min-width:150px}
+  .prog-t{font-size:13px;color:var(--muted);margin-bottom:5px}
+  .prog-t b{color:var(--ink)}
+  .track{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--orange));border-radius:99px;transition:width .25s}
+  button.btn{font:inherit;font-weight:650;border-radius:10px;padding:10px 16px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+  button.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){button.btn.primary{color:#1a0610}}
+  button.btn:hover{filter:brightness(1.05)}
+  button.btn.ghost{border-color:transparent;color:var(--muted);font-weight:500;padding:10px 8px}
+  #msg{max-width:780px;margin:6px auto 0;font-size:13.5px;color:var(--ok);min-height:1.2em;font-weight:600}
+  .fin{margin-top:28px;border:1.5px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);font-size:14.5px}
+  .fin strong{color:var(--ink)}
+  @media (max-width:520px){h1{font-size:25px}.opt{font-size:14.5px}button.btn{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<header>
+  <div class="eyebrow">Hackathon Integra · Reto 06 · App de Atención Técnica</div>
+  <h1>Vosotros sabéis cómo funciona de verdad</h1>
+  <p>Estamos construyendo la app con la que los clientes contactarán con el CAU de primer nivel y el escalado a los equipos especialistas.
+     Con vuestras respuestas ajustamos <strong>equipos, reglas de escalado e integración con ticketing</strong> a cómo trabajáis hoy.</p>
+  <p><strong>Unos 5 minutos.</strong> Todo es opcional: responde lo que sepas con un clic y salta el resto. Si ninguna opción encaja, usa «Otro».</p>
+</header>
+
+<main>
+  <form id="form" autocomplete="off" onsubmit="return false"></form>
+  <div class="fin">
+    <strong>Al terminar:</strong> pulsa <strong>Descargar respuestas</strong> y pásale el archivo <code>.json</code> a quien te envió este formulario
+    (o pulsa <strong>Copiar</strong> y pégalo en un mensaje). Tus respuestas se guardan en este navegador mientras escribes, así que puedes cerrarlo y seguir luego.
+  </div>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="prog">
+      <div class="prog-t"><b id="hechas">0</b> de <span id="total">0</span> respondidas</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button type="button" class="btn ghost" id="btn-reset">Vaciar</button>
+    <button type="button" class="btn" id="btn-copy">Copiar</button>
+    <button type="button" class="btn primary" id="btn-dl">Descargar respuestas</button>
+  </div>
+  <div id="msg" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+'use strict';
+const FORM_ID = 'reto6-cuestionario-v1';
+const OTRO = '__otro__';
+
+// tipo: 'una' (elige una) · 'varias' (marca varias) · 'texto' (párrafo) · 'linea' (texto corto)
+const SECCIONES = [
+  { titulo: 'Quién responde', preguntas: [
+    { id: 'quien_nombre', tipo: 'linea', q: 'Tu nombre', ph: 'Nombre (opcional)' },
+    { id: 'quien_area', tipo: 'una', q: '¿En qué área trabajas?', ops: [
+      'CAU · nivel 1', 'Servicios Gestionados · nivel 2', 'Sistemas IT · Cloud', 'Ciberseguridad',
+      'Redes · Comunicaciones', 'Responsable de servicio / Service Manager' ] },
+  ]},
+  { titulo: 'Herramienta de ticketing', intro: 'Para que el conector de la app hable con la herramienta real.', preguntas: [
+    { id: 'ticketing_herramienta', tipo: 'una', q: '¿Qué herramienta de ticketing usa hoy el CAU?', ops: [
+      'Jira Service Management', 'ServiceNow', 'GLPI', 'Zammad', 'Freshservice / Freshdesk', 'ManageEngine ServiceDesk Plus',
+      'OTRS / Znuny', 'Proactivanet', 'Zendesk', 'Autotask / ConnectWise / HaloPSA', 'Dynamics 365 Customer Service', 'Desarrollo propio' ] },
+    { id: 'ticketing_vias', tipo: 'varias', q: '¿Qué vías de integración ofrece esa herramienta?', ops: [
+      'API REST', 'Webhooks (avisa hacia fuera cuando cambia un ticket)', 'Correo entrante que crea tickets',
+      'Conector con Teams / Power Automate', 'No lo sé' ] },
+    { id: 'ticketing_fuente', tipo: 'una', q: 'Con la app nueva, ¿dónde debería «vivir» el ticket?', ops: [
+      'En la herramienta de ticketing: la app es la cara hacia el cliente y sincroniza',
+      'En la app, y se copia a ticketing para informes y facturación',
+      'Me da igual mientras no haya que escribirlo dos veces', 'No lo sé' ] },
+  ]},
+  { titulo: 'Equipos y niveles', intro: 'Los nombres reales de los equipos a los que escala el CAU.', preguntas: [
+    { id: 'equipos_n2_sg', tipo: 'varias', q: '¿Qué equipos especialistas (nivel 2) hay dentro de Servicios Gestionados?', ops: [
+      'Puesto de trabajo / microinformática', 'Sistemas y servidores (Windows, Linux, virtualización)', 'Redes y comunicaciones',
+      'Microsoft 365 y colaboración', 'Backup y continuidad', 'Monitorización / NOC', 'Aplicaciones de negocio / ERP' ] },
+    { id: 'otros_departamentos', tipo: 'varias', q: '¿A qué otros departamentos de Integra se escalan casos?', ops: [
+      'Sistemas IT · Cloud (Azure, AWS…)', 'Ciberseguridad / SOC', 'Redes / Comunicaciones', 'Desarrollo de software',
+      'Datos / BI / IA', 'ERP / aplicaciones de negocio', 'Comercial o administración (contratos, licencias)', 'Fabricante o proveedor externo' ] },
+    { id: 'nivel3', tipo: 'varias', q: '¿Quién hace de nivel 3?', ops: [
+      'Especialistas sénior o arquitectos de cada departamento', 'Ciberseguridad / SOC', 'Ingeniería o desarrollo de producto',
+      'El fabricante (Microsoft, Fortinet, VMware…)', 'No existe un nivel 3 formal' ] },
+    { id: 'rebote', tipo: 'una', q: 'Cuando un nivel 2 ve que el caso no es suyo, ¿qué hace hoy?', ops: [
+      'Lo pasa él mismo al equipo correcto', 'Lo devuelve al CAU para que lo redirija', 'Depende del caso' ] },
+  ]},
+  { titulo: 'Reglas de escalado', intro: 'Qué decide a qué equipo va cada caso y con qué urgencia.', preguntas: [
+    { id: 'criterios_enrutado', tipo: 'varias', q: '¿Qué datos deciden a qué equipo va un caso?', ops: [
+      'Tipo de incidencia', 'Servicio o tecnología afectada', 'Cliente (contrato, equipo asignado)', 'Prioridad / impacto',
+      'Horario (laboral o guardia)', 'Palabras clave de la descripción', 'Criterio del técnico del CAU' ] },
+    { id: 'clientes_especiales', tipo: 'varias', q: '¿Hay clientes o casos con tratamiento especial?', ops: [
+      'Clientes VIP con SLA reforzado', 'Clientes con técnico o equipo dedicado',
+      'Servicios no cubiertos por contrato: hay que validar cobertura antes de escalar',
+      'Sector crítico con protocolo propio (sanidad, administración pública…)',
+      'Incidentes de seguridad: siempre directos a Ciberseguridad', 'No, todos se tratan igual' ] },
+    { id: 'prioridad', tipo: 'una', q: '¿Cómo se fija la prioridad de un caso?', ops: [
+      'Matriz impacto × urgencia (ITIL)', 'La decide el técnico del CAU', 'La marca el cliente al abrirlo', 'Viene fijada por el contrato / SLA' ] },
+    { id: 'sla_critica', tipo: 'una', q: 'Para una incidencia crítica, ¿qué compromiso es el habitual?', ops: [
+      'Respuesta 15 min · resolución 4 h', 'Respuesta 30 min · resolución 8 h', 'Respuesta 1 h · resolución al siguiente día laborable',
+      'Depende de cada contrato', 'No lo sé' ] },
+    { id: 'horario', tipo: 'una', q: '¿Qué horario cubre el CAU?', ops: [
+      '24×7', 'Laboral (8×5) y guardia para críticos', 'Laboral ampliado (12×5)', 'Solo laboral (8×5)' ] },
+  ]},
+  { titulo: 'Canales de contacto', preguntas: [
+    { id: 'canales_hoy', tipo: 'varias', q: '¿Por dónde contactan hoy los clientes con el CAU?', ops: [
+      'Teléfono', 'Correo electrónico', 'Portal web', 'WhatsApp', 'Microsoft Teams', 'Chat web' ] },
+    { id: 'canales_app', tipo: 'varias', q: '¿Qué canales debería ofrecer la app sí o sí?', ops: [
+      'Chat dentro de la app', 'Llamada (o «que me llamen»)', 'Videollamada', 'Formulario de caso', 'Correo electrónico', 'WhatsApp', 'Microsoft Teams' ] },
+  ]},
+  { titulo: 'Base de conocimiento', preguntas: [
+    { id: 'kb_donde', tipo: 'varias', q: '¿Dónde está hoy la base de conocimiento?', ops: [
+      'En la propia herramienta de ticketing', 'Confluence', 'SharePoint / Teams / OneNote', 'Wiki interna (Wiki.js, BookStack, MediaWiki…)',
+      'IT Glue / Hudu', 'Documentos sueltos en carpetas compartidas', 'Sobre todo en la cabeza de los técnicos' ] },
+    { id: 'kb_cliente', tipo: 'una', q: '¿Debería el cliente ver artículos de autoayuda antes de abrir un caso?', ops: [
+      'Sí, para lo sencillo (contraseñas, VPN, impresoras…)', 'Solo si el técnico se los envía', 'No, la base de conocimiento es solo interna' ] },
+  ]},
+  { titulo: 'Vídeo y asistencia remota', preguntas: [
+    { id: 'remota_hoy', tipo: 'varias', q: '¿Cómo dais hoy asistencia remota?', ops: [
+      'Control remoto (TeamViewer, AnyDesk, ScreenConnect, Splashtop…)', 'Herramienta RMM (NinjaOne, Datto, N-able, Atera…)',
+      'Teams (llamada y compartir pantalla)', 'Por teléfono, guiando al usuario', 'Desplazamiento presencial' ] },
+    { id: 'video_para', tipo: 'varias', q: '¿Para qué os sería más útil el vídeo bidireccional?', ops: [
+      'Ver con la cámara del móvil un equipo físico (router, rack, impresora, cableado)', 'Que el cliente comparta su pantalla',
+      'Guiar paso a paso a alguien que está in situ', 'Verse las caras: trato más cercano', 'Guardar capturas de la sesión como evidencia del caso' ] },
+  ]},
+  { titulo: 'El cliente', preguntas: [
+    { id: 'cliente_quien', tipo: 'una', q: '¿Quién usaría la app en el cliente?', ops: [
+      'Cualquier empleado del cliente', 'Solo interlocutores autorizados (responsable de IT, oficina…)', 'Ambos, con permisos distintos' ] },
+    { id: 'cliente_login', tipo: 'una', q: '¿Cómo debería identificarse el cliente?', ops: [
+      'Con su cuenta de Microsoft 365 (SSO)', 'Usuario y contraseña propios del portal', 'Enlace o código por correo / SMS', 'Sin login: con su código de cliente' ] },
+    { id: 'cliente_ve', tipo: 'varias', q: '¿Qué debe ver el cliente de su caso?', ops: [
+      'Estado actual', 'Equipo y nivel que lo lleva', 'Nombre del técnico', 'Plazo previsto (SLA)', 'Historial de pasos y escalados',
+      'Motivo de cada escalado, en lenguaje llano' ] },
+  ]},
+  { titulo: 'Lo que duele y casos reales', intro: 'Esto nos sirve para que la demo use casos como los vuestros.', preguntas: [
+    { id: 'dolores', tipo: 'varias', q: '¿Qué es lo que más duele hoy al escalar un caso?', ops: [
+      'Llega sin información y hay que volver a preguntar al cliente', 'Se escala al equipo equivocado y rebota', 'No queda claro quién lo lleva',
+      'El cliente llama solo para saber cómo va', 'Se pierden capturas, logs o notas por el camino', 'No queda registrado por qué se escaló',
+      'Se escala lo que podía resolverse con la base de conocimiento' ] },
+    { id: 'ejemplo_a', tipo: 'texto', q: 'Un caso típico que el CAU resuelve solo', ph: 'Ej.: desbloqueo de cuenta, la VPN no conecta…' },
+    { id: 'ejemplo_b', tipo: 'texto', q: 'Uno que pasa al nivel 2 de Servicios Gestionados', ph: 'Qué era y a qué equipo fue' },
+    { id: 'ejemplo_c', tipo: 'texto', q: 'Uno que acaba en otro departamento (Cloud, Seguridad, Redes…)', ph: 'Qué era y a qué departamento fue' },
+    { id: 'ejemplo_d', tipo: 'texto', q: 'Uno que se reescaló a nivel 3 al descubrir qué era en realidad', ph: 'Qué parecía, qué resultó ser y quién lo cerró' },
+  ]},
+  { titulo: 'Para terminar', preguntas: [
+    { id: 'nombre_app', tipo: 'una', q: '¿Qué nombre le pondrías a la app?', ops: [ 'Integra Asiste', 'Integra Contigo', 'CAU Integra' ] },
+    { id: 'comentarios', tipo: 'texto', q: '¿Algo más que debamos saber?', ph: 'Lo que quieras: manías de la herramienta, atajos, lo que nunca debería hacer la app…' },
+  ]},
+];
+
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    if (k === 'class') n.className = attrs[k];
+    else n.setAttribute(k, attrs[k]);
+  }
+  kids.forEach(k => n.append(k));
+  return n;
+}
+
+function opcion(p, texto) {
+  const multi = p.tipo === 'varias';
+  const input = el('input', { type: multi ? 'checkbox' : 'radio', name: p.id, value: texto });
+  return el('label', { class: 'opt' + (multi ? ' multi' : '') }, input, el('span', { class: 'mark' }, '✓'), el('span', {}, texto));
+}
+
+function opcionOtro(p) {
+  const multi = p.tipo === 'varias';
+  const input = el('input', { type: multi ? 'checkbox' : 'radio', name: p.id, value: OTRO });
+  const txt = el('input', { type: 'text', class: 'otro-txt', placeholder: 'escribe aquí…', 'aria-label': 'Otro: ' + p.q });
+  const box = el('div', { class: 'opt otro' + (multi ? ' multi' : '') },
+    el('label', { style: 'display:inline-flex;align-items:center;gap:8px;cursor:pointer' }, input, el('span', { class: 'mark' }, '✓'), el('span', {}, 'Otro:')),
+    txt);
+  txt.addEventListener('input', () => {
+    if (txt.value.trim()) input.checked = true;
+    else if (multi) input.checked = false;
+    cambio();
+  });
+  return box;
+}
+
+function renderPregunta(p) {
+  const fs = el('fieldset', { class: 'q', id: 'q-' + p.id, 'data-id': p.id, 'data-tipo': p.tipo });
+  fs.append(el('legend', {}, p.q));
+  const limpiar = el('button', { type: 'button' }, 'borrar');
+  limpiar.addEventListener('click', () => { vaciarPregunta(fs); cambio(); });
+  const pista = p.tipo === 'una' ? 'Elige una' : p.tipo === 'varias' ? 'Puedes marcar varias' : 'Texto libre';
+  fs.append(el('div', { class: 'hint' }, el('span', {}, pista), el('span', { class: 'ok' }, '✓ respondida'), limpiar));
+  if (p.tipo === 'texto') fs.append(el('textarea', { name: p.id, rows: '3', placeholder: p.ph || 'Escribe aquí…' }));
+  else if (p.tipo === 'linea') fs.append(el('input', { type: 'text', class: 'linea', name: p.id, placeholder: p.ph || '' }));
+  else {
+    const box = el('div', { class: 'opts' });
+    p.ops.forEach(o => box.append(opcion(p, o)));
+    box.append(opcionOtro(p));
+    fs.append(box);
+  }
+  return fs;
+}
+
+function vaciarPregunta(fs) {
+  $$('input[type=radio],input[type=checkbox]', fs).forEach(i => { i.checked = false; });
+  $$('input[type=text],textarea', fs).forEach(i => { i.value = ''; });
+}
+
+// Lee el estado del formulario: { id: {seleccion:[], otro:''} | {texto:''} }
+function leer() {
+  const out = {};
+  $$('fieldset.q').forEach(fs => {
+    const id = fs.dataset.id, tipo = fs.dataset.tipo;
+    if (tipo === 'texto' || tipo === 'linea') {
+      const v = $('textarea, input.linea', fs).value.trim();
+      if (v) out[id] = { texto: v };
+      return;
+    }
+    const marcadas = $$('input:checked', fs).map(i => i.value);
+    const otroTxt = ($('.otro-txt', fs).value || '').trim();
+    const seleccion = marcadas.filter(v => v !== OTRO);
+    const otro = marcadas.includes(OTRO) && otroTxt ? otroTxt : '';
+    if (seleccion.length || otro) {
+      out[id] = { seleccion };
+      if (otro) out[id].otro = otro;
+    }
+  });
+  return out;
+}
+
+function escribir(estado) {
+  $$('fieldset.q').forEach(fs => {
+    const r = estado[fs.dataset.id];
+    vaciarPregunta(fs);
+    if (!r) return;
+    if (typeof r.texto === 'string') { $('textarea, input.linea', fs).value = r.texto; return; }
+    $$('input[type=radio],input[type=checkbox]', fs).forEach(i => {
+      if (i.value === OTRO) i.checked = !!r.otro;
+      else i.checked = (r.seleccion || []).includes(i.value);
+    });
+    if (r.otro) $('.otro-txt', fs).value = r.otro;
+  });
+}
+
+function payload() {
+  const r = leer();
+  const respuestas = {};
+  SECCIONES.forEach(s => s.preguntas.forEach(p => {
+    if (r[p.id]) respuestas[p.id] = Object.assign({ pregunta: p.q }, r[p.id]);
+  }));
+  return { formulario: FORM_ID, generado: new Date().toISOString(), respuestas };
+}
+
+function pintarEstado() {
+  const r = leer();
+  let hechas = 0, total = 0;
+  $$('fieldset.q').forEach(fs => {
+    const ok = !!r[fs.dataset.id];
+    fs.classList.toggle('done', ok);
+    $$('.opt', fs).forEach(o => {
+      const i = $('input[type=radio],input[type=checkbox]', o);
+      o.classList.toggle('on', !!(i && i.checked));
+    });
+    if (fs.dataset.id !== 'quien_nombre') { total++; if (ok) hechas++; }
+  });
+  $('#hechas').textContent = hechas;
+  $('#total').textContent = total;
+  $('#fill').style.width = (total ? Math.round(hechas / total * 100) : 0) + '%';
+}
+
+function guardar() {
+  try { localStorage.setItem(FORM_ID, JSON.stringify(leer())); } catch (e) { /* sin almacenamiento: seguimos */ }
+}
+function cargar() {
+  try { const s = localStorage.getItem(FORM_ID); if (s) escribir(JSON.parse(s)); } catch (e) { /* nada guardado */ }
+}
+function cambio() { pintarEstado(); guardar(); }
+
+let msgT = null;
+function decir(texto) {
+  const m = $('#msg');
+  m.textContent = texto;
+  clearTimeout(msgT);
+  msgT = setTimeout(() => { m.textContent = ''; }, 9000);
+}
+
+function nombreArchivo() {
+  const n = ((leer().quien_nombre || {}).texto || 'anonimo').toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'anonimo';
+  const d = new Date();
+  const hhmm = String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+  return 'respuestas-reto6-' + n + '-' + hhmm + '.json';
+}
+
+function descargar() {
+  const p = payload();
+  const n = Object.keys(p.respuestas).length;
+  if (!n) { decir('Aún no hay ninguna respuesta que descargar.'); return; }
+  const blob = new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = el('a', { href: url, download: nombreArchivo() });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  decir('Descargado «' + a.download + '». Pásaselo a quien te envió el formulario. ¡Gracias!');
+}
+
+async function copiar() {
+  const p = payload();
+  if (!Object.keys(p.respuestas).length) { decir('Aún no hay ninguna respuesta que copiar.'); return; }
+  const texto = JSON.stringify(p, null, 2);
+  let ok = false;
+  try { await navigator.clipboard.writeText(texto); ok = true; } catch (e) { ok = false; }
+  if (!ok) {
+    const ta = el('textarea', { style: 'position:fixed;left:-9999px;top:0' });
+    ta.value = texto;
+    document.body.append(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+  }
+  decir(ok ? 'Respuestas copiadas. Pégalas en un mensaje a quien te envió el formulario.' : 'No se pudo copiar: usa «Descargar respuestas».');
+}
+
+let resetArmado = false, resetT = null;
+function vaciar() {
+  const b = $('#btn-reset');
+  if (!resetArmado) {
+    resetArmado = true;
+    b.textContent = '¿Seguro? Pulsa otra vez';
+    clearTimeout(resetT);
+    resetT = setTimeout(() => { resetArmado = false; b.textContent = 'Vaciar'; }, 3500);
+    return;
+  }
+  resetArmado = false;
+  clearTimeout(resetT);
+  b.textContent = 'Vaciar';
+  escribir({});
+  cambio();
+  decir('Formulario vacío.');
+}
+
+(function init() {
+  const form = $('#form');
+  SECCIONES.forEach((sec, i) => {
+    const s = el('section', { class: 'sec' });
+    s.append(el('h2', {}, el('span', { class: 'num' }, String(i + 1).padStart(2, '0')), sec.titulo));
+    if (sec.intro) s.append(el('p', { class: 'intro' }, sec.intro));
+    sec.preguntas.forEach(p => s.append(renderPregunta(p)));
+    form.append(s);
+  });
+  form.addEventListener('change', cambio);
+  form.addEventListener('input', e => { if (e.target.matches('textarea, input.linea')) cambio(); });
+  $('#btn-dl').addEventListener('click', descargar);
+  $('#btn-copy').addEventListener('click', copiar);
+  $('#btn-reset').addEventListener('click', vaciar);
+  cargar();
+  pintarEstado();
+})();
+</script>
+</body>
+</html>

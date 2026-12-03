@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mockup",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["mockup/serve.js"],
+      "port": 5173
+    },
+    {
+      "name": "mvp-verificacion",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--eval", "process.env.PORT='4610';process.env.IA_DATOS=require('path').join(require('os').tmpdir(),'ia-verificacion-4610');import('file:///C:/Users/iotazua/source/repos/Hackaton/mvp/server.js')"],
+      "port": 4610
+    }
+  ]
+}

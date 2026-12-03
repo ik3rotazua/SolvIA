@@ -1,0 +1,192 @@
+{
+  "formulario": "reto6-cuestionario-v1",
+  "generado": "2026-12-03T15:41:02.081Z",
+  "respuestas": {
+    "quien_nombre": {
+      "pregunta": "Tu nombre",
+      "texto": "Sergio"
+    },
+    "quien_area": {
+      "pregunta": "¿En qué área trabajas?",
+      "seleccion": [
+        "Servicios Gestionados · nivel 2"
+      ]
+    },
+    "ticketing_herramienta": {
+      "pregunta": "¿Qué herramienta de ticketing usa hoy el CAU?",
+      "seleccion": [],
+      "otro": "JIRA, EKTNET, SERVICE NOW"
+    },
+    "ticketing_vias": {
+      "pregunta": "¿Qué vías de integración ofrece esa herramienta?",
+      "seleccion": [
+        "No lo sé"
+      ]
+    },
+    "ticketing_fuente": {
+      "pregunta": "Con la app nueva, ¿dónde debería «vivir» el ticket?",
+      "seleccion": [
+        "En la herramienta de ticketing: la app es la cara hacia el cliente y sincroniza"
+      ]
+    },
+    "equipos_n2_sg": {
+      "pregunta": "¿Qué equipos especialistas (nivel 2) hay dentro de Servicios Gestionados?",
+      "seleccion": [],
+      "otro": "Soporte N2 y soporte N3"
+    },
+    "otros_departamentos": {
+      "pregunta": "¿A qué otros departamentos de Integra se escalan casos?",
+      "seleccion": [
+        "Sistemas IT · Cloud (Azure, AWS…)",
+        "Ciberseguridad / SOC",
+        "Redes / Comunicaciones",
+        "Desarrollo de software",
+        "Datos / BI / IA",
+        "ERP / aplicaciones de negocio",
+        "Comercial o administración (contratos, licencias)",
+        "Fabricante o proveedor externo"
+      ]
+    },
+    "nivel3": {
+      "pregunta": "¿Quién hace de nivel 3?",
+      "seleccion": [
+        "Especialistas sénior o arquitectos de cada departamento",
+        "Ciberseguridad / SOC"
+      ]
+    },
+    "rebote": {
+      "pregunta": "Cuando un nivel 2 ve que el caso no es suyo, ¿qué hace hoy?",
+      "seleccion": [
+        "Lo devuelve al CAU para que lo redirija"
+      ]
+    },
+    "criterios_enrutado": {
+      "pregunta": "¿Qué datos deciden a qué equipo va un caso?",
+      "seleccion": [
+        "Tipo de incidencia",
+        "Servicio o tecnología afectada",
+        "Prioridad / impacto",
+        "Palabras clave de la descripción"
+      ],
+      "otro": "Pruebas realizadas"
+    },
+    "clientes_especiales": {
+      "pregunta": "¿Hay clientes o casos con tratamiento especial?",
+      "seleccion": [
+        "Clientes VIP con SLA reforzado",
+        "Clientes con técnico o equipo dedicado",
+        "Sector crítico con protocolo propio (sanidad, administración pública…)",
+        "Incidentes de seguridad: siempre directos a Ciberseguridad"
+      ]
+    },
+    "prioridad": {
+      "pregunta": "¿Cómo se fija la prioridad de un caso?",
+      "seleccion": [
+        "Viene fijada por el contrato / SLA"
+      ]
+    },
+    "sla_critica": {
+      "pregunta": "Para una incidencia crítica, ¿qué compromiso es el habitual?",
+      "seleccion": [
+        "Depende de cada contrato"
+      ]
+    },
+    "horario": {
+      "pregunta": "¿Qué horario cubre el CAU?",
+      "seleccion": [],
+      "otro": "Depende"
+    },
+    "canales_hoy": {
+      "pregunta": "¿Por dónde contactan hoy los clientes con el CAU?",
+      "seleccion": [
+        "Teléfono",
+        "Correo electrónico",
+        "Portal web"
+      ]
+    },
+    "canales_app": {
+      "pregunta": "¿Qué canales debería ofrecer la app sí o sí?",
+      "seleccion": [
+        "Llamada (o «que me llamen»)",
+        "Formulario de caso",
+        "Correo electrónico",
+        "WhatsApp"
+      ]
+    },
+    "kb_donde": {
+      "pregunta": "¿Dónde está hoy la base de conocimiento?",
+      "seleccion": [
+        "En la propia herramienta de ticketing",
+        "Confluence",
+        "SharePoint / Teams / OneNote",
+        "Wiki interna (Wiki.js, BookStack, MediaWiki…)"
+      ]
+    },
+    "kb_cliente": {
+      "pregunta": "¿Debería el cliente ver artículos de autoayuda antes de abrir un caso?",
+      "seleccion": [
+        "Sí, para lo sencillo (contraseñas, VPN, impresoras…)"
+      ]
+    },
+    "remota_hoy": {
+      "pregunta": "¿Cómo dais hoy asistencia remota?",
+      "seleccion": [
+        "Control remoto (TeamViewer, AnyDesk, ScreenConnect, Splashtop…)"
+      ]
+    },
+    "video_para": {
+      "pregunta": "¿Para qué os sería más útil el vídeo bidireccional?",
+      "seleccion": [
+        "Ver con la cámara del móvil un equipo físico (router, rack, impresora, cableado)",
+        "Que el cliente comparta su pantalla"
+      ]
+    },
+    "cliente_quien": {
+      "pregunta": "¿Quién usaría la app en el cliente?",
+      "seleccion": [
+        "Cualquier empleado del cliente"
+      ]
+    },
+    "cliente_login": {
+      "pregunta": "¿Cómo debería identificarse el cliente?",
+      "seleccion": [],
+      "otro": "365 y user y pass, ambas opciones"
+    },
+    "cliente_ve": {
+      "pregunta": "¿Qué debe ver el cliente de su caso?",
+      "seleccion": [
+        "Estado actual",
+        "Plazo previsto (SLA)",
+        "Historial de pasos y escalados"
+      ]
+    },
+    "dolores": {
+      "pregunta": "¿Qué es lo que más duele hoy al escalar un caso?",
+      "seleccion": [
+        "Llega sin información y hay que volver a preguntar al cliente",
+        "Se pierden capturas, logs o notas por el camino"
+      ]
+    },
+    "ejemplo_a": {
+      "pregunta": "Un caso típico que el CAU resuelve solo",
+      "texto": "Desbloqueo de usuario bloqueado"
+    },
+    "ejemplo_b": {
+      "pregunta": "Uno que pasa al nivel 2 de Servicios Gestionados",
+      "texto": "configurada una vpn con los parametros correctos, no conecta"
+    },
+    "ejemplo_c": {
+      "pregunta": "Uno que acaba en otro departamento (Cloud, Seguridad, Redes…)",
+      "texto": "una alerta soc"
+    },
+    "ejemplo_d": {
+      "pregunta": "Uno que se reescaló a nivel 3 al descubrir qué era en realidad",
+      "texto": "no lo se"
+    },
+    "nombre_app": {
+      "pregunta": "¿Qué nombre le pondrías a la app?",
+      "seleccion": [],
+      "otro": "CAUcaso"
+    }
+  }
+}

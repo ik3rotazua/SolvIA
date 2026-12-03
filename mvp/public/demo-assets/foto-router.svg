@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" width="720" height="960">
+  <defs>
+    <linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8d4c9"/><stop offset="1" stop-color="#b7b1a3"/></linearGradient>
+    <linearGradient id="caja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e1dc"/></linearGradient>
+    <linearGradient id="balda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a46"/><stop offset="1" stop-color="#6f5335"/></linearGradient>
+    <radialGradient id="luz" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7dffb0"/><stop offset="0.6" stop-color="#22c55e"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="720" height="960" fill="url(#pared)"/>
+  <!-- canaleta y roseta de fibra -->
+  <rect x="96" y="0" width="22" height="430" fill="#efede8" stroke="#c4bfb2"/>
+  <rect x="70" y="414" width="76" height="60" rx="6" fill="#f7f6f2" stroke="#c4bfb2"/>
+  <text x="84" y="450" font-family="Arial, sans-serif" font-size="14" fill="#8a857a">FIBRA</text>
+  <path d="M146 444 C 220 444, 200 560, 268 560" fill="none" stroke="#e8c200" stroke-width="5"/>
+  <!-- balda -->
+  <rect x="150" y="640" width="470" height="20" fill="url(#balda)"/>
+  <rect x="176" y="660" width="14" height="70" fill="#5c4630"/><rect x="578" y="660" width="14" height="70" fill="#5c4630"/>
+  <!-- router -->
+  <ellipse cx="392" cy="644" rx="170" ry="12" fill="#000" opacity="0.18"/>
+  <rect x="318" y="386" width="12" height="134" rx="6" fill="#2b2d31"/>
+  <rect x="456" y="386" width="12" height="134" rx="6" fill="#2b2d31"/>
+  <rect x="232" y="510" width="320" height="130" rx="18" fill="url(#caja)" stroke="#c9c6bf" stroke-width="3"/>
+  <rect x="256" y="592" width="272" height="30" rx="8" fill="#1f2125"/>
+  <circle cx="284" cy="607" r="13" fill="url(#luz)"/><circle cx="284" cy="607" r="5" fill="#4ade80"/>
+  <circle cx="322" cy="607" r="13" fill="url(#luz)"/><circle cx="322" cy="607" r="5" fill="#4ade80"/>
+  <circle cx="360" cy="607" r="13" fill="url(#luz)"/><circle cx="360" cy="607" r="5" fill="#4ade80"/>
+  <circle cx="398" cy="607" r="5" fill="#3a3d42"/>
+  <text x="424" y="612" font-family="Arial, sans-serif" font-size="12" fill="#9aa0a8">PWR · WAN · WiFi · VPN</text>
+  <text x="258" y="556" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#6b6f76">FIBRA 1000</text>
+  <!-- pegatina del instalador -->
+  <rect x="402" y="530" width="132" height="44" rx="4" fill="#fff8c4" stroke="#d9cf7a" transform="rotate(-3 468 552)"/>
+  <text x="412" y="549" font-family="Arial, sans-serif" font-size="12" fill="#5a5320" transform="rotate(-3 468 552)">Instalado 27/11</text>
+  <text x="412" y="566" font-family="Arial, sans-serif" font-size="12" fill="#5a5320" transform="rotate(-3 468 552)">Router nuevo</text>
+  <!-- cables -->
+  <path d="M540 580 C 620 580, 640 700, 640 960" fill="none" stroke="#3b82f6" stroke-width="6"/>
+  <path d="M548 600 C 600 620, 610 760, 596 960" fill="none" stroke="#9ca3af" stroke-width="6"/>
+  <!-- archivadores debajo -->
+  <rect x="190" y="730" width="96" height="230" fill="#3f6fb5"/><rect x="204" y="760" width="68" height="46" fill="#f4f1e8"/>
+  <rect x="296" y="730" width="96" height="230" fill="#b5533f"/><rect x="310" y="760" width="68" height="46" fill="#f4f1e8"/>
+  <rect x="402" y="730" width="96" height="230" fill="#4f8a5b"/><rect x="416" y="760" width="68" height="46" fill="#f4f1e8"/>
+  <rect width="720" height="960" fill="#000" opacity="0.05"/>
+</svg>

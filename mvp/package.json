@@ -1,0 +1,13 @@
+{
+  "name": "integra-asiste",
+  "version": "1.0.0",
+  "description": "Reto 6 · App de Atención Técnica de Integra: CAU de primer nivel con escalado a especialistas",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "lan": "node server.js --lan",
+    "test": "node pruebas/flujos.mjs"
+  }
+}

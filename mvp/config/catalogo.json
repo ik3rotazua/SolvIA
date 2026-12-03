@@ -1,0 +1,106 @@
+{
+  "servicios": [
+    { "id": "puesto", "nombre": "Puesto de trabajo", "detalle": "Ordenador, portátil y periféricos", "icono": "monitor",
+      "palabras": ["ordenador", "portátil", "pc", "pantalla", "teclado", "ratón", "windows", "no enciende", "pantallazo azul"] },
+    { "id": "m365", "nombre": "Microsoft 365", "detalle": "Correo, Teams, OneDrive y Office", "icono": "mail",
+      "palabras": ["outlook", "correo", "teams", "onedrive", "sharepoint", "office", "excel", "word", "buzón", "calendario"] },
+    { "id": "cuentas", "nombre": "Cuentas y accesos", "detalle": "Contraseñas, bloqueos, MFA y permisos", "icono": "lock",
+      "palabras": ["contraseña", "clave", "cuenta bloqueada", "bloqueada", "bloqueado", "mi cuenta", "mfa", "autenticador", "doble factor", "código de verificación", "permisos", "iniciar sesión"] },
+    { "id": "red", "nombre": "Red, Wi-Fi y VPN", "detalle": "Conexión, Wi-Fi, VPN y cortafuegos", "icono": "wifi",
+      "palabras": ["wifi", "internet", "vpn", "router", "switch", "firewall", "cortafuegos", "punto de acceso", "sin internet", "la red"] },
+    { "id": "impresion", "nombre": "Impresión y escáner", "detalle": "Impresoras, multifunción y escáner", "icono": "printer",
+      "palabras": ["impresora", "imprimir", "imprime", "escáner", "escanear", "tóner", "atasco"] },
+    { "id": "servidores", "nombre": "Servidores", "detalle": "Servidores, virtualización y carpetas compartidas", "icono": "server",
+      "palabras": ["servidor", "vmware", "hyper-v", "carpeta compartida", "unidad de red", "dominio", "active directory"] },
+    { "id": "backup", "nombre": "Copias de seguridad", "detalle": "Copias y restauraciones", "icono": "database",
+      "palabras": ["copia de seguridad", "copias", "backup", "restaurar", "recuperar un archivo"] },
+    { "id": "cloud", "nombre": "Cloud", "detalle": "Azure, AWS y servicios alojados", "icono": "cloud",
+      "palabras": ["azure", "aws", "nube", "cloud", "app service", "la web", "portal web", "cita online", "503", "máquina virtual", "suscripción"] },
+    { "id": "erp", "nombre": "ERP y aplicaciones", "detalle": "ERP y programas de gestión", "icono": "grid",
+      "palabras": ["erp", "facturación", "contabilidad", "albarán", "albaranes", "pedidos", "programa de gestión"] },
+    { "id": "desarrollo", "nombre": "Aplicaciones a medida", "detalle": "Aplicaciones desarrolladas por Integra", "icono": "grid",
+      "palabras": ["aplicación a medida", "app a medida", "desarrollo a medida", "la aplicación de"] },
+    { "id": "datos", "nombre": "Datos e informes", "detalle": "Power BI, informes y cuadros de mando", "icono": "barras",
+      "palabras": ["power bi", "cuadro de mando", "cuadros de mando", "dashboard", "informe de ventas", "informes"] },
+    { "id": "seguridad", "nombre": "Seguridad", "detalle": "Alertas del SOC, antivirus y correos sospechosos", "icono": "shield",
+      "palabras": ["virus", "malware", "phishing", "sospechoso", "ransomware", "hackeado", "antivirus", "suplantación", "fraude", "alerta del soc", "alerta de seguridad"] }
+  ],
+  "tipos": [
+    { "id": "averia", "nombre": "Algo no funciona", "tecnico": "Incidencia",
+      "palabras": ["no funciona", "no va", "error", "fallo", "no arranca", "no abre", "no enciende", "caído", "caída", "no conecta", "no imprime"] },
+    { "id": "lentitud", "nombre": "Va lento o falla a ratos", "tecnico": "Degradación",
+      "palabras": ["lento", "lenta", "lentísimo", "lentísima", "tarda", "a ratos", "se corta", "se cae", "intermitente", "cortes"] },
+    { "id": "acceso", "nombre": "No puedo entrar", "tecnico": "Acceso",
+      "palabras": ["no puedo entrar", "no puedo acceder", "no me deja entrar", "contraseña", "bloqueada", "bloqueado", "iniciar sesión"] },
+    { "id": "peticion", "nombre": "Necesito algo", "tecnico": "Petición de servicio",
+      "palabras": ["necesito", "necesitamos", "solicito", "dar de alta", "alta de", "instalar", "nuevo usuario", "licencia", "licencias", "nuevo equipo"] },
+    { "id": "seguridad", "nombre": "He visto algo sospechoso", "tecnico": "Incidente de seguridad",
+      "palabras": ["sospechoso", "phishing", "virus", "malware", "hackeado", "fraude", "suplantación", "ransomware", "alerta del soc", "alerta de seguridad"] },
+    { "id": "consulta", "nombre": "Tengo una duda", "tecnico": "Consulta",
+      "palabras": ["duda", "cómo puedo", "cómo se", "consulta", "pregunta"] }
+  ],
+  "impactos": [
+    { "id": "usuario", "nombre": "Solo a mí" },
+    { "id": "equipo", "nombre": "A varias personas" },
+    { "id": "empresa", "nombre": "A toda la empresa" }
+  ],
+  "urgencias": [
+    { "id": "baja", "nombre": "Puedo seguir trabajando" },
+    { "id": "media", "nombre": "Trabajo con dificultad" },
+    { "id": "alta", "nombre": "No puedo trabajar" }
+  ],
+  "prioridades": {
+    "P1": { "nombre": "Crítica" },
+    "P2": { "nombre": "Alta" },
+    "P3": { "nombre": "Media" },
+    "P4": { "nombre": "Baja" }
+  },
+  "contratos": {
+    "premium": {
+      "nombre": "Premium",
+      "horario": "24×7, todos los días",
+      "matrizPrioridad": {
+        "usuario": { "baja": "P3", "media": "P3", "alta": "P2" },
+        "equipo": { "baja": "P2", "media": "P2", "alta": "P1" },
+        "empresa": { "baja": "P1", "media": "P1", "alta": "P1" }
+      },
+      "sla": {
+        "P1": { "respuestaMin": 15, "resolucionMin": 120 },
+        "P2": { "respuestaMin": 30, "resolucionMin": 240 },
+        "P3": { "respuestaMin": 60, "resolucionMin": 720 },
+        "P4": { "respuestaMin": 120, "resolucionMin": 2160 }
+      }
+    },
+    "estandar": {
+      "nombre": "Estándar",
+      "horario": "Laborables, de 8:00 a 20:00",
+      "matrizPrioridad": {
+        "usuario": { "baja": "P4", "media": "P3", "alta": "P3" },
+        "equipo": { "baja": "P3", "media": "P2", "alta": "P2" },
+        "empresa": { "baja": "P2", "media": "P1", "alta": "P1" }
+      },
+      "sla": {
+        "P1": { "respuestaMin": 15, "resolucionMin": 240 },
+        "P2": { "respuestaMin": 30, "resolucionMin": 480 },
+        "P3": { "respuestaMin": 60, "resolucionMin": 1440 },
+        "P4": { "respuestaMin": 240, "resolucionMin": 4320 }
+      }
+    }
+  },
+  "canales": [
+    { "id": "formulario", "nombre": "Formulario" },
+    { "id": "telefono", "nombre": "Teléfono" },
+    { "id": "whatsapp", "nombre": "WhatsApp" },
+    { "id": "email", "nombre": "Correo" },
+    { "id": "video", "nombre": "Videollamada" },
+    { "id": "chat", "nombre": "Chat" }
+  ],
+  "codigosCierre": [
+    { "id": "kb", "nombre": "Resuelto con la base de conocimiento" },
+    { "id": "configuracion", "nombre": "Cambio de configuración" },
+    { "id": "sustitucion", "nombre": "Sustitución o reparación" },
+    { "id": "seguridad", "nombre": "Incidente de seguridad contenido" },
+    { "id": "formacion", "nombre": "Explicación al usuario" },
+    { "id": "otros", "nombre": "Otros" }
+  ]
+}
