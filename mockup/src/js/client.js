@@ -38,8 +38,8 @@ function renderPhone() {
 
 function phPush() {
   const n = db.push;
-  if (!n || n.n <= ui.pushSeen || Date.now() - n.at > 7000) return '';
-  return '<button class="ph-push' + once('push' + n.n) + '" data-act="ph-open" data-id="' + n.ticketId + '"><span class="ph-push-i">' + ICON('bell', 15) + '</span><span><b>Integra · ahora</b>' + esc(n.text) + '</span></button>';
+  if (!n || n.at <= ui.pushSeen || Date.now() - n.at > 7000) return '';
+  return '<button class="ph-push' + once('push' + n.at) + '" data-act="ph-open" data-id="' + n.ticketId + '"><span class="ph-push-i">' + ICON('bell', 15) + '</span><span><b>Integra · ahora</b>' + esc(n.text) + '</span></button>';
 }
 
 function phHome() {
@@ -183,7 +183,7 @@ function phFiles(t) {
 }
 
 /* ---------- videollamada ---------- */
-// La imagen y el puntero comparten una caja 16:10 para que lo señalado coincida en móvil y consola.
+// La imagen y el puntero comparten una caja 4:5 para que lo señalado coincida en móvil y consola.
 function camView(ptr) {
   const real = typeof CAM !== 'undefined' && CAM;
   return '<div class="camwrap"><div class="camshake' + (real ? ' real' : '') + '">' + (real ? '<video class="art" data-cam autoplay muted playsinline></video>' : ART.scene) +
@@ -204,7 +204,7 @@ function phVideo(v, t) {
 }
 
 /* ---------- acciones ---------- */
-function phGoCase(id) { Object.assign(ui.phone, { screen: 'case', ticketId: id, ctab: 'status', draft: null, overlay: null }); if (db.push && db.push.ticketId === id) ui.pushSeen = db.push.n; }
+function phGoCase(id) { Object.assign(ui.phone, { screen: 'case', ticketId: id, ctab: 'status', draft: null, overlay: null }); if (db.push && db.push.ticketId === id) ui.pushSeen = db.push.at; }
 function phSubmit() {
   const d = ui.phone.draft, desc = (ui.model['ph.desc'] || '').trim();
   const seed = d.seed ? FLOW_SEEDS[d.seed] : null;

@@ -495,9 +495,9 @@ button.evchip:hover { border-color: var(--l1); color: var(--l1); }
 .composer { flex: none; border-top: 1px solid var(--line); padding: 8px 16px 10px; background: #fff; }
 .composer.internal { background: #FFFBEB; }
 .composer-top { display: flex; justify-content: flex-end; margin-bottom: 5px; }
-.composer-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.composer-row { display: flex; gap: 8px; align-items: center; }
 .composer-row .seg { flex: none; }
-.composer-row textarea { flex: 1; min-width: 170px; height: 34px; resize: none; padding: 6px 10px; }
+.composer-row textarea { flex: 1; min-width: 0; height: 34px; resize: none; padding: 6px 10px; }
 .composer-row .btn { flex: none; width: 38px; height: 34px; padding: 0; }
 
 .td-side { flex: none; width: 290px; overflow: auto; border-left: 1px solid var(--line); background: var(--soft); padding: 10px; display: flex; flex-direction: column; gap: 9px; }
@@ -593,9 +593,21 @@ button.evchip:hover { border-color: var(--l1); color: var(--l1); }
   .cmain:not(.sel) .tlist { flex: 1; width: auto; border-right: 0; }
   .back { display: inline-flex; }
 }
+/* portátil o proyector en vista dividida: se estrechan los laterales para dejar sitio al historial */
+@container console (max-width: 1000px) {
+  .rail { width: 188px; }
+  .td-side { width: 252px; }
+  .sync-txt { display: none; }
+}
+@container console (max-width: 520px) {
+  .composer-row { flex-wrap: wrap; }
+  .composer-row .seg { flex: 1 0 100%; }
+}
 @container console (max-width: 760px) {
-  .rail { width: 58px; padding: 10px 6px; }
-  .rail-me div, .rail-h, .rail-team span, .rail-nav { font-size: 0; }
+  .rail { width: 58px; padding: 10px 6px; overflow-x: hidden; }
+  .rail-me { justify-content: center; padding: 4px 0 10px; }
+  .rail-me div, .rail-team span, .rail-h em { display: none; }
+  .rail-h, .rail-nav { font-size: 0; }
   .rail-h { padding: 6px 0; border-top: 1px solid var(--line); margin-top: 6px; }
   .rail-team, .rail-nav { justify-content: center; gap: 4px; padding: 7px 4px; }
   .td-body { flex-direction: column; overflow: auto; }
@@ -1060,7 +1072,8 @@ function sync(method, t, detail) {
   db.syncLog.unshift({ at: Date.now(), method, ext: t.ext, id: t.id, detail });
   if (db.syncLog.length > 80) db.syncLog.pop();
 }
-function push(t, text) { if (t.client === ME) db.push = { n: (db.push ? db.push.n : 0) + 1, at: Date.now(), ticketId: t.id, text }; }
+// El aviso se identifica por su hora, no por un contador: así sigue valiendo si otra ventana reinicia los datos.
+function push(t, text) { if (t.client === ME) db.push = { at: Math.max(Date.now(), db.push ? db.push.at + 1 : 0), ticketId: t.id, text }; }
 function mkEvidence(e, by, side) {
   const base = typeof e === 'string' ? EV_SAMPLES[e] : e;
   db.evSeq += 1;
@@ -1128,7 +1141,7 @@ function resolveTicket(t, o) {
   sync('PATCH', t, 'Estado → Resuelto por ' + teamShort(t.team));
   push(t, 'Tu caso ' + t.id + ' está resuelto. Cuéntanos qué tal ha ido.');
 }
-function videoStart(t, from) { db.video = { ticketId: t.id, status: 'ringing', from, team: t.team, startedAt: 0, shots: 0, pointer: null }; }
+function videoStart(t, from) { db.video = { ticketId: t.id, status: 'ringing', from, team: t.team, at: Date.now(), startedAt: 0, shots: 0, pointer: null }; }
 function videoAccept() { if (db.video) { db.video.status = 'active'; db.video.startedAt = Date.now(); } }
 function videoShot(src) {
   const v = db.video; if (!v) return;
@@ -1187,8 +1200,8 @@ function renderPhone() {
 
 function phPush() {
   const n = db.push;
-  if (!n || n.n <= ui.pushSeen || Date.now() - n.at > 7000) return '';
-  return '<button class="ph-push' + once('push' + n.n) + '" data-act="ph-open" data-id="' + n.ticketId + '"><span class="ph-push-i">' + ICON('bell', 15) + '</span><span><b>Integra · ahora</b>' + esc(n.text) + '</span></button>';
+  if (!n || n.at <= ui.pushSeen || Date.now() - n.at > 7000) return '';
+  return '<button class="ph-push' + once('push' + n.at) + '" data-act="ph-open" data-id="' + n.ticketId + '"><span class="ph-push-i">' + ICON('bell', 15) + '</span><span><b>Integra · ahora</b>' + esc(n.text) + '</span></button>';
 }
 
 function phHome() {
@@ -1332,7 +1345,7 @@ function phFiles(t) {
 }
 
 /* ---------- videollamada ---------- */
-// La imagen y el puntero comparten una caja 16:10 para que lo señalado coincida en móvil y consola.
+// La imagen y el puntero comparten una caja 4:5 para que lo señalado coincida en móvil y consola.
 function camView(ptr) {
   const real = typeof CAM !== 'undefined' && CAM;
   return '<div class="camwrap"><div class="camshake' + (real ? ' real' : '') + '">' + (real ? '<video class="art" data-cam autoplay muted playsinline></video>' : ART.scene) +
@@ -1353,7 +1366,7 @@ function phVideo(v, t) {
 }
 
 /* ---------- acciones ---------- */
-function phGoCase(id) { Object.assign(ui.phone, { screen: 'case', ticketId: id, ctab: 'status', draft: null, overlay: null }); if (db.push && db.push.ticketId === id) ui.pushSeen = db.push.n; }
+function phGoCase(id) { Object.assign(ui.phone, { screen: 'case', ticketId: id, ctab: 'status', draft: null, overlay: null }); if (db.push && db.push.ticketId === id) ui.pushSeen = db.push.at; }
 function phSubmit() {
   const d = ui.phone.draft, desc = (ui.model['ph.desc'] || '').trim();
   const seed = d.seed ? FLOW_SEEDS[d.seed] : null;
@@ -1427,13 +1440,13 @@ function renderConsole() {
 
 function conRail() {
   const me = TEAMS[ui.role];
-  const nav = (id, icon, label) => '<button class="rail-nav' + (ui.ctab === id ? ' on' : '') + '" data-act="ctab" data-tab="' + id + '">' + ICON(icon, 15) + label + '</button>';
+  const nav = (id, icon, label) => '<button class="rail-nav' + (ui.ctab === id ? ' on' : '') + '" data-act="ctab" data-tab="' + id + '" title="' + label + '">' + ICON(icon, 15) + label + '</button>';
   return '<aside class="rail">' +
     '<div class="rail-me"><span class="avatar lvl' + me.level + '">' + initials(me.agent) + '</span><div><b>' + esc(me.agent) + '</b><span>' + teamShort(ui.role) + '</span></div></div>' +
     '<div class="rail-h">Equipos<em>ver como</em></div>' +
     TEAM_ORDER.map(id => {
       const m = TEAMS[id], n = queueOf(id).length;
-      return '<button class="rail-team' + (ui.role === id && ui.ctab === 'queue' ? ' on' : '') + '" data-act="role" data-team="' + id + '"><i class="dot lvl' + m.level + '"></i><span><b>' + m.name + '</b><em>N' + m.level + ' · ' + m.dept + '</em></span><b class="count' + (n ? '' : ' zero') + '">' + n + '</b></button>';
+      return '<button class="rail-team' + (ui.role === id && ui.ctab === 'queue' ? ' on' : '') + '" data-act="role" data-team="' + id + '" title="' + m.name + ' · N' + m.level + ' · ' + m.dept + '"><i class="dot lvl' + m.level + '"></i><span><b>' + m.name + '</b><em>N' + m.level + ' · ' + m.dept + '</em></span><b class="count' + (n ? '' : ' zero') + '">' + n + '</b></button>';
     }).join('') +
     '<div class="rail-h">Herramientas</div>' +
     nav('all', 'list', 'Todos los casos') + nav('kb', 'book', 'Base de conocimiento') + nav('rules', 'rules', 'Reglas de escalado') + nav('integ', 'link', 'Integraciones') +
@@ -1479,13 +1492,13 @@ function conDetail(t) {
   const banner = s.hops ? '<div class="inherit">' + ICON('layers', 15) + '<span><b>Llega con todo su contexto:</b> ' + plural(s.events, 'evento', 'eventos') + ' · ' + plural(s.evidence, 'evidencia', 'evidencias') + ' · ' + plural(s.notes, 'nota interna', 'notas internas') + ' · ' + plural(s.hops, 'escalado', 'escalados') + '. <em>El cliente no ha repetido nada.</em></span></div>' : '';
   const fbtn = (id, label) => '<button class="' + (ui.filter === id ? 'on' : '') + '" data-act="filter" data-f="' + id + '">' + label + '</button>';
   const shown = t.events.filter(e => ui.filter === 'all' || (ui.filter === 'talk' && (e.kind === 'created' || e.kind === 'msg')) || (ui.filter === 'esc' && (e.kind === 'escalation' || e.kind === 'reclass' || e.kind === 'resolved')) || (ui.filter === 'notes' && e.kind === 'note'));
-  const seen = TLSEEN[t.id];
-  TLSEEN[t.id] = t.events.length;
+  const tlKey = t.id + ':' + t.createdAt, seen = TLSEEN[tlKey]; // tras un reinicio el identificador se repite: la hora de alta lo distingue
+  TLSEEN[tlKey] = t.events.length;
   const tlHtml = e => { const h = tlEvent(t, e); return seen !== undefined && t.events.indexOf(e) >= seen ? h.replace('class="tl ', 'class="tl new ') : h; };
   return '<div class="tdetail">' +
     '<div class="td-head">' +
     '<div class="td-row"><button class="linkbtn back" data-act="desel">' + ICON('cleft', 14) + 'Cola</button><span class="mono big">' + t.id + '</span>' +
-    '<span class="chip chip-sync" title="Sincronizado con la herramienta de ticketing">' + ICON('link', 11) + t.ext + ' · sincronizado</span><span class="prio ' + t.priority.toLowerCase() + '">' + t.priority + '</span>' + status +
+    '<span class="chip chip-sync" title="Sincronizado con la herramienta de ticketing">' + ICON('link', 11) + t.ext + '<span class="sync-txt"> · sincronizado</span></span><span class="prio ' + t.priority.toLowerCase() + '">' + t.priority + '</span>' + status +
     '<span class="grow"></span><div class="td-actions">' + actions + '</div></div>' +
     '<h2>' + esc(t.title) + '</h2>' +
     '<div class="td-meta"><b>' + esc(c.name) + '</b> · ' + esc(t.contact) + ' · ' + ICON(CHANNELS[t.channel].icon, 12) + CHANNELS[t.channel].name + ' · ' + SERVICES[t.service].name + ' · ' + TYPES[t.type] + ' · abierto ' + when(t.createdAt) + '</div>' +
@@ -1534,7 +1547,7 @@ function conComposer(t) {
   return '<div class="composer' + (internal ? ' internal' : '') + '">' +
     (hint ? '<div class="composer-top"><button class="linkbtn" data-act="c-suggest">' + ICON('zap', 12) + 'Usar texto de ejemplo</button></div>' : '') +
     '<div class="composer-row"><div class="seg sm"><button class="' + (internal ? '' : 'on') + '" data-act="compose" data-mode="public">Al cliente</button><button class="' + (internal ? 'on' : '') + '" data-act="compose" data-mode="internal">' + ICON('lock', 11) + 'Nota interna</button></div>' +
-    '<textarea rows="1" data-model="c.text" data-enter="c-send" placeholder="' + (internal ? 'Solo lo verán los equipos de Integra…' : 'El cliente lo verá en la app y por su canal…') + '">' + esc(ui.model['c.text'] || '') + '</textarea><button class="btn btn-primary" data-act="c-send" title="Enviar">' + ICON('send') + '</button></div></div>';
+    '<textarea rows="1" data-model="c.text" data-enter="c-send" placeholder="' + (internal ? 'Solo lo ve Integra…' : 'Responder al cliente…') + '" title="' + (internal ? 'Solo lo verán los equipos de Integra' : 'El cliente lo verá en la app y por su canal') + '">' + esc(ui.model['c.text'] || '') + '</textarea><button class="btn btn-primary" data-act="c-send" title="Enviar">' + ICON('send') + '</button></div></div>';
 }
 
 function sideRule(t) {
@@ -1646,7 +1659,7 @@ function conVideo() {
   if (!v) return '';
   const t = T(v.ticketId);
   if (!t) return '';
-  const an = once('video' + v.ticketId + v.status + v.startedAt);
+  const an = once('video' + v.ticketId + v.status + (v.startedAt || v.at));
   if (v.status === 'ringing') {
     return v.from === 'client'
       ? '<div class="vring' + an + '"><span class="avatar av-client pulse">' + initials(t.contact) + '</span><div><b>' + esc(t.contact) + ' solicita videollamada</b><span>' + t.id + ' · ' + esc(CLIENTS[t.client].name) + '</span></div><button class="btn btn-sm" data-act="v-end">Rechazar</button><button class="btn btn-sm btn-ok" data-act="v-accept">' + ICON('video') + 'Atender</button></div>'
@@ -1944,6 +1957,19 @@ function camFrame() {
 
 function commit() { save(); render(); }
 
+// Otra ventana puede haber reiniciado o movido un ticket mientras aquí había algo abierto sobre él:
+// se sueltan las referencias que ya no valen para que la pantalla no se quede colgada.
+function prune() {
+  const m = ui.modal;
+  if (m && m.type !== 'kb') {
+    const t = T(m.id);
+    const gone = !t || (m.type === 'ev' ? !t.evidence.some(e => e.id === m.ev) : t.status !== 'open' || t.team !== ui.role);
+    if (gone) ui.modal = null;
+  } else if (m && m.id && !T(m.id)) { m.id = null; m.back = null; }
+  if (ui.selected && !T(ui.selected)) ui.selected = null;
+  if (db.video && !T(db.video.ticketId)) db.video = null;
+}
+
 function renderTop() {
   const vb = (id, icon, label) => '<button class="' + (ui.view === id ? 'on' : '') + '" data-act="view" data-v="' + id + '">' + ICON(icon, 14) + '<span>' + label + '</span></button>';
   return '<header class="top"><div class="brand"><span class="logo">' + ICON('headphones', 16) + '</span><b>Integra</b><span>Atención Técnica</span><em class="tag">Mockup · datos ficticios</em></div>' +
@@ -1953,6 +1979,7 @@ function renderTop() {
 
 function render() {
   const app = document.getElementById('app'), now = Date.now();
+  prune();
   const sc = {};
   app.querySelectorAll('[data-scroll]').forEach(el => { sc[el.dataset.scroll] = { top: el.scrollTop, count: el.dataset.count, atBottom: el.scrollHeight - el.scrollTop - el.clientHeight < 40 }; });
   const ae = document.activeElement, fkey = ae && ae.dataset ? ae.dataset.model : null, caret = fkey ? ae.selectionStart : null;
@@ -1971,7 +1998,7 @@ function render() {
     if (n) { n.focus(); try { n.setSelectionRange(caret, caret); } catch (e) { /* no admite selección */ } }
   }
   if (CAM) app.querySelectorAll('video[data-cam]').forEach(v => { v.srcObject = CAM; });
-  if (db.push && db.push.n > ui.pushSeen && now - db.push.at <= 7000) {
+  if (db.push && db.push.at > ui.pushSeen && now - db.push.at <= 7000) {
     clearTimeout(pushTimer);
     pushTimer = setTimeout(render, 7050 - (now - db.push.at));
   }
@@ -2046,8 +2073,10 @@ document.addEventListener('keydown', e => {
 window.addEventListener('storage', e => { if (e.key === LS_KEY) { const o = load(); if (o) { db = o; render(); } } });
 setInterval(tick, 1000);
 
-// Si hay una videollamada en curso se conserva: así una segunda ventana puede unirse a ella.
+// Si hay una videollamada en curso se conserva (así una segunda ventana puede unirse a ella),
+// salvo que venga de una sesión anterior: esa se descarta para no abrir la demo con una llamada colgada.
 db = load() || seedDb();
+if (db.video && Date.now() - (db.video.startedAt || db.video.at || 0) > 30 * 60000) db.video = null;
 if (window.innerWidth < 1100) ui.view = 'client';
 save();
 render();

@@ -60,7 +60,7 @@ function render() {
     if (n) { n.focus(); try { n.setSelectionRange(caret, caret); } catch (e) { /* no admite selección */ } }
   }
   if (CAM) app.querySelectorAll('video[data-cam]').forEach(v => { v.srcObject = CAM; });
-  if (db.push && db.push.n > ui.pushSeen && now - db.push.at <= 7000) {
+  if (db.push && db.push.at > ui.pushSeen && now - db.push.at <= 7000) {
     clearTimeout(pushTimer);
     pushTimer = setTimeout(render, 7050 - (now - db.push.at));
   }

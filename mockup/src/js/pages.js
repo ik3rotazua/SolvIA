@@ -49,7 +49,7 @@ function conVideo() {
   if (!v) return '';
   const t = T(v.ticketId);
   if (!t) return '';
-  const an = once('video' + v.ticketId + v.status + v.startedAt);
+  const an = once('video' + v.ticketId + v.status + (v.startedAt || v.at));
   if (v.status === 'ringing') {
     return v.from === 'client'
       ? '<div class="vring' + an + '"><span class="avatar av-client pulse">' + initials(t.contact) + '</span><div><b>' + esc(t.contact) + ' solicita videollamada</b><span>' + t.id + ' · ' + esc(CLIENTS[t.client].name) + '</span></div><button class="btn btn-sm" data-act="v-end">Rechazar</button><button class="btn btn-sm btn-ok" data-act="v-accept">' + ICON('video') + 'Atender</button></div>'

@@ -88,9 +88,9 @@ button.evchip:hover { border-color: var(--l1); color: var(--l1); }
 .composer { flex: none; border-top: 1px solid var(--line); padding: 8px 16px 10px; background: #fff; }
 .composer.internal { background: #FFFBEB; }
 .composer-top { display: flex; justify-content: flex-end; margin-bottom: 5px; }
-.composer-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.composer-row { display: flex; gap: 8px; align-items: center; }
 .composer-row .seg { flex: none; }
-.composer-row textarea { flex: 1; min-width: 170px; height: 34px; resize: none; padding: 6px 10px; }
+.composer-row textarea { flex: 1; min-width: 0; height: 34px; resize: none; padding: 6px 10px; }
 .composer-row .btn { flex: none; width: 38px; height: 34px; padding: 0; }
 
 .td-side { flex: none; width: 290px; overflow: auto; border-left: 1px solid var(--line); background: var(--soft); padding: 10px; display: flex; flex-direction: column; gap: 9px; }
@@ -186,9 +186,21 @@ button.evchip:hover { border-color: var(--l1); color: var(--l1); }
   .cmain:not(.sel) .tlist { flex: 1; width: auto; border-right: 0; }
   .back { display: inline-flex; }
 }
+/* portátil o proyector en vista dividida: se estrechan los laterales para dejar sitio al historial */
+@container console (max-width: 1000px) {
+  .rail { width: 188px; }
+  .td-side { width: 252px; }
+  .sync-txt { display: none; }
+}
+@container console (max-width: 520px) {
+  .composer-row { flex-wrap: wrap; }
+  .composer-row .seg { flex: 1 0 100%; }
+}
 @container console (max-width: 760px) {
-  .rail { width: 58px; padding: 10px 6px; }
-  .rail-me div, .rail-h, .rail-team span, .rail-nav { font-size: 0; }
+  .rail { width: 58px; padding: 10px 6px; overflow-x: hidden; }
+  .rail-me { justify-content: center; padding: 4px 0 10px; }
+  .rail-me div, .rail-team span, .rail-h em { display: none; }
+  .rail-h, .rail-nav { font-size: 0; }
   .rail-h { padding: 6px 0; border-top: 1px solid var(--line); margin-top: 6px; }
   .rail-team, .rail-nav { justify-content: center; gap: 4px; padding: 7px 4px; }
   .td-body { flex-direction: column; overflow: auto; }

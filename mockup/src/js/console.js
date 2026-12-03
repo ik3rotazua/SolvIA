@@ -11,13 +11,13 @@ function renderConsole() {
 
 function conRail() {
   const me = TEAMS[ui.role];
-  const nav = (id, icon, label) => '<button class="rail-nav' + (ui.ctab === id ? ' on' : '') + '" data-act="ctab" data-tab="' + id + '">' + ICON(icon, 15) + label + '</button>';
+  const nav = (id, icon, label) => '<button class="rail-nav' + (ui.ctab === id ? ' on' : '') + '" data-act="ctab" data-tab="' + id + '" title="' + label + '">' + ICON(icon, 15) + label + '</button>';
   return '<aside class="rail">' +
     '<div class="rail-me"><span class="avatar lvl' + me.level + '">' + initials(me.agent) + '</span><div><b>' + esc(me.agent) + '</b><span>' + teamShort(ui.role) + '</span></div></div>' +
     '<div class="rail-h">Equipos<em>ver como</em></div>' +
     TEAM_ORDER.map(id => {
       const m = TEAMS[id], n = queueOf(id).length;
-      return '<button class="rail-team' + (ui.role === id && ui.ctab === 'queue' ? ' on' : '') + '" data-act="role" data-team="' + id + '"><i class="dot lvl' + m.level + '"></i><span><b>' + m.name + '</b><em>N' + m.level + ' · ' + m.dept + '</em></span><b class="count' + (n ? '' : ' zero') + '">' + n + '</b></button>';
+      return '<button class="rail-team' + (ui.role === id && ui.ctab === 'queue' ? ' on' : '') + '" data-act="role" data-team="' + id + '" title="' + m.name + ' · N' + m.level + ' · ' + m.dept + '"><i class="dot lvl' + m.level + '"></i><span><b>' + m.name + '</b><em>N' + m.level + ' · ' + m.dept + '</em></span><b class="count' + (n ? '' : ' zero') + '">' + n + '</b></button>';
     }).join('') +
     '<div class="rail-h">Herramientas</div>' +
     nav('all', 'list', 'Todos los casos') + nav('kb', 'book', 'Base de conocimiento') + nav('rules', 'rules', 'Reglas de escalado') + nav('integ', 'link', 'Integraciones') +
@@ -63,13 +63,13 @@ function conDetail(t) {
   const banner = s.hops ? '<div class="inherit">' + ICON('layers', 15) + '<span><b>Llega con todo su contexto:</b> ' + plural(s.events, 'evento', 'eventos') + ' · ' + plural(s.evidence, 'evidencia', 'evidencias') + ' · ' + plural(s.notes, 'nota interna', 'notas internas') + ' · ' + plural(s.hops, 'escalado', 'escalados') + '. <em>El cliente no ha repetido nada.</em></span></div>' : '';
   const fbtn = (id, label) => '<button class="' + (ui.filter === id ? 'on' : '') + '" data-act="filter" data-f="' + id + '">' + label + '</button>';
   const shown = t.events.filter(e => ui.filter === 'all' || (ui.filter === 'talk' && (e.kind === 'created' || e.kind === 'msg')) || (ui.filter === 'esc' && (e.kind === 'escalation' || e.kind === 'reclass' || e.kind === 'resolved')) || (ui.filter === 'notes' && e.kind === 'note'));
-  const seen = TLSEEN[t.id];
-  TLSEEN[t.id] = t.events.length;
+  const tlKey = t.id + ':' + t.createdAt, seen = TLSEEN[tlKey]; // tras un reinicio el identificador se repite: la hora de alta lo distingue
+  TLSEEN[tlKey] = t.events.length;
   const tlHtml = e => { const h = tlEvent(t, e); return seen !== undefined && t.events.indexOf(e) >= seen ? h.replace('class="tl ', 'class="tl new ') : h; };
   return '<div class="tdetail">' +
     '<div class="td-head">' +
     '<div class="td-row"><button class="linkbtn back" data-act="desel">' + ICON('cleft', 14) + 'Cola</button><span class="mono big">' + t.id + '</span>' +
-    '<span class="chip chip-sync" title="Sincronizado con la herramienta de ticketing">' + ICON('link', 11) + t.ext + ' · sincronizado</span><span class="prio ' + t.priority.toLowerCase() + '">' + t.priority + '</span>' + status +
+    '<span class="chip chip-sync" title="Sincronizado con la herramienta de ticketing">' + ICON('link', 11) + t.ext + '<span class="sync-txt"> · sincronizado</span></span><span class="prio ' + t.priority.toLowerCase() + '">' + t.priority + '</span>' + status +
     '<span class="grow"></span><div class="td-actions">' + actions + '</div></div>' +
     '<h2>' + esc(t.title) + '</h2>' +
     '<div class="td-meta"><b>' + esc(c.name) + '</b> · ' + esc(t.contact) + ' · ' + ICON(CHANNELS[t.channel].icon, 12) + CHANNELS[t.channel].name + ' · ' + SERVICES[t.service].name + ' · ' + TYPES[t.type] + ' · abierto ' + when(t.createdAt) + '</div>' +
@@ -118,7 +118,7 @@ function conComposer(t) {
   return '<div class="composer' + (internal ? ' internal' : '') + '">' +
     (hint ? '<div class="composer-top"><button class="linkbtn" data-act="c-suggest">' + ICON('zap', 12) + 'Usar texto de ejemplo</button></div>' : '') +
     '<div class="composer-row"><div class="seg sm"><button class="' + (internal ? '' : 'on') + '" data-act="compose" data-mode="public">Al cliente</button><button class="' + (internal ? 'on' : '') + '" data-act="compose" data-mode="internal">' + ICON('lock', 11) + 'Nota interna</button></div>' +
-    '<textarea rows="1" data-model="c.text" data-enter="c-send" placeholder="' + (internal ? 'Solo lo verán los equipos de Integra…' : 'El cliente lo verá en la app y por su canal…') + '">' + esc(ui.model['c.text'] || '') + '</textarea><button class="btn btn-primary" data-act="c-send" title="Enviar">' + ICON('send') + '</button></div></div>';
+    '<textarea rows="1" data-model="c.text" data-enter="c-send" placeholder="' + (internal ? 'Solo lo ve Integra…' : 'Responder al cliente…') + '" title="' + (internal ? 'Solo lo verán los equipos de Integra' : 'El cliente lo verá en la app y por su canal') + '">' + esc(ui.model['c.text'] || '') + '</textarea><button class="btn btn-primary" data-act="c-send" title="Enviar">' + ICON('send') + '</button></div></div>';
 }
 
 function sideRule(t) {

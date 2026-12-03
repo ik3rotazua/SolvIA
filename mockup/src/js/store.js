@@ -168,7 +168,8 @@ function sync(method, t, detail) {
   db.syncLog.unshift({ at: Date.now(), method, ext: t.ext, id: t.id, detail });
   if (db.syncLog.length > 80) db.syncLog.pop();
 }
-function push(t, text) { if (t.client === ME) db.push = { n: (db.push ? db.push.n : 0) + 1, at: Date.now(), ticketId: t.id, text }; }
+// El aviso se identifica por su hora, no por un contador: así sigue valiendo si otra ventana reinicia los datos.
+function push(t, text) { if (t.client === ME) db.push = { at: Math.max(Date.now(), db.push ? db.push.at + 1 : 0), ticketId: t.id, text }; }
 function mkEvidence(e, by, side) {
   const base = typeof e === 'string' ? EV_SAMPLES[e] : e;
   db.evSeq += 1;
