@@ -5,7 +5,7 @@ del MVP en la que **ese mismo servidor corre dentro del navegador**, sin modific
 
 ```
 node pages/build.mjs --base /SolvIA --out _site
-node pages/servir.mjs --base /SolvIA
+node pages/serve.mjs --base /SolvIA
 ```
 
 El segundo comando lo sirve en <http://localhost:4700/SolvIA/> igual que lo haría Pages. La publicación la hace
@@ -15,10 +15,19 @@ sola la action `.github/workflows/pages.yml` al subir a `main` cambios en `mvp/`
 
 | Pieza | Qué hace |
 | --- | --- |
-| `build.mjs` | Copia `mvp/public` anteponiendo la ruta base del sitio, e inyecta `puente.js` en cada página. Copia `mvp/server.js`, `mvp/src` y `mvp/config` a `_srv/` cambiando los módulos de Node por los de `navegador/shims/` |
-| `navegador/entrada.js` | Un worker compartido por todas las pestañas: arranca el servidor del MVP y le entrega las peticiones |
-| `navegador/puente.js` | En cada página, desvía al worker lo que se pide por `fetch` a `/api/` y `/sim/`, y el WebSocket de `/api/vivo` |
-| `navegador/shims/` | Sustitutos de `node:fs`, `node:http`, `node:path`, `node:crypto`… Los datos se guardan en IndexedDB |
+| `serve.mjs` | Sirve en local el sitio generado, solo ficheros y bajo una ruta base, como GitHub Pages |
+| `build.mjs` | Copia `mvp/public` anteponiendo la ruta base del sitio, e inyecta `bridge.js` en cada página. Copia `mvp/server.js`, `mvp/src` y `mvp/config` a `_srv/` cambiando los módulos de Node por los de `browser/shims/` |
+| `browser/worker.js` | Un worker compartido por todas las pestañas: arranca el servidor del MVP y le entrega las peticiones |
+| `browser/bridge.js` | En cada página, desvía al worker lo que se pide por `fetch` a `/api/` y `/sim/`, y el WebSocket de `/api/vivo` |
+| `browser/shims/` | Sustitutos de `node:fs`, `node:http`, `node:path`, `node:crypto`… Los datos se guardan en IndexedDB |
+
+Detalles que el código da por sabidos:
+
+- El servidor se llama a sí mismo por HTTP (el conector de ticketing y el simulador, en `http://127.0.0.1:4600`). En el worker esas llamadas no salen a la red: se entregan directamente al propio servidor.
+- Las evidencias no tienen una dirección que Pages pueda servir. El worker las devuelve como direcciones `blob:` y antepone la ruta base del sitio a las rutas públicas que aparecen en las respuestas.
+- El WebSocket de `/api/vivo` se sustituye por mensajes entre la página y el worker. Una pestaña que se cierra de golpe no avisa: si deja de dar señales durante dos minutos y medio, el worker suelta sus conexiones.
+- La huella de `node:crypto` no es criptográfica: el servidor solo la usa para detectar cambios en la configuración.
+- El código de `pages/` está en inglés, pero las rutas y carpetas del MVP que maneja (`/api/vivo`, `evidencias`, `cliente`…) siguen en español hasta que la tarea T-009 lo renombre.
 
 ## Qué cambia respecto al MVP con servidor
 

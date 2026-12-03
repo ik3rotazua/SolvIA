@@ -1,5 +1,3 @@
-# Publica el MVP en GitHub Pages, en una versión que funciona sin servidor (ver pages/README.md).
-# Requiere, una sola vez: Settings › Pages › Source = «GitHub Actions».
 name: Publicar el MVP en GitHub Pages
 
 on:
@@ -16,13 +14,12 @@ permissions:
   pages: write
   id-token: write
 
-# Una sola publicación a la vez; la que está en curso termina antes de empezar la siguiente.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  construir:
+  build:
     name: Generar el sitio
     runs-on: ubuntu-latest
     steps:
@@ -31,12 +28,10 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v6
 
-      # Lo que se publica es lo mismo que se prueba: antes de generar, las pruebas del MVP.
       - name: Pruebas del MVP
         working-directory: mvp
         run: npm test
 
-      # Sin dependencias: build.mjs copia las pantallas y prepara el servidor para el navegador.
       - name: Generar el sitio
         run: node pages/build.mjs --base "${{ steps.pages.outputs.base_path }}" --out _site
 
@@ -44,13 +39,13 @@ jobs:
         with:
           path: _site
 
-  publicar:
+  deploy:
     name: Publicar en GitHub Pages
-    needs: construir
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: despliegue
+      - id: deployment
         uses: actions/deploy-pages@v5
