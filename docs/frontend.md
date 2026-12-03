@@ -38,9 +38,55 @@ Es la carpeta de componentes basados en PrimeNG. Tiene dos partes:
 - Sintaxis de control de flujo de las plantillas (`@if`, `@for`).
 - Rutas con carga diferida por pantalla.
 - Acceso a datos en servicios por recurso (`CasosApi`, `ConocimientoApi`…), generados o escritos a partir de `contracts/`.
-- Prefijo de los selectores: propuesto `ig-` (ver [decisiones.md](decisiones.md)).
+- Prefijo de los selectores de la librería: propuesto `ig-` (ver [decisiones.md](decisiones.md)). Los componentes de las aplicaciones usan `app-`.
 
-Las opciones exactas del andamiaje (ejecutor de pruebas, constructor, modo sin zonas) se fijan en T-001 con la documentación de Angular 21 delante, y se anotan aquí.
+## Opciones del workspace
+
+Fijadas en T-001 con la ayuda de la versión instalada delante (`ng new --help`, `ng generate application --help`, `ng generate library --help`, `ng test --help`) y los tipos de PrimeNG 21. Los comandos del día a día están en [frontend/README.md](../frontend/README.md).
+
+| Tema | Elegido | Por qué |
+| --- | --- | --- |
+| Versiones | Angular 21.2, PrimeNG 21.1, `@primeuix/themes` 3.1, TypeScript 5.9, Node 24 | Las últimas de la serie 21 al crear el workspace. `@angular/cdk` 21 está instalado porque PrimeNG lo pide |
+| Gestor de paquetes | npm, con `package-lock.json` versionado | El que trae Node; sin instalar nada más |
+| Constructor de las aplicaciones | `@angular/build:application` (esbuild y Vite) | El que genera Angular 21 por defecto |
+| Constructor de la librería | `@angular/build:ng-packagr` | El que genera Angular 21 por defecto |
+| Servidor de desarrollo | `@angular/build:dev-server`, con puerto fijo: `cliente` 4201, `tecnico` 4202, `panel` 4203 | Las tres pueden estar arrancadas a la vez y no chocan con el MVP (4600) |
+| Pruebas | Vitest con jsdom, mediante `@angular/build:unit-test` | El ejecutor por defecto de Angular 21. No necesita navegador instalado |
+| Detección de cambios | Sin zonas (*zoneless*); `zone.js` no está instalado | Es el modo por defecto de las aplicaciones de Angular 21 y encaja con señales y `OnPush` |
+| Renderizado | Solo en el navegador, sin SSR | Son aplicaciones con sesión; no hay nada que indexar |
+| Estilos | CSS | El tema se define con los tokens de PrimeNG y variables CSS; no hace falta preprocesador |
+| Nombres de archivo | Guía de estilo de 2025 (`app.ts`, `marca.ts`) | El valor por defecto de Angular 21 |
+| Rutas | Activadas en las tres aplicaciones, sin ninguna ruta todavía | Cada tarea de aplicación añade las suyas con carga diferida |
+| Lint | ESLint 10 con `angular-eslint` 21 y `typescript-eslint` 8 (configuración plana) | El lint habitual de Angular. Incluye las reglas de accesibilidad de las plantillas |
+| Formato | Prettier 3 (100 columnas, comillas simples); `eslint-config-prettier` evita choques con el lint | Prettier ya viene con el workspace de Angular 21 |
+| Telemetría de Angular CLI | Desactivada en `angular.json` | No se envían datos del proyecto |
+
+### Prefijos de los selectores
+
+- Librería `ui`: `ig-` (`<ig-marca />`).
+- Aplicaciones: `app-`. Así se distingue a simple vista qué viene de la librería y qué es de la aplicación.
+
+El lint comprueba los dos, y también que todos los componentes usen `OnPush`.
+
+### Cómo consumen las aplicaciones la librería
+
+Importan de `ui` (`import { … } from 'ui'`). En `frontend/tsconfig.json`, `ui` apunta al **código fuente** de la librería (`projects/ui/src/public-api.ts`), no a `dist/ui`:
+
+- No hay que compilar la librería antes de arrancar, compilar o probar una aplicación.
+- Un cambio en la librería se ve al momento en la aplicación arrancada.
+- `ng build ui` sigue existiendo y se ejecuta con `npm run build`: comprueba que la librería se puede empaquetar por separado.
+
+Solo se importa de la raíz (`ui`), nunca de una ruta interna de `projects/ui`.
+
+### Cómo se configura PrimeNG
+
+PrimeNG 21 se configura con `providePrimeNG({ theme: { preset } })` (de `primeng/config`), y el preset sale de `@primeuix/themes`. Esa llamada está dentro de la librería, en `provideUi()`, que cada aplicación añade a su `app.config.ts`: es el único punto por el que PrimeNG entra en una aplicación.
+
+Por ahora `provideUi()` usa el preset Aura sin cambios y con el modo oscuro desactivado. El preset de solvIA lo define T-002.
+
+### El hueco para la regla de `primeng`
+
+`frontend/eslint.config.js` carga `projects/ui/eslint/reglas-aplicaciones.js` y aplica lo que exporte a los archivos `.ts` de `cliente`, `tecnico` y `panel`. El archivo está dentro de las rutas de T-002 y exporta una lista vacía: T-002 escribe ahí la regla sin tocar la configuración del workspace. Comprobado en T-001 con una regla de prueba: el lint de una aplicación que importa `primeng` falla y el de `ui` no.
 
 ## Cómo trabaja cada aplicación sin esperar al backend
 
