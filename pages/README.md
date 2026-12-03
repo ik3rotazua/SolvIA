@@ -17,6 +17,7 @@ sola la action `.github/workflows/pages.yml` al subir a `main` cambios en `mvp/`
 | --- | --- |
 | `serve.mjs` | Sirve en local el sitio generado, solo ficheros y bajo una ruta base, como GitHub Pages |
 | `build.mjs` | Copia `mvp/public` anteponiendo la ruta base del sitio, e inyecta `bridge.js` en cada página. Copia `mvp/server.js`, `mvp/src` y `mvp/config` a `_srv/` cambiando los módulos de Node por los de `browser/shims/` |
+| `assets/` | El logo de la web (`logo.png`, fondo transparente) y el icono de la app (`app-icon.png`). El build los publica en `brand/` y sustituye con ellos el símbolo dibujado del MVP: cabeceras, icono de pestaña y manifiesto |
 | `browser/worker.js` | Un worker compartido por todas las pestañas: arranca el servidor del MVP y le entrega las peticiones |
 | `browser/bridge.js` | En cada página, desvía al worker lo que se pide por `fetch` a `/api/` y `/sim/`, y el WebSocket de `/api/vivo` |
 | `browser/shims/` | Sustitutos de `node:fs`, `node:http`, `node:path`, `node:crypto`… Los datos se guardan en IndexedDB |
@@ -27,6 +28,7 @@ Detalles que el código da por sabidos:
 - Las evidencias no tienen una dirección que Pages pueda servir. El worker las devuelve como direcciones `blob:` y antepone la ruta base del sitio a las rutas públicas que aparecen en las respuestas.
 - El WebSocket de `/api/vivo` se sustituye por mensajes entre la página y el worker. Una pestaña que se cierra de golpe no avisa: si deja de dar señales durante dos minutos y medio, el worker suelta sus conexiones.
 - La huella de `node:crypto` no es criptográfica: el servidor solo la usa para detectar cambios en la configuración.
+- El logo se cambia buscando en los ficheros del MVP el marcado exacto del símbolo. Si el MVP lo cambia y deja de coincidir, el build falla en vez de publicar el logo antiguo.
 - El código de `pages/` está en inglés, pero las rutas y carpetas del MVP que maneja (`/api/vivo`, `evidencias`, `cliente`…) siguen en español hasta que la tarea T-009 lo renombre.
 
 ## Qué cambia respecto al MVP con servidor

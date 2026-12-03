@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MVP = path.join(HERE, '..', 'mvp');
 const BROWSER = path.join(HERE, 'browser');
+const ASSETS = path.join(HERE, 'assets');
 
 function option(name, fallback) {
   const index = process.argv.indexOf('--' + name);
@@ -24,6 +25,28 @@ function prefixAbsolutePaths(text) {
     .replace(/href: '\/'/g, `href: '${SITE_BASE}/'`);
 }
 
+const LOGO_MARKUP = `<image href="${SITE_BASE}/brand/logo.png" width="24" height="24"/>`;
+const LOGO_STYLES = '\n.logo-marca { background: transparent; }\n.logo-marca svg { width: 100%; height: 100%; }\n';
+const BRAND_REPLACEMENTS = [
+  { file: /\.html$/, from: () => `href="${SITE_BASE}/comun/icono.svg" type="image/svg+xml"`, to: () => `href="${SITE_BASE}/brand/app-icon.png" type="image/png"` },
+  { file: /cliente[\\/]index\.html$/, from: () => /(<span class="logo-marca"><svg[^>]*>)[\s\S]*?(<\/svg>)/, to: () => `$1${LOGO_MARKUP}$2` },
+  { file: /comun[\\/]nucleo\.js$/, from: () => /  logo: '[^']*',/, to: () => `  logo: '${LOGO_MARKUP}',` },
+  { file: /manifest\.webmanifest$/, from: () => `"src": "${SITE_BASE}/comun/icono.svg", "sizes": "any", "type": "image/svg+xml"`, to: () => `"src": "${SITE_BASE}/brand/app-icon.png", "sizes": "512x512", "type": "image/png"` },
+  { file: /comun[\\/]base\.css$/, from: () => /$/, to: () => LOGO_STYLES },
+];
+
+function applyBrand(file, text) {
+  let branded = text;
+  for (const replacement of BRAND_REPLACEMENTS) {
+    if (!replacement.file.test(file)) continue;
+    const from = replacement.from();
+    const found = typeof from === 'string' ? branded.includes(from) : from.test(branded);
+    if (!found) throw new Error(`${file}: the brand replacement no longer matches.`);
+    branded = typeof from === 'string' ? branded.split(from).join(replacement.to()) : branded.replace(from, replacement.to());
+  }
+  return branded;
+}
+
 function copyScreens(source, target) {
   fs.mkdirSync(target, { recursive: true });
   for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
@@ -31,7 +54,7 @@ function copyScreens(source, target) {
     if (entry.isDirectory()) { copyScreens(from, to); continue; }
     const extension = path.extname(entry.name).toLowerCase();
     if (!TEXT_EXTENSIONS.has(extension)) { fs.copyFileSync(from, to); continue; }
-    let text = prefixAbsolutePaths(fs.readFileSync(from, 'utf8'));
+    let text = applyBrand(from, prefixAbsolutePaths(fs.readFileSync(from, 'utf8')));
     if (extension === '.html') {
       if (!text.includes('<head>')) throw new Error(`${from}: no <head> to load the bridge from.`);
       text = text.replace('<head>', `<head>\n<script src="${SITE_BASE}/_srv/bridge.js"></script>`);
@@ -60,5 +83,6 @@ for (const file of fs.readdirSync(path.join(MVP, 'src'))) {
 }
 fs.cpSync(path.join(MVP, 'config'), path.join(SERVER_OUTPUT, 'config'), { recursive: true });
 fs.cpSync(BROWSER, SERVER_OUTPUT, { recursive: true });
+fs.cpSync(ASSETS, path.join(OUTPUT, 'brand'), { recursive: true });
 
 console.log(`Sitio generado en ${OUTPUT} (ruta base: ${SITE_BASE || '/'})`);
