@@ -130,5 +130,5 @@ Lo que representa herramientas ajenas (los simuladores de ticketing, las captura
 | Implementación | Dónde se definen las variables | Estado |
 | --- | --- | --- |
 | MVP (`mvp/`) | `:root` en [mvp/public/comun/base.css](mvp/public/comun/base.css) | Color aplicado. Nombre («Integra Asiste») e icono (auriculares) sin cambiar |
-| Maqueta (`mockup/`) | — | Sin aplicar |
+| Maqueta (`mockup/`) | `:root` en [mockup/src/css/base.css](mockup/src/css/base.css), con nombres en inglés (`--brand`, `--mint`, `--ink`, `--bg`). `mockup/index.html` se genera con `node mockup/build.js` | Color aplicado. Nombre («Integra · Atención Técnica») e icono (auriculares) sin cambiar |
 | Librería `ui` del producto | — | Por construir; debe partir de este documento |
