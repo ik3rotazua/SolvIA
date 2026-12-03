@@ -3,9 +3,9 @@ id: T-031
 titulo: Consola del técnico
 estado: pendiente
 area: aplicacion
-depende_de: [T-002, T-005]
+depende_de: [T-002, T-005, T-009]
 rutas:
-  - frontend/projects/tecnico/**
+  - frontend/projects/technician/**
 rama: tarea/T-031-consola-tecnico
 ---
 
@@ -49,7 +49,7 @@ Fuera de alcance:
 
 ## Necesita de otros
 
-Nada por ahora.
+- T-009 renombra antes la carpeta y el proyecto de esta aplicación (`cliente` → `customer`, `tecnico` → `technician`). Si al tomar la tarea la carpeta de `rutas` todavía no existe, T-009 no está fusionada: no se empieza.
 
 ## Notas
 

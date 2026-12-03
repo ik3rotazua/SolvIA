@@ -5,7 +5,7 @@ estado: bloqueada
 area: ia
 depende_de: [T-033]
 rutas:
-  - services/asistente-ia/**
+  - services/ai-assistant/**
 rama: tarea/T-040-asistente-ia
 ---
 

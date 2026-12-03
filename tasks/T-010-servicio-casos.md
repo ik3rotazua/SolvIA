@@ -1,15 +1,15 @@
 ---
 id: T-010
-titulo: Servicio Casos
+titulo: Servicio Cases
 estado: pendiente
 area: servicio
 depende_de: [T-003, T-005]
 rutas:
-  - services/Casos/**
+  - services/Cases/**
 rama: tarea/T-010-servicio-casos
 ---
 
-# T-010 · Servicio `Casos`
+# T-010 · Servicio `Cases`
 
 ## Objetivo
 
@@ -31,9 +31,9 @@ El corazón del producto: el ciclo de vida del caso, con un único ticket de pri
 
 Fuera de alcance:
 
-- Calcular la propuesta de destino: se le pide a `Escalado` (T-011).
-- Buscar artículos: se le pide a `Conocimiento` (T-012).
-- Guardar los archivos: `Evidencias` (T-017).
+- Calcular la propuesta de destino: se le pide a `Escalation` (T-011).
+- Buscar artículos: se le pide a `Knowledge` (T-012).
+- Guardar los archivos: `Evidence` (T-017).
 - Hablar con la herramienta de ticketing: `Ticketing` (T-013).
 
 ## Referencia en el MVP
@@ -43,12 +43,12 @@ Fuera de alcance:
 
 ## Hecho cuando
 
-- [ ] Los cuatro flujos (A, B, C y D) se pueden recorrer por su API, con `Escalado` y `Conocimiento` simulados.
+- [ ] Los cuatro flujos (A, B, C y D) se pueden recorrer por su API, con `Escalation` y `Knowledge` simulados.
 - [ ] Hay una prueba que comprueba que la vista del cliente no contiene notas, evidencias internas ni motivos internos.
 - [ ] Hay pruebas de los permisos.
 - [ ] Cada operación publica su evento según el contrato.
 - [ ] Las pruebas del servicio pasan.
-- [ ] El servicio arranca y responde a `/salud`.
+- [ ] El servicio arranca y responde a `/health`.
 - [ ] Su `README.md` explica qué hace, cómo se arranca, qué publica y qué consume.
 
 ## Necesita de otros

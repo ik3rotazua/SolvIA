@@ -21,6 +21,7 @@ Escribir, antes que el código, qué ofrece cada servicio y qué eventos se publ
 - Esquema de cada evento del bus, con su sobre común.
 - Modelo del caso en sus dos formas: la del técnico y la del cliente, dejando explícito qué campos no llegan nunca al cliente.
 - Catálogo de errores comunes.
+- Todo en inglés, con los nombres del glosario de `docs/convenciones.md`: rutas (`/api/cases`, `/api/channels`, `/health`…), eventos (`CaseCreated`, `CaseEscalated`, `EvidenceAttached`…), campos y valores de datos (estados, prioridades, canales). Las rutas, los tipos de evento y los valores del MVP están en español: `contracts/README.md` recoge la correspondencia de cada uno.
 - `contracts/README.md`: cómo se versiona un contrato y cómo se propone un cambio.
 
 Fuera de alcance:
@@ -40,6 +41,7 @@ Fuera de alcance:
 - [ ] Cada ruta del MVP tiene su sitio en el contrato de algún servicio, o consta por qué desaparece.
 - [ ] Las especificaciones pasan un validador de OpenAPI.
 - [ ] Cada evento tiene esquema y un ejemplo.
+- [ ] Ninguna ruta, evento, campo ni valor de datos de los contratos está en español, y la correspondencia con los nombres del MVP está escrita.
 - [ ] La vista del cliente está descrita aparte y no contiene notas, evidencias internas ni motivos internos.
 
 ## Necesita de otros

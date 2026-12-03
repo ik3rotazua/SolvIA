@@ -5,7 +5,7 @@ estado: pendiente
 area: servicio
 depende_de: [T-003, T-005]
 rutas:
-  - services/SimuladorItsm/**
+  - services/ItsmSimulator/**
 rama: tarea/T-014-simulador-itsm
 ---
 
@@ -36,7 +36,7 @@ Fuera de alcance:
 - [ ] Las tres herramientas numeran y nombran sus campos como en el MVP.
 - [ ] Está rotulado como simulador en su interfaz y en su documentación.
 - [ ] Las pruebas del servicio pasan.
-- [ ] El servicio arranca y responde a `/salud`.
+- [ ] El servicio arranca y responde a `/health`.
 - [ ] Su `README.md` explica qué hace, cómo se arranca, qué publica y qué consume.
 
 ## Necesita de otros

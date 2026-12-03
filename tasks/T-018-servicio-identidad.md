@@ -1,15 +1,15 @@
 ---
 id: T-018
-titulo: Servicio Identidad
+titulo: Servicio Identity
 estado: bloqueada
 area: servicio
 depende_de: [T-003, T-005]
 rutas:
-  - services/Identidad/**
+  - services/Identity/**
 rama: tarea/T-018-servicio-identidad
 ---
 
-# T-018 · Servicio `Identidad`
+# T-018 · Servicio `Identity`
 
 > **Bloqueada.** Falta decidir cómo se inicia sesión: proveedor, y cómo entran los clientes y los técnicos. El equipo pide Microsoft 365 y usuario con contraseña para el cliente. Ver `docs/decisiones.md`.
 
@@ -32,7 +32,7 @@ Saber quién entra y con qué permisos, para sustituir el «elige con quién ent
 - [ ] Sin identidad válida no se entra a ningún servicio.
 - [ ] El modo de demo no se puede activar fuera de desarrollo.
 - [ ] Las pruebas del servicio pasan.
-- [ ] El servicio arranca y responde a `/salud`.
+- [ ] El servicio arranca y responde a `/health`.
 - [ ] Su `README.md` explica qué hace, cómo se arranca, qué publica y qué consume.
 
 ## Necesita de otros

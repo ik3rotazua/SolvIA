@@ -9,10 +9,12 @@ frontend/
   angular.json, package.json…   configuración del workspace (tarea T-001)
   projects/
     ui/        librería: capa de estilos y componentes sobre PrimeNG (T-002)
-    cliente/   app del cliente (T-030)
-    tecnico/   consola del técnico (T-031)
-    panel/     panel (T-032)
+    customer/     app del cliente (T-030)
+    technician/   consola del técnico (T-031)
+    panel/        panel (T-032)
 ```
+
+**Renombrado pendiente (T-009).** `customer` y `technician` son los nombres destino, según el glosario de [convenciones.md](convenciones.md#glosario-de-nombres). Hoy las carpetas y los proyectos de `angular.json` se llaman `cliente` y `tecnico`, como los dejó T-001, y dentro de `frontend/` quedan otros nombres en español (`marca.ts`, `<ig-marca />`, `reglas-aplicaciones.js`): los de la librería `ui` los pasa a inglés T-002 y lo que quede, T-009. Hasta que T-009 se fusione, los comandos usan los nombres actuales (`ng serve cliente`); las tareas T-030 y T-031 empiezan después de T-009, ya con los nombres nuevos.
 
 La tarea T-001 crea el workspace **con los cuatro proyectos ya registrados**, aunque vacíos. Así las tareas de cada aplicación trabajan solo dentro de su carpeta y nadie más toca `angular.json` ni `package.json`.
 
@@ -37,12 +39,14 @@ Es la carpeta de componentes basados en PrimeNG. Tiene dos partes:
 - Componentes independientes (*standalone*), señales para el estado y detección de cambios `OnPush`.
 - Sintaxis de control de flujo de las plantillas (`@if`, `@for`).
 - Rutas con carga diferida por pantalla.
-- Acceso a datos en servicios por recurso (`CasosApi`, `ConocimientoApi`…), generados o escritos a partir de `contracts/`.
+- Acceso a datos en servicios por recurso (`CasesApi`, `KnowledgeApi`…), generados o escritos a partir de `contracts/`.
 - Prefijo de los selectores de la librería: propuesto `ig-` (ver [decisiones.md](decisiones.md)). Los componentes de las aplicaciones usan `app-`.
 
 ## Opciones del workspace
 
 Fijadas en T-001 con la ayuda de la versión instalada delante (`ng new --help`, `ng generate application --help`, `ng generate library --help`, `ng test --help`) y los tipos de PrimeNG 21. Los comandos del día a día están en [frontend/README.md](../frontend/README.md).
+
+Esta sección describe el workspace tal como lo dejó T-001. Las aplicaciones aparecen con su nombre destino (`customer`, `technician`); los nombres de archivos y selectores que siguen en español (`marca.ts`, `<ig-marca />`, `reglas-aplicaciones.js`) son los que dejó T-001: los renombran T-002 (librería `ui`) y T-009 (lo que quede).
 
 | Tema | Elegido | Por qué |
 | --- | --- | --- |
@@ -50,7 +54,7 @@ Fijadas en T-001 con la ayuda de la versión instalada delante (`ng new --help`,
 | Gestor de paquetes | npm, con `package-lock.json` versionado | El que trae Node; sin instalar nada más |
 | Constructor de las aplicaciones | `@angular/build:application` (esbuild y Vite) | El que genera Angular 21 por defecto |
 | Constructor de la librería | `@angular/build:ng-packagr` | El que genera Angular 21 por defecto |
-| Servidor de desarrollo | `@angular/build:dev-server`, con puerto fijo: `cliente` 4201, `tecnico` 4202, `panel` 4203 | Las tres pueden estar arrancadas a la vez y no chocan con el MVP (4600) |
+| Servidor de desarrollo | `@angular/build:dev-server`, con puerto fijo: `customer` 4201, `technician` 4202, `panel` 4203 | Las tres pueden estar arrancadas a la vez y no chocan con el MVP (4600) |
 | Pruebas | Vitest con jsdom, mediante `@angular/build:unit-test` | El ejecutor por defecto de Angular 21. No necesita navegador instalado |
 | Detección de cambios | Sin zonas (*zoneless*); `zone.js` no está instalado | Es el modo por defecto de las aplicaciones de Angular 21 y encaja con señales y `OnPush` |
 | Renderizado | Solo en el navegador, sin SSR | Son aplicaciones con sesión; no hay nada que indexar |
@@ -86,7 +90,7 @@ Por ahora `provideUi()` usa el preset Aura sin cambios y con el modo oscuro desa
 
 ### El hueco para la regla de `primeng`
 
-`frontend/eslint.config.js` carga `projects/ui/eslint/reglas-aplicaciones.js` y aplica lo que exporte a los archivos `.ts` de `cliente`, `tecnico` y `panel`. El archivo está dentro de las rutas de T-002 y exporta una lista vacía: T-002 escribe ahí la regla sin tocar la configuración del workspace. Comprobado en T-001 con una regla de prueba: el lint de una aplicación que importa `primeng` falla y el de `ui` no.
+`frontend/eslint.config.js` carga `projects/ui/eslint/reglas-aplicaciones.js` y aplica lo que exporte a los archivos `.ts` de `customer`, `technician` y `panel`. El archivo está dentro de las rutas de T-002 y exporta una lista vacía: T-002 escribe ahí la regla sin tocar la configuración del workspace. Comprobado en T-001 con una regla de prueba: el lint de una aplicación que importa `primeng` falla y el de `ui` no.
 
 ## Cómo trabaja cada aplicación sin esperar al backend
 
