@@ -2,15 +2,15 @@
 body.consola { overflow: hidden; }
 #app { height: 100vh; display: flex; flex-direction: column; }
 
-.sup { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #17181c; color: #fff; flex: none; }
+.sup { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #202036; color: #fff; flex: none; }
 .sup .logo { color: #fff; font-size: 15px; }
-.sup .logo small { color: #a9acb6; }
-.sup a.enl { color: #d4d6dd; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 5px 8px; border-radius: 7px; white-space: nowrap; }
-.sup a.enl:hover { background: #2a2c33; color: #fff; }
-.sup .persona { display: flex; align-items: center; gap: 8px; background: #26282f; border-radius: 9px; padding: 4px 6px 4px 5px; min-width: 0; }
-.sup .persona select { background-color: #26282f; color: #fff; border: 0; padding: 3px 26px 3px 2px; font-weight: 600; max-width: 290px; box-shadow: none;
-  background-image: linear-gradient(45deg, transparent 50%, #a9acb6 50%), linear-gradient(135deg, #a9acb6 50%, transparent 50%); }
-.sup .persona select option, .sup .persona select optgroup { color: #17181c; background: #fff; }
+.sup .logo small { color: #ababc4; }
+.sup a.enl { color: #d6d6e4; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 5px 8px; border-radius: 7px; white-space: nowrap; }
+.sup a.enl:hover { background: #2e2e4b; color: #fff; }
+.sup .persona { display: flex; align-items: center; gap: 8px; background: #2b2b47; border-radius: 9px; padding: 4px 6px 4px 5px; min-width: 0; }
+.sup .persona select { background-color: #2b2b47; color: #fff; border: 0; padding: 3px 26px 3px 2px; font-weight: 600; max-width: 290px; box-shadow: none;
+  background-image: linear-gradient(45deg, transparent 50%, #ababc4 50%), linear-gradient(135deg, #ababc4 50%, transparent 50%); }
+.sup .persona select option, .sup .persona select optgroup { color: #202036; background: #fff; }
 .sup .conex { width: 9px; height: 9px; border-radius: 50%; background: #35c17e; flex: none; }
 .sup .conex.off { background: #e0a030; }
 

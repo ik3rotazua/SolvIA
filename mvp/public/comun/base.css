@@ -1,19 +1,21 @@
 /* Integra Asiste · estilos compartidos por todas las pantallas. Sin dependencias ni fuentes externas. */
 :root {
-  --fondo: #f4f3ef;
+  --fondo: #f7f5f0;
   --papel: #ffffff;
-  --papel-2: #faf9f6;
-  --tinta: #17181c;
-  --tinta-2: #4a4d57;
-  --tinta-3: #7b7f8a;
-  --linea: #e4e2dc;
-  --linea-2: #efeee9;
-  --marca: #d6246e;
-  --marca-osc: #ad1856;
-  --marca-suave: #fde8f1;
-  --naranja: #ef6a3a;
+  --papel-2: #fbfaf7;
+  --tinta: #202036;
+  --tinta-2: #4b4b63;
+  --tinta-3: #74748c;
+  --linea: #e5e2da;
+  --linea-2: #efece5;
+  --marca: #7047eb;
+  --marca-osc: #5632c9;
+  --marca-suave: #ece6fd;
+  --menta: #70e3c0;
+  --menta-osc: #0e8468;
+  --menta-suave: #ddf7ef;
   --amarillo: #f2c200;
-  --n1: #0f8a7e; --n1-suave: #def3f0;
+  --n1: #0e8468; --n1-suave: #ddf7ef;
   --n2: #4c51d6; --n2-suave: #e8e9fb;
   --n3: #c2410c; --n3-suave: #fdeadb;
   --ok: #17895a; --ok-suave: #e1f4ea;
@@ -49,7 +51,7 @@ img { max-width: 100%; }
 .corta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---- Marca ---- */
-.banda { height: 4px; background: linear-gradient(90deg, var(--marca) 0 55%, var(--naranja) 55% 82%, var(--amarillo) 82% 100%); }
+.banda { height: 4px; background: linear-gradient(90deg, var(--marca) 0 55%, var(--menta) 55% 82%, var(--tinta) 82% 100%); }
 .logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; letter-spacing: -.01em; color: var(--tinta); text-decoration: none; }
 .logo-marca { width: 26px; height: 26px; border-radius: 8px; background: var(--marca); display: grid; place-items: center; color: #fff; flex: none; }
 .logo small { font-weight: 500; color: var(--tinta-3); font-size: 12.5px; }
@@ -64,7 +66,7 @@ img { max-width: 100%; }
 .btn.primario { background: var(--marca); border-color: var(--marca); color: #fff; }
 .btn.primario:hover { background: var(--marca-osc); border-color: var(--marca-osc); }
 .btn.oscuro { background: var(--tinta); border-color: var(--tinta); color: #fff; }
-.btn.oscuro:hover { background: #2b2d34; }
+.btn.oscuro:hover { background: #2e2e4b; }
 .btn.exito { background: var(--ok); border-color: var(--ok); color: #fff; }
 .btn.exito:hover { filter: brightness(.94); }
 .btn.fantasma { background: transparent; border-color: transparent; color: var(--tinta-2); font-weight: 500; }
@@ -154,8 +156,8 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .visor-cab b { font-weight: 600; }
 .visor-cab span { color: #a8abb5; font-size: 12.5px; }
 .visor img { display: block; max-width: 100%; max-height: 76vh; margin: 0 auto; background: #fff; }
-.visor pre { margin: 0; padding: 14px 16px; max-height: 70vh; overflow: auto; font: 12.5px/1.5 var(--mono); background: #17181c; color: #dfe2ea; white-space: pre-wrap; word-break: break-word; }
-.visor .btn { background: #2a2c33; border-color: #3a3d46; color: #fff; }
+.visor pre { margin: 0; padding: 14px 16px; max-height: 70vh; overflow: auto; font: 12.5px/1.5 var(--mono); background: #202036; color: #dfe2ea; white-space: pre-wrap; word-break: break-word; }
+.visor .btn { background: #2e2e4b; border-color: #40405f; color: #fff; }
 
 /* ---- Ruta del caso (por dónde ha pasado) ---- */
 .ruta { list-style: none; margin: 0; padding: 0; }
@@ -170,7 +172,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .ruta .fin .nodo { background: var(--ok); box-shadow: 0 0 0 2px var(--ok); }
 .ruta .pendiente .nodo { background: var(--papel); box-shadow: 0 0 0 2px var(--linea); }
 .ruta .actual .nodo { animation: pulso 1.8s infinite; }
-@keyframes pulso { 0% { box-shadow: 0 0 0 2px currentColor, 0 0 0 2px rgba(214, 36, 110, .35); } 100% { box-shadow: 0 0 0 2px currentColor, 0 0 0 10px rgba(214, 36, 110, 0); } }
+@keyframes pulso { 0% { box-shadow: 0 0 0 2px currentColor, 0 0 0 2px rgba(112, 71, 235, .35); } 100% { box-shadow: 0 0 0 2px currentColor, 0 0 0 10px rgba(112, 71, 235, 0); } }
 .ruta b { font-weight: 650; }
 .ruta small { display: block; color: var(--tinta-3); font-size: 12.5px; }
 .ruta .motivo { margin-top: 3px; font-size: 13px; color: var(--tinta-2); }
@@ -195,11 +197,11 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .video-centro .quien { font-size: 19px; font-weight: 650; margin-top: 12px; }
 .video-centro .que { color: #b6b9c3; margin-top: 4px; font-size: 13.5px; }
 .video-centro .avatar { width: 72px; height: 72px; font-size: 24px; margin: 0 auto; animation: late 1.4s infinite; }
-@keyframes late { 0%, 100% { box-shadow: 0 0 0 0 rgba(214, 36, 110, .55); } 60% { box-shadow: 0 0 0 18px rgba(214, 36, 110, 0); } }
+@keyframes late { 0%, 100% { box-shadow: 0 0 0 0 rgba(112, 71, 235, .55); } 60% { box-shadow: 0 0 0 18px rgba(112, 71, 235, 0); } }
 .video-botones { display: flex; justify-content: center; gap: 10px; padding: 12px; flex-wrap: wrap; }
-.vbtn { width: 46px; height: 46px; border-radius: 50%; border: 0; background: #2a2c33; color: #fff; display: grid; place-items: center; }
-.vbtn:hover { background: #3a3d46; }
-.vbtn.apagado { background: #fff; color: #17181c; }
+.vbtn { width: 46px; height: 46px; border-radius: 50%; border: 0; background: #2e2e4b; color: #fff; display: grid; place-items: center; }
+.vbtn:hover { background: #40405f; }
+.vbtn.apagado { background: #fff; color: #202036; }
 .vbtn.colgar { background: #e02d3c; }
 .vbtn.colgar .ico { transform: rotate(135deg); }
 .vbtn.aceptar { background: #17a05f; }
