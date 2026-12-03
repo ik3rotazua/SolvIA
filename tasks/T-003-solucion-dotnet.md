@@ -1,7 +1,7 @@
 ---
 id: T-003
 titulo: Solución de .NET 10 y plantilla de servicio
-estado: pendiente
+estado: en-curso
 area: bases
 depende_de: []
 rutas:
