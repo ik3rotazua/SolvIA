@@ -163,6 +163,8 @@ Independientes entre sí. Trabajan contra los contratos, con respuestas simulada
 | [T-030](T-030-app-cliente.md) | App del cliente | T-002, T-005 |
 | [T-031](T-031-consola-tecnico.md) | Consola del técnico | T-002, T-005 |
 | [T-032](T-032-panel.md) | Panel | T-002, T-005 |
+| [T-034](T-034-cliente-movil.md) | App del cliente en móvil, con Capacitor | T-030 |
+| [T-035](T-035-cliente-escritorio.md) | App del cliente en escritorio, con Electron | T-030 |
 
 ### Fase 3 · Todo junto
 
