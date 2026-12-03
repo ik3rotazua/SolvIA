@@ -26,10 +26,13 @@ function prefixAbsolutePaths(text) {
 }
 
 const LOGO_MARKUP = `<image href="${SITE_BASE}/brand/logo.png" width="24" height="24"/>`;
-const LOGO_STYLES = '\n.logo-marca { background: transparent; }\n.logo-marca svg { width: 100%; height: 100%; }\n';
+const LOGO_STYLES = '\n.logo-marca { background: transparent; }\n.logo-marca svg { width: 100%; height: 100%; }\n.logo-wordmark { height: 28px; width: auto; display: block; }\n.heroe h1 .logo-wordmark { height: 60px; }\n';
+const WORDMARK = `${SITE_BASE}/brand/wordmark.png`;
 const BRAND_REPLACEMENTS = [
   { file: /\.html$/, from: () => `href="${SITE_BASE}/comun/icono.svg" type="image/svg+xml"`, to: () => `href="${SITE_BASE}/brand/app-icon.png" type="image/png"` },
-  { file: /cliente[\\/]index\.html$/, from: () => /(<span class="logo-marca"><svg[^>]*>)[\s\S]*?(<\/svg>)/, to: () => `$1${LOGO_MARKUP}$2` },
+  { file: /cliente[\\/]index\.html$/, from: () => /<span class="logo-marca"><svg[\s\S]*?<\/svg><\/span>solvIA/, to: () => `<img class="logo-wordmark" src="${WORDMARK}" alt="solvIA">` },
+  { file: /cliente[\\/]app\.js$/, from: () => "h('span', { class: 'logo-marca' }, icono('logo', 15)), CFG.marca.nombre)", to: () => `h('img', { class: 'logo-wordmark', src: '${WORDMARK}', alt: CFG.marca.nombre }))` },
+  { file: /demo[\\/]inicio\.js$/, from: () => "h('span', { class: 'logo-marca' }, icono('logo', 26)), 'solvIA')", to: () => `h('img', { class: 'logo-wordmark', src: '${WORDMARK}', alt: 'solvIA' }))` },
   { file: /comun[\\/]nucleo\.js$/, from: () => /  logo: '[^']*',/, to: () => `  logo: '${LOGO_MARKUP}',` },
   { file: /manifest\.webmanifest$/, from: () => `"src": "${SITE_BASE}/comun/icono.svg", "sizes": "any", "type": "image/svg+xml"`, to: () => `"src": "${SITE_BASE}/brand/app-icon.png", "sizes": "512x512", "type": "image/png"` },
   { file: /comun[\\/]base\.css$/, from: () => /$/, to: () => LOGO_STYLES },
