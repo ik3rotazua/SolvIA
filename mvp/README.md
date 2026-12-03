@@ -1,4 +1,4 @@
-# Integra Asiste · Reto 06
+# solvIA · Reto 06
 
 La app con la que los clientes de Servicios Gestionados contactan con el CAU de primer nivel, con escalado a los equipos especialistas y **un único ticket de principio a fin**.
 

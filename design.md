@@ -71,6 +71,8 @@ La guía pide contraste accesible en textos y botones.
 - Icono de aplicación: el vínculo sobre fondo tinta.
 - Versión monocroma para tamaños pequeños, una sola tinta o cuando no hay color.
 
+El símbolo que hay hoy en el código es una interpretación hecha a partir de estas reglas, sin el arte final: dos eslabones verticales, el de arriba en violeta y desplazado a la izquierda, el de abajo en menta y desplazado a la derecha, entrelazados sobre fondo tinta. Cuando exista el arte aprobado, lo sustituye.
+
 ## Banda de marca
 
 La línea de 4 px que corona las pantallas (`.banda`): violeta hasta el 55 %, menta hasta el 82 % y tinta hasta el final.
@@ -129,6 +131,6 @@ Lo que representa herramientas ajenas (los simuladores de ticketing, las captura
 
 | Implementación | Dónde se definen las variables | Estado |
 | --- | --- | --- |
-| MVP (`mvp/`) | `:root` en [mvp/public/comun/base.css](mvp/public/comun/base.css) | Color aplicado. Nombre («Integra Asiste») e icono (auriculares) sin cambiar |
-| Maqueta (`mockup/`) | `:root` en [mockup/src/css/base.css](mockup/src/css/base.css), con nombres en inglés (`--brand`, `--mint`, `--ink`, `--bg`). `mockup/index.html` se genera con `node mockup/build.js` | Color aplicado. Nombre («Integra · Atención Técnica») e icono (auriculares) sin cambiar |
+| MVP (`mvp/`) | `:root` en [mvp/public/comun/base.css](mvp/public/comun/base.css) | Color, nombre y símbolo aplicados. El nombre sale de `mvp/config/organizacion.json`; el símbolo, del icono `logo` de `mvp/public/comun/nucleo.js` y de `mvp/public/comun/icono.svg` |
+| Maqueta (`mockup/`) | `:root` en [mockup/src/css/base.css](mockup/src/css/base.css), con nombres en inglés (`--brand`, `--mint`, `--ink`, `--bg`). `mockup/index.html` se genera con `node mockup/build.js` | Color, nombre y símbolo aplicados. El símbolo es el icono `solvia` de `mockup/src/js/icons.js` |
 | Librería `ui` del producto | — | Por construir; debe partir de este documento |

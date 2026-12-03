@@ -39,7 +39,7 @@ function renderPhone() {
 function phPush() {
   const n = db.push;
   if (!n || n.at <= ui.pushSeen || Date.now() - n.at > 7000) return '';
-  return '<button class="ph-push' + once('push' + n.at) + '" data-act="ph-open" data-id="' + n.ticketId + '"><span class="ph-push-i">' + ICON('bell', 15) + '</span><span><b>Integra · ahora</b>' + esc(n.text) + '</span></button>';
+  return '<button class="ph-push' + once('push' + n.at) + '" data-act="ph-open" data-id="' + n.ticketId + '"><span class="ph-push-i">' + ICON('bell', 15) + '</span><span><b>solvIA · ahora</b>' + esc(n.text) + '</span></button>';
 }
 
 function phHome() {

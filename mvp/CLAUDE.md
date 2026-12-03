@@ -1,4 +1,4 @@
-# Integra Asiste · Reto 06
+# solvIA · Reto 06
 
 Antes de hacer nada, lee **[LEEME-IA.md](LEEME-IA.md)**: tiene el contexto completo del proyecto, su estado y las decisiones abiertas.
 

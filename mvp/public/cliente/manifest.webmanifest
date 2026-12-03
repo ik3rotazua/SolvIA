@@ -1,6 +1,6 @@
 {
-  "name": "Integra Asiste",
-  "short_name": "Asiste",
+  "name": "solvIA",
+  "short_name": "solvIA",
   "description": "Atención técnica de Integra: contacta con el CAU y sigue tus casos.",
   "start_url": "/cliente/",
   "scope": "/cliente/",

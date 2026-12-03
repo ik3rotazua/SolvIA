@@ -86,7 +86,7 @@ const escaladosDe = t => t.eventos.filter(e => e.tipo === 'escalado');
 
 try {
   await esperarServidor();
-  console.log('\nIntegra Asiste · pruebas de los flujos del reto\n');
+  console.log('\nsolvIA · pruebas de los flujos del reto\n');
 
   await prueba('Arranque: configuración y datos de ejemplo', async () => {
     const a = await api.pedir(null, 'GET', '/api/arranque');

@@ -56,7 +56,7 @@ async function enviarNota() {
   try {
     const r = await pedir(rutaDe(S.ficha) + '/work_notes', { method: 'POST', body: JSON.stringify({ text: texto, author: 'Gestora del servicio' }) });
     S.nota = '';
-    aviso(r.webhook === 'entregado' ? 'Nota guardada y enviada a Integra Asiste por webhook.' : 'Nota guardada, pero el webhook no se pudo entregar.', { tipo: r.webhook === 'entregado' ? 'ok' : 'error' });
+    aviso(r.webhook === 'entregado' ? 'Nota guardada y enviada a solvIA por webhook.' : 'Nota guardada, pero el webhook no se pudo entregar.', { tipo: r.webhook === 'entregado' ? 'ok' : 'error' });
     await cargar();
   } catch (e) { avisoError(e); }
 }
@@ -65,7 +65,7 @@ const sello = (tool, nombre) => h('span', { class: 'chip', style: `background:${
 
 function ficha() {
   const i = S.ficha;
-  if (!i) return h('div', { class: 'ficha' }, h('div', { class: 'vacio' }, icono('formulario', 30), h('p', {}, 'Elige un incidente para ver lo que ha llegado desde Integra Asiste.')));
+  if (!i) return h('div', { class: 'ficha' }, h('div', { class: 'vacio' }, icono('formulario', 30), h('p', {}, 'Elige un incidente para ver lo que ha llegado desde solvIA.')));
   // Los campos se enseñan con el nombre que tienen en esa herramienta: es lo que viaja por la API.
   const largos = Object.entries(i.fields).filter(([, v]) => String(v ?? '').length > 90);
   const cortos = Object.entries(i.fields).filter(([, v]) => String(v ?? '').length <= 90);
@@ -81,7 +81,7 @@ function ficha() {
     h('span', { class: 'etiqueta' }, `Actividad (${i.activity.length})`),
     [...i.activity].reverse().map(a => h('div', { class: 'act ' + a.type }, h('small', {}, `${TIPO_ACT[a.type] || a.type} · ${a.author} · ${cuando(a.at)}`), a.text)),
     h('label', { class: 'campo', style: 'margin-top:14px' }, h('span', {}, `Añadir una nota de trabajo desde ${i.toolName}`),
-      h('textarea', { placeholder: 'Se guardará aquí y se avisará a Integra Asiste por webhook', value: S.nota, dataset: { fk: 'nota' }, oninput: e => { S.nota = e.target.value; } })),
+      h('textarea', { placeholder: 'Se guardará aquí y se avisará a solvIA por webhook', value: S.nota, dataset: { fk: 'nota' }, oninput: e => { S.nota = e.target.value; } })),
     h('button', { class: 'btn primario', type: 'button', onclick: enviarNota }, 'Guardar nota'));
 }
 
@@ -96,7 +96,7 @@ function pintar() {
       h('span', { class: 'logo' }, h('span', { class: 'logo-marca', style: 'background:#3d6aa5' }, icono('formulario', 15)), 'Ticketing simulado', h('small', {}, S.herramientas.map(x => x.nombre).join(' · '))),
       h('span', { class: 'crece' }),
       h('a', { class: 'enl', href: '/panel/#integracion' }, 'Estado del conector'), h('a', { class: 'enl', href: '/' }, 'Centro de demo')),
-    h('div', { class: 'aviso-sim' }, icono('info', 14), ' Esto no es Integra Asiste: son simuladores que hacen de herramientas de ticketing externas. Cada cliente trabaja con la suya, con su numeración y sus nombres de campo. Imitan el vocabulario de cada herramienta, no su API real. Todo lo que ves aquí ha llegado por la API del conector.'),
+    h('div', { class: 'aviso-sim' }, icono('info', 14), ' Esto no es solvIA: son simuladores que hacen de herramientas de ticketing externas. Cada cliente trabaja con la suya, con su numeración y sus nombres de campo. Imitan el vocabulario de cada herramienta, no su API real. Todo lo que ves aquí ha llegado por la API del conector.'),
     h('div', { class: 'zona-i' },
       h('div', {},
         h('div', { class: 'pestanas', style: 'margin-bottom:10px' },

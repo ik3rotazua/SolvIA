@@ -59,7 +59,7 @@ const ICONOS = {
   grid: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
   mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
   nota: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
-  logo: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+  logo: '<rect x="5.8" y="1.6" width="9" height="12" rx="4.5" stroke="#7047eb" stroke-width="2.2"/><rect x="9.2" y="9.3" width="9" height="12" rx="4.5" stroke="#70e3c0" stroke-width="2.2"/><path d="M11 13.54A4.5 4.5 0 0 1 7.59 12.69" stroke="#7047eb" stroke-width="2.2" stroke-linecap="butt"/>',
 };
 
 const SVG_NS = 'http://www.w3.org/2000/svg';

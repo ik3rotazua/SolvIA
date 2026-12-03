@@ -45,7 +45,7 @@ p { margin: 0 0 8px; }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 14px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
 .brand b { font-weight: 700; letter-spacing: -.01em; }
 .brand > span:not(.logo) { color: #CBCBDC; }
-.logo { width: 28px; height: 28px; border-radius: 8px; background: #fff; color: var(--ink); display: grid; place-items: center; }
+.logo { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: #fff; display: grid; place-items: center; }
 .tag { font-style: normal; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--mint); border: 1px solid rgba(112, 227, 192, .4); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 .top-r { flex: 1; display: flex; justify-content: flex-end; gap: 8px; }
 

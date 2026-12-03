@@ -1,4 +1,4 @@
-# Léeme para la IA · Integra Asiste (Reto 06, Hackathon Integra, 3 dic 2026)
+# Léeme para la IA · solvIA (Reto 06, Hackathon Integra, 3 dic 2026)
 
 Este documento es el traspaso completo del proyecto. Está escrito para que un asistente de IA (y la persona que lo dirige) pueda continuar el trabajo sin más contexto que este archivo y el código.
 
@@ -8,7 +8,7 @@ Este documento es el traspaso completo del proyecto. Está escrito para que un a
 
 ## 1. Qué es
 
-**Integra Asiste** (nombre provisional) es la respuesta al Reto 06: la app con la que los clientes de Servicios Gestionados contactan con el CAU de primer nivel, con escalado a los equipos especialistas y un único ticket de principio a fin.
+**solvIA** es la respuesta al Reto 06: la app con la que los clientes de Servicios Gestionados contactan con el CAU de primer nivel, con escalado a los equipos especialistas y un único ticket de principio a fin.
 
 - Sin dependencias: Node.js 20 o superior y nada más. No hay `npm install`, ni CDN, ni fuentes externas.
 - Arranca con `node server.js` y se abre en <http://localhost:4600>.

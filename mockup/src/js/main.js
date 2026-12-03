@@ -34,7 +34,7 @@ function prune() {
 
 function renderTop() {
   const vb = (id, icon, label) => '<button class="' + (ui.view === id ? 'on' : '') + '" data-act="view" data-v="' + id + '">' + ICON(icon, 14) + '<span>' + label + '</span></button>';
-  return '<header class="top"><div class="brand"><span class="logo">' + ICON('headphones', 16) + '</span><b>Integra</b><span>Atención Técnica</span><em class="tag">Mockup · datos ficticios</em></div>' +
+  return '<header class="top"><div class="brand"><span class="logo">' + ICON('solvia', 22) + '</span><b>solvIA</b><span>Atención Técnica</span><em class="tag">Mockup · datos ficticios</em></div>' +
     '<div class="seg dark views">' + vb('split', 'split', 'Vista dividida') + vb('client', 'smartphone', 'App del cliente') + vb('console', 'monitor', 'Consola técnica') + '</div>' +
     '<div class="top-r"><button class="btn btn-dark' + (ui.guide ? ' on' : '') + '" data-act="guide-toggle">' + ICON('play', 13) + '<span>Guion de demo</span></button><button class="btn btn-dark" data-act="reset-all" title="Volver al estado inicial">' + ICON('refresh', 13) + '<span>Reiniciar</span></button></div></header>';
 }

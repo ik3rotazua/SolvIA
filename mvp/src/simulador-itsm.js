@@ -34,7 +34,7 @@ export function crearIncidente(tool, campos, cuando = iso()) {
     number: H.prefijo + String(++db.itsm.seq[tool]).padStart(H.digitos, '0'), tool,
     opened_at: cuando, updated_at: cuando, fields: { ...campos }, activity: [], attachments: [],
   };
-  i.activity.push({ at: cuando, type: 'system', author: 'API · Integra Asiste', text: `Creado desde Integra Asiste (${campos[H.campos.caso] || 'sin referencia'}).` });
+  i.activity.push({ at: cuando, type: 'system', author: 'API · solvIA', text: `Creado desde solvIA (${campos[H.campos.caso] || 'sin referencia'}).` });
   db.itsm.incidentes.unshift(i);
   return i;
 }
@@ -87,7 +87,7 @@ export async function apiItsm({ metodo, tool, partes, cuerpo, cabeceras }) {
       for (const [campo, valor] of Object.entries(c)) {
         if (String(valor ?? '') === String(i.fields[campo] ?? '')) continue;
         if (seguidos.has(campo)) {
-          i.activity.push({ at: cuando, type: 'field', author: 'API · Integra Asiste', text: `${campo}: ${i.fields[campo] || '—'} → ${valor || '—'}` });
+          i.activity.push({ at: cuando, type: 'field', author: 'API · solvIA', text: `${campo}: ${i.fields[campo] || '—'} → ${valor || '—'}` });
         }
         i.fields[campo] = valor;
       }
@@ -103,10 +103,10 @@ export async function apiItsm({ metodo, tool, partes, cuerpo, cabeceras }) {
   const cuando = iso();
 
   if (sub === 'comments') {
-    i.activity.push({ at: cuando, type: c.internal ? 'work_note' : 'comment', author: c.author || 'Integra Asiste', text: String(c.text || '') });
+    i.activity.push({ at: cuando, type: c.internal ? 'work_note' : 'comment', author: c.author || 'solvIA', text: String(c.text || '') });
   } else if (sub === 'attachments') {
     i.attachments.push({ file_name: c.file_name, content_type: c.content_type, size: c.size, url: c.url, at: cuando });
-    i.activity.push({ at: cuando, type: 'attachment', author: c.author || 'Integra Asiste', text: 'Adjunto: ' + c.file_name });
+    i.activity.push({ at: cuando, type: 'attachment', author: c.author || 'solvIA', text: 'Adjunto: ' + c.file_name });
   } else if (sub === 'work_notes') {
     // Nota escrita por alguien DENTRO de la herramienta de ticketing: se avisa a la app por webhook.
     const texto = String(c.text || '').trim();

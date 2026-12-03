@@ -61,7 +61,7 @@ async function reiniciar() {
 $('#app').replaceChildren(h('div', { class: 'hoja' },
   h('section', { class: 'heroe' },
     h('div', { class: 'ceja' }, 'Hackathon Integra · Reto 06 · App de Atención Técnica'),
-    h('h1', {}, h('span', { class: 'logo-marca' }, icono('logo', 26)), 'Integra Asiste'),
+    h('h1', {}, h('span', { class: 'logo-marca' }, icono('logo', 26)), 'solvIA'),
     h('p', {}, 'La app con la que los clientes de Servicios Gestionados contactan con el CAU de primer nivel, con escalado a los equipos especialistas y un único ticket de principio a fin.'),
     h('div', { class: 'acciones' },
       h('a', { class: 'btn primario', href: '/demo/?flujo=A' }, icono('play', 14), 'Empezar la demo guiada'),

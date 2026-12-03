@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Integra · Atención Técnica — Mockup</title>
+<title>solvIA · Atención Técnica — Mockup</title>
 <style>
 /* Tokens, marco de la demo y componentes compartidos */
 :root {
@@ -53,7 +53,7 @@ p { margin: 0 0 8px; }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 14px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
 .brand b { font-weight: 700; letter-spacing: -.01em; }
 .brand > span:not(.logo) { color: #CBCBDC; }
-.logo { width: 28px; height: 28px; border-radius: 8px; background: #fff; color: var(--ink); display: grid; place-items: center; }
+.logo { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: #fff; display: grid; place-items: center; }
 .tag { font-style: normal; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--mint); border: 1px solid rgba(112, 227, 192, .4); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 .top-r { flex: 1; display: flex; justify-content: flex-end; gap: 8px; }
 
@@ -668,6 +668,7 @@ const ICONS = {
   inbox: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
   list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
   split: '<path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7m0-18H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7m0-18v18"/>',
+  solvia: '<rect x="5.8" y="1.6" width="9" height="12" rx="4.5" stroke="#7047eb" stroke-width="2.2"/><rect x="9.2" y="9.3" width="9" height="12" rx="4.5" stroke="#70e3c0" stroke-width="2.2"/><path d="M11 13.54A4.5 4.5 0 0 1 7.59 12.69" stroke="#7047eb" stroke-width="2.2" stroke-linecap="butt"/>',
   headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
   database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
   zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
@@ -1203,7 +1204,7 @@ function renderPhone() {
 function phPush() {
   const n = db.push;
   if (!n || n.at <= ui.pushSeen || Date.now() - n.at > 7000) return '';
-  return '<button class="ph-push' + once('push' + n.at) + '" data-act="ph-open" data-id="' + n.ticketId + '"><span class="ph-push-i">' + ICON('bell', 15) + '</span><span><b>Integra · ahora</b>' + esc(n.text) + '</span></button>';
+  return '<button class="ph-push' + once('push' + n.at) + '" data-act="ph-open" data-id="' + n.ticketId + '"><span class="ph-push-i">' + ICON('bell', 15) + '</span><span><b>solvIA · ahora</b>' + esc(n.text) + '</span></button>';
 }
 
 function phHome() {
@@ -1974,7 +1975,7 @@ function prune() {
 
 function renderTop() {
   const vb = (id, icon, label) => '<button class="' + (ui.view === id ? 'on' : '') + '" data-act="view" data-v="' + id + '">' + ICON(icon, 14) + '<span>' + label + '</span></button>';
-  return '<header class="top"><div class="brand"><span class="logo">' + ICON('headphones', 16) + '</span><b>Integra</b><span>Atención Técnica</span><em class="tag">Mockup · datos ficticios</em></div>' +
+  return '<header class="top"><div class="brand"><span class="logo">' + ICON('solvia', 22) + '</span><b>solvIA</b><span>Atención Técnica</span><em class="tag">Mockup · datos ficticios</em></div>' +
     '<div class="seg dark views">' + vb('split', 'split', 'Vista dividida') + vb('client', 'smartphone', 'App del cliente') + vb('console', 'monitor', 'Consola técnica') + '</div>' +
     '<div class="top-r"><button class="btn btn-dark' + (ui.guide ? ' on' : '') + '" data-act="guide-toggle">' + ICON('play', 13) + '<span>Guion de demo</span></button><button class="btn btn-dark" data-act="reset-all" title="Volver al estado inicial">' + ICON('refresh', 13) + '<span>Reiniciar</span></button></div></header>';
 }

@@ -18,7 +18,7 @@ const ABIERTOS = new Set(['abierto', 'en_curso', 'esperando_cliente']);
 
 // ---- Actores y permisos ----------------------------------------------------------------
 
-export const SISTEMA = { rol: 'sistema', id: 'sistema', nombre: 'Integra Asiste' };
+export const SISTEMA = { rol: 'sistema', id: 'sistema', nombre: 'solvIA' };
 
 /** Convierte la identidad de la petición ({rol, id}) en un actor con nombre. */
 export function actorDe(ident) {

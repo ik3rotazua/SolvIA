@@ -1,4 +1,4 @@
-// Integra Asiste · servidor.
+// solvIA · servidor.
 // Sin dependencias: basta con `node server.js` (Node 20 o superior).
 //   node server.js          → solo este equipo (http://localhost:4600)
 //   node server.js --lan    → también accesible desde otros dispositivos de la red
@@ -444,7 +444,7 @@ if (fallos[0]) {
   process.exit(1);
 }
 
-console.log(`\n  Integra Asiste en marcha  ·  ${db.tickets.length} casos (base de datos ${origenDb})\n`);
+console.log(`\n  solvIA en marcha  ·  ${db.tickets.length} casos (base de datos ${origenDb})\n`);
 console.log(`  Centro de demo     http://localhost:${PUERTO}/`);
 console.log(`  App del cliente    http://localhost:${PUERTO}/cliente/`);
 console.log(`  Consola técnica    http://localhost:${PUERTO}/tecnico/`);
