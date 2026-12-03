@@ -17,7 +17,7 @@ sola la action `.github/workflows/pages.yml` al subir a `main` cambios en `mvp/`
 | --- | --- |
 | `serve.mjs` | Sirve en local el sitio generado, solo ficheros y bajo una ruta base, como GitHub Pages |
 | `build.mjs` | Copia `mvp/public` anteponiendo la ruta base del sitio, e inyecta `bridge.js` en cada página. Copia `mvp/server.js`, `mvp/src` y `mvp/config` a `_srv/` cambiando los módulos de Node por los de `browser/shims/` |
-| `assets/` | El logo de la web (`logo.png`, fondo transparente) y el icono de la app (`app-icon.png`). El build los publica en `brand/` y sustituye con ellos el símbolo dibujado del MVP: cabeceras, icono de pestaña y manifiesto |
+| `assets/` | El símbolo (`logo.png`), el logo con el nombre (`wordmark.png`), los dos con fondo transparente, y el icono de la app (`app-icon.png`). El build los publica en `brand/` y sustituye con ellos la marca dibujada del MVP: el logo con nombre en la portada y en la app del cliente, el símbolo en las barras oscuras (donde el nombre en tinta no se leería), y el icono en la pestaña y el manifiesto |
 | `browser/worker.js` | Un worker compartido por todas las pestañas: arranca el servidor del MVP y le entrega las peticiones |
 | `browser/bridge.js` | En cada página, desvía al worker lo que se pide por `fetch` a `/api/` y `/sim/`, y el WebSocket de `/api/vivo` |
 | `browser/shims/` | Sustitutos de `node:fs`, `node:http`, `node:path`, `node:crypto`… Los datos se guardan en IndexedDB |
