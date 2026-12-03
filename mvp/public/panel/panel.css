@@ -1,9 +1,9 @@
 /* Panel de dirección, reglas e integración. También da estilo a la herramienta de ticketing simulada. */
-.sup { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: #17181c; color: #fff; }
+.sup { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: #202036; color: #fff; }
 .sup .logo { color: #fff; font-size: 15px; }
-.sup .logo small { color: #a9acb6; }
-.sup a.enl { color: #d4d6dd; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 5px 8px; border-radius: 7px; white-space: nowrap; }
-.sup a.enl:hover { background: #2a2c33; color: #fff; }
+.sup .logo small { color: #ababc4; }
+.sup a.enl { color: #d6d6e4; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 5px 8px; border-radius: 7px; white-space: nowrap; }
+.sup a.enl:hover { background: #2e2e4b; color: #fff; }
 .hoja { max-width: 1220px; margin: 0 auto; padding: 18px 18px 60px; }
 .hoja > .pestanas { margin-bottom: 18px; }
 .titulo-s { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-3); margin: 26px 0 10px; font-weight: 700; display: flex; align-items: center; gap: 8px; }

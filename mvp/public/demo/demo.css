@@ -1,17 +1,17 @@
 /* Demo guiada (tres columnas: guion, móvil del cliente, consola) y centro de demo (portada). */
 body.demo { overflow: hidden; }
 body.demo #app { height: 100vh; display: flex; flex-direction: column; }
-.sup { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #17181c; color: #fff; flex: none; }
+.sup { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: #202036; color: #fff; flex: none; }
 .sup .logo { color: #fff; font-size: 15px; }
-.sup .logo small { color: #a9acb6; }
-.sup a.enl { color: #d4d6dd; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 5px 8px; border-radius: 7px; white-space: nowrap; }
-.sup a.enl:hover { background: #2a2c33; color: #fff; }
+.sup .logo small { color: #ababc4; }
+.sup a.enl { color: #d6d6e4; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 5px 8px; border-radius: 7px; white-space: nowrap; }
+.sup a.enl:hover { background: #2e2e4b; color: #fff; }
 .sup .flujos-t { display: flex; gap: 4px; margin-left: 10px; }
-.sup .flujos-t button { border: 0; background: #26282f; color: #c9ccd4; font-weight: 600; padding: 6px 12px; border-radius: 8px; display: flex; gap: 8px; align-items: center; font-size: 13.5px; }
-.sup .flujos-t button:hover { background: #33363f; color: #fff; }
+.sup .flujos-t button { border: 0; background: #2b2b47; color: #cbcbdc; font-weight: 600; padding: 6px 12px; border-radius: 8px; display: flex; gap: 8px; align-items: center; font-size: 13.5px; }
+.sup .flujos-t button:hover { background: #383859; color: #fff; }
 .sup .flujos-t button.activo { background: var(--marca); color: #fff; }
 .sup .flujos-t button b { background: rgba(255, 255, 255, .18); border-radius: 5px; padding: 0 6px; }
-.sup .btn.peq { background: #26282f; border-color: #3a3d46; color: #fff; }
+.sup .btn.peq { background: #2b2b47; border-color: #40405f; color: #fff; }
 
 .escena { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 340px 372px minmax(0, 1fr); gap: 0; }
 @media (max-width: 1250px) { .escena { grid-template-columns: 300px 340px minmax(0, 1fr); } }
@@ -43,7 +43,7 @@ body.demo #app { height: 100vh; display: flex; flex-direction: column; }
 
 .col-movil { background: #e9e7e1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; min-height: 0; border-right: 1px solid var(--linea); }
 .col-movil .rotulo-c, .col-consola .rotulo-c { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; color: var(--tinta-3); margin-bottom: 8px; flex: none; }
-.telefono { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 348px; max-height: 760px; border-radius: 34px; overflow: hidden; background: #17181c; padding: 9px; box-shadow: 0 18px 44px rgba(0, 0, 0, .26); }
+.telefono { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 348px; max-height: 760px; border-radius: 34px; overflow: hidden; background: #202036; padding: 9px; box-shadow: 0 18px 44px rgba(0, 0, 0, .26); }
 .telefono iframe { width: 100%; height: 100%; border: 0; border-radius: 26px; background: var(--fondo); display: block; }
 .col-consola { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 10px 10px 10px; background: #dedcd5; }
 .col-consola iframe { flex: 1 1 auto; width: 100%; border: 0; border-radius: 10px; background: var(--fondo); box-shadow: 0 8px 30px rgba(0, 0, 0, .18); min-height: 0; }

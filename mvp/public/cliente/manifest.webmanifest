@@ -5,8 +5,8 @@
   "start_url": "/cliente/",
   "scope": "/cliente/",
   "display": "standalone",
-  "background_color": "#f4f3ef",
-  "theme_color": "#d6246e",
+  "background_color": "#f7f5f0",
+  "theme_color": "#7047eb",
   "lang": "es",
   "icons": [
     { "src": "/comun/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
