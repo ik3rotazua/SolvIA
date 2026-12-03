@@ -14,6 +14,9 @@ Qué está decidido, qué se propone y qué sigue abierto. Una sesión no da por
 | Asistente de IA | Se añade cuando las aplicaciones y los servicios funcionen. El prompt lo aporta la persona que dirige el proyecto |
 | Trabajo en paralelo | Por tareas, con el protocolo de `tasks/README.md` |
 | Nombre del producto | solvIA, con IA en mayúsculas. La identidad visual está en [DESIGN.md](../DESIGN.md). El espacio de nombres de .NET lo sigue: `SolvIA` |
+| Prefijo de los componentes de las aplicaciones | `app-` en `cliente`, `tecnico` y `panel`. El de la librería `ui` sigue como propuesta aparte (`ig-`) |
+| Idioma y limpieza del código | Código en inglés (archivos, clases, métodos, variables), sin comentarios y sin código basura. Documentación, interfaz y commits, en español. Detalle en [convenciones.md](convenciones.md); lo ya escrito en español se renombra en T-009 |
+| App del cliente en móvil, web y escritorio | Una sola aplicación de Angular con la librería `ui`, adaptable y pensada primero para móvil. Se empaqueta con Capacitor para Android e iOS (T-034) y con Electron para escritorio (T-035). Se descarta una app aparte en Ionic con su propia librería de componentes |
 
 ## Propuestas, pendientes de confirmar
 
@@ -28,9 +31,8 @@ Son la opción por defecto con la que están escritas las tareas. Si se cambia u
 | Gateway | YARP | T-020 |
 | Tiempo real | SignalR | T-016 |
 | Entorno local | Docker Compose | T-004 |
-| Idioma del código | Español para los términos del dominio, como en el MVP | Todas |
 | Espacio de nombres de .NET | `SolvIA.<Servicio>` | T-003 |
-| Prefijo de los componentes | `ig-` | T-002 |
+| Prefijo de los componentes de la librería `ui` | `ig-` | T-002 |
 
 ## Abiertas
 

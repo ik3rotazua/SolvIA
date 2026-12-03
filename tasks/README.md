@@ -134,6 +134,7 @@ Dejan el terreno preparado para que el resto pueda repartirse. T-001 y T-003 reg
 | [T-006](T-006-herramientas-tareas.md) | Herramientas para el tablero de tareas | — |
 | [T-007](T-007-integracion-continua.md) | Integración continua | T-001, T-003 |
 | [T-008](T-008-datos-iniciales.md) | Datos iniciales y de ejemplo | T-005 |
+| [T-009](T-009-codigo-en-ingles.md) | Código en inglés y limpio: renombrado de lo existente | T-002, T-003 |
 
 ### Fase 1 · Servicios
 
@@ -162,6 +163,8 @@ Independientes entre sí. Trabajan contra los contratos, con respuestas simulada
 | [T-030](T-030-app-cliente.md) | App del cliente | T-002, T-005 |
 | [T-031](T-031-consola-tecnico.md) | Consola del técnico | T-002, T-005 |
 | [T-032](T-032-panel.md) | Panel | T-002, T-005 |
+| [T-034](T-034-cliente-movil.md) | App del cliente en móvil, con Capacitor | T-030 |
+| [T-035](T-035-cliente-escritorio.md) | App del cliente en escritorio, con Electron | T-030 |
 
 ### Fase 3 · Todo junto
 

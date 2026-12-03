@@ -2,9 +2,35 @@
 
 ## Idioma
 
-- Documentación, textos de la interfaz, comentarios y mensajes de commit, en español.
-- En el código, los términos del dominio van en español y son los del MVP: caso, equipo, nivel, escalado, devolución, evidencia, artículo, regla, contrato. Lo que es del lenguaje o del framework se queda como es (`Controller`, `Service`, `Component`).
+- Documentación, textos de la interfaz y mensajes de commit, en español.
+- El código va en inglés: nombres de archivos, clases, componentes, métodos, propiedades, variables y pruebas. Los términos del dominio se traducen siempre igual (case, team, level, escalation, return, evidence, article, rule, contract).
 - Un mismo concepto se llama igual en la aplicación, en el contrato y en el servicio.
+
+## Código limpio
+
+- Sin comentarios en el código. Lo que necesite explicación se resuelve con un nombre mejor o va en el `README.md` de la pieza.
+- Sin código basura: nada sin usar, ni restos de plantillas, ni código comentado, ni configuración por defecto que no se usa.
+- Lo que ya existe en español se renombra en la tarea T-009; hasta entonces, el código nuevo ya sigue esta regla.
+
+## Glosario de nombres
+
+Todo lo que tiene nombre en el código va en inglés, también servicios, carpetas, proyectos, eventos y rutas HTTP. Estos son los nombres canónicos; no se inventan otros.
+
+| En español (MVP y documentos antiguos) | En inglés |
+| --- | --- |
+| Servicios `Identidad`, `Casos`, `Escalado`, `Conocimiento`, `Evidencias` | `Identity`, `Cases`, `Escalation`, `Knowledge`, `Evidence` |
+| Servicios `Canales`, `TiempoReal`, `Analitica`, `SimuladorItsm` | `Channels`, `Realtime`, `Analytics`, `ItsmSimulator` |
+| Servicios `Gateway`, `Ticketing` | Igual |
+| `Compartido` | `Shared` |
+| `asistente-ia` | `ai-assistant` |
+| Proyectos de pruebas `.Pruebas` | `.Tests` |
+| Aplicaciones `cliente`, `tecnico`, `panel` | `customer`, `technician`, `panel` |
+| `/salud` | `/health` |
+| `/api/casos`, `/api/canales`… | `/api/cases`, `/api/channels`… |
+| Eventos `CasoCreado`, `CasoEscalado`, `EvidenciaAdjuntada` | `CaseCreated`, `CaseEscalated`, `EvidenceAttached` |
+| caso, equipo, nivel, escalado, devolución | case, team, level, escalation, return |
+| evidencia, artículo, regla, contrato | evidence, article, rule, contract |
+| cliente, técnico | customer, technician |
 
 ## Nombres
 
