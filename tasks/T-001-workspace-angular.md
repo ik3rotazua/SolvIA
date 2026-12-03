@@ -1,7 +1,7 @@
 ---
 id: T-001
 titulo: Workspace de Angular 21
-estado: pendiente
+estado: en-curso
 area: bases
 depende_de: []
 rutas:
